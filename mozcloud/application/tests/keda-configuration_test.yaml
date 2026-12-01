@@ -18,9 +18,34 @@ tests:
   - it: Renders a ScaledObject for each enabled KEDA workload
     template: workload/scaledobject.yaml
     asserts:
+      - notFailedTemplate: {}
       - hasDocuments:
           count: 3
       - matchSnapshot: {}
+
+  - it: Merges environment overrides into a shared KEDA trigger
+    template: workload/scaledobject.yaml
+    values:
+      - values/keda-trigger-overrides.yaml
+    documentSelector:
+      path: metadata.name
+      value: mlpa
+    asserts:
+      - equal:
+          path: spec.triggers
+          value:
+            - type: prometheus
+              authenticationRef:
+                kind: ClusterTriggerAuthentication
+                name: keda-operator
+              metadata:
+                serverAddress: https://monitoring.googleapis.com/v1/projects/stage-project/location/global/prometheus
+                query: sum(rate(my_stage_requests_total[2m]))
+                threshold: "10"
+            - type: cpu
+              metricType: Utilization
+              metadata:
+                value: "70"
 
   - it: Renders the chart HPA only for the workload using built-in autoscaling
     template: workload/hpa.yaml

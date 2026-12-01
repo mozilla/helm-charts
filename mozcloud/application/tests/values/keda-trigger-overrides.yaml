@@ -1,0 +1,10 @@
+---
+workloads:
+  mlpa:
+    autoscaling:
+      keda:
+        triggers:
+          requests:
+            metadata:
+              serverAddress: https://monitoring.googleapis.com/v1/projects/stage-project/location/global/prometheus
+              query: sum(rate(my_stage_requests_total[2m]))

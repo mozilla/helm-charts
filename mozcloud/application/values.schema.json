@@ -618,9 +618,9 @@
                     "required": ["failureThreshold", "replicas"]
                   },
                   "triggers": {
-                    "type": "array",
-                    "description": "Native KEDA triggers. Scaler-specific metadata values must be strings",
-                    "items": {
+                    "type": "object",
+                    "description": "Native KEDA triggers keyed by identifier for merging across values files. Scaler-specific metadata values must be strings",
+                    "additionalProperties": {
                       "type": "object",
                       "properties": {
                         "type": {

@@ -33,6 +33,10 @@ Renders a ScaledObject for each enabled KEDA workload:
             serverAddress: https://monitoring.googleapis.com/v1/projects/test-project/location/global/prometheus
             threshold: "10"
           type: prometheus
+        - metadata:
+            value: "70"
+          metricType: Utilization
+          type: cpu
   2: |
     apiVersion: keda.sh/v1alpha1
     kind: ScaledObject
@@ -67,6 +71,10 @@ Renders a ScaledObject for each enabled KEDA workload:
             serverAddress: https://monitoring.googleapis.com/v1/projects/test-project/location/global/prometheus
             threshold: "10"
           type: prometheus
+        - metadata:
+            value: "70"
+          metricType: Utilization
+          type: cpu
   3: |
     apiVersion: keda.sh/v1alpha1
     kind: ScaledObject
@@ -101,3 +109,7 @@ Renders a ScaledObject for each enabled KEDA workload:
             serverAddress: https://monitoring.googleapis.com/v1/projects/test-project/location/global/prometheus
             threshold: "10"
           type: prometheus
+        - metadata:
+            value: "70"
+          metricType: Utilization
+          type: cpu

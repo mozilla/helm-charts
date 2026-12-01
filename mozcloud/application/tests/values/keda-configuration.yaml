@@ -15,7 +15,8 @@ workloads:
         max: 10
       keda:
         triggers:
-          - type: prometheus
+          requests:
+            type: prometheus
             authenticationRef:
               kind: ClusterTriggerAuthentication
               name: keda-operator
@@ -23,6 +24,11 @@ workloads:
               serverAddress: https://monitoring.googleapis.com/v1/projects/test-project/location/global/prometheus
               query: sum(rate(my_requests_total[2m]))
               threshold: "10"
+          worker-cpu:
+            type: cpu
+            metricType: Utilization
+            metadata:
+              value: "70"
   stream:
     component: worker
     containers: *containers
