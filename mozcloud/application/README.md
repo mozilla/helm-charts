@@ -123,6 +123,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.autoscaling.metrics[0].type | string | `"cpu"` |  |
 | workloads.default.autoscaling.replicas.max | int | `30` |  |
 | workloads.default.autoscaling.replicas.min | int | `1` |  |
+| workloads.default.autoscaling.scaler | string | `"hpa"` |  |
 | workloads.default.component | string | `""` |  |
 | workloads.default.containers.default.args | list | `[]` |  |
 | workloads.default.containers.default.command | list | `[]` |  |
