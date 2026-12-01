@@ -7,7 +7,7 @@
 
 {{- range $workloadName, $workloadConfig := $workloads }}
 {{- if and (dig "autoscaling" "enabled" true $workloadConfig) (eq (dig "autoscaling" "scaler" "hpa" $workloadConfig) "keda") }}
-{{- $triggers := dig "autoscaling" "keda" "triggers" list $workloadConfig }}
+{{- $triggers := dig "autoscaling" "keda" "triggers" dict $workloadConfig }}
 {{- /* Validate the effective configuration after merging workload defaults. */}}
 {{- if not (kindIs "invalid" $workloadConfig.replicas) }}
   {{- fail (printf "workload %q: leave replicas unset when the keda scaler is enabled" $workloadName) }}
@@ -42,6 +42,10 @@ spec:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   triggers:
-    {{- $triggers | toYaml | nindent 4 }}
+    {{- $triggerList := list }}
+    {{- range $triggers }}
+      {{- $triggerList = append $triggerList . }}
+    {{- end }}
+    {{- $triggerList | toYaml | nindent 4 }}
 {{- end }}
 {{- end }}

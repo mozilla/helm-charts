@@ -1270,10 +1270,11 @@ workloads:
         min: 1
         max: 30
 
-      # With scaler: keda, supply at least one native KEDA trigger here.
-      # See the chart README for a Prometheus trigger example.
+      # With scaler: keda, supply a map with at least one native KEDA trigger.
+      # Use the same key in each values file to override individual fields.
+      # If you want a KEDA trigger name, set name inside the trigger entry.
       # keda:
-      #   triggers: []
+      #   triggers: {}
 
     # All of the (non-init) containers you need to deploy for your work. Init
     # containers can be specified in the initContainers section below.
