@@ -236,3 +236,59 @@ tests:
           value:
             name: PORT
             value: "8000"
+
+  # Opt-in config checksum: the same hash on the head and every worker group,
+  # merged with the workload's own annotations, and kept off the RayService
+  # object itself (only pod template changes roll a new RayCluster).
+  - it: Adds a config checksum to every pod template when enabled
+    values:
+      - values/globals.yaml
+      - values/rayservice-configuration.yaml
+      - values/rayservice-checksum.yaml
+    set:
+      workloads.test-service-ray.annotations:
+        example.com/owner: test-team
+    documentSelector:
+      path: $[?(@.kind == "RayService")].metadata.name
+      value: test-service-ray
+    asserts:
+      - notFailedTemplate: {}
+      - equal:
+          path: spec.rayClusterConfig.headGroupSpec.template.metadata.annotations
+          value:
+            checksum/config: 39ee0500396a3800
+            example.com/owner: test-team
+      - equal:
+          path: spec.rayClusterConfig.workerGroupSpecs[0].template.metadata.annotations["checksum/config"]
+          value: 39ee0500396a3800
+      - equal:
+          path: metadata.annotations
+          value:
+            example.com/owner: test-team
+
+  - it: Changes the config checksum when any workload value changes
+    values:
+      - values/globals.yaml
+      - values/rayservice-configuration.yaml
+      - values/rayservice-checksum.yaml
+    set:
+      workloads.test-service-ray.annotations:
+        example.com/owner: test-team
+      workloads.test-service-ray.ray.workerGroups.test-service-ray-worker.maxReplicas: 99
+    documentSelector:
+      path: $[?(@.kind == "RayService")].metadata.name
+      value: test-service-ray
+    asserts:
+      - notEqual:
+          path: spec.rayClusterConfig.headGroupSpec.template.metadata.annotations["checksum/config"]
+          value: 39ee0500396a3800
+
+  - it: Adds no config checksum by default
+    documentSelector:
+      path: $[?(@.kind == "RayService")].metadata.name
+      value: test-service-ray
+    asserts:
+      - notExists:
+          path: spec.rayClusterConfig.headGroupSpec.template.metadata.annotations
+      - notExists:
+          path: spec.rayClusterConfig.workerGroupSpecs[0].template.metadata.annotations

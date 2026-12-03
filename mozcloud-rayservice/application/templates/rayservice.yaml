@@ -5,6 +5,17 @@
 {{- $labelCtx := mergeOverwrite (deepCopy $labelParams) (dict "component_code" $workload.component) }}
 {{- $labelOut := include "mozcloud-rayservice.labels" (dict "context" $labelCtx "labels" (default dict $workload.labels)) | fromYaml }}
 {{- $labels := $labelOut.labels }}
+{{- /* Opt-in: hash the whole workload config onto every pod template, so any
+   values change rolls a new RayCluster on the next sync, including changes
+   KubeRay would otherwise apply in place or ignore (eg. worker group
+   min/maxReplicas, serveConfigV2). The annotation also shows which config
+   the running pods were built from. */}}
+{{- $podWorkload := $workload }}
+{{- if ($workload.checksum).enabled }}
+{{- $checksum := omit $workload "checksum" | toYaml | sha256sum | trunc 16 }}
+{{- $podAnnotations := mergeOverwrite (deepCopy (default dict $workload.annotations)) (dict "checksum/config" $checksum) }}
+{{- $podWorkload = mergeOverwrite (deepCopy $workload) (dict "annotations" $podAnnotations) }}
+{{- end }}
 ---
 apiVersion: ray.io/v1
 kind: RayService
@@ -67,7 +78,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       {{- include "mozcloud-rayservice.podTemplate" (dict
-            "workload" $workload
+            "workload" $podWorkload
             "containers" $workload.containers
             "placement" $headPlacement
             "labels" $labels
@@ -95,7 +106,7 @@ spec:
               "topologySpreadConstraints" (default $workload.topologySpreadConstraints $group.topologySpreadConstraints)
         }}
         {{- include "mozcloud-rayservice.podTemplate" (dict
-              "workload" $workload
+              "workload" $podWorkload
               "containers" $group.containers
               "placement" $groupPlacement
               "labels" $labels

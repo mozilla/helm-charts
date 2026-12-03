@@ -1,0 +1,5 @@
+# Opt-in config checksum on the pod templates.
+workloads:
+  test-service-ray:
+    checksum:
+      enabled: true

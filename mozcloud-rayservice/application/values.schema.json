@@ -85,6 +85,18 @@
           "type": "object",
           "description": "Merged onto the RayService object and every pod template"
         },
+        "checksum": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Opt-in config checksum annotation on every pod template",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Add a checksum/config annotation (sha256 of the workload values) to the head and worker pod templates, so any values change rolls a new RayCluster"
+            }
+          }
+        },
         "podSecurityContext": {
           "type": "object",
           "description": "Overrides for the pod-level securityContext, merged over MozCloud's PSS-restricted baseline"

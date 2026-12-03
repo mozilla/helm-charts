@@ -90,6 +90,13 @@ workloads: {}
 # workloads.<name>.labels / annotations (object): Merged onto the RayService
 #   object and every pod template (head and worker groups alike).
 #
+# workloads.<name>.checksum.enabled (bool, default false): Add a
+#   "checksum/config" annotation, a sha256 of this workload's values, to the
+#   head and every worker pod template. Any values change then changes the pod
+#   template, so KubeRay rolls a new RayCluster on the next sync, including
+#   changes it would otherwise apply in place (serveConfigV2, worker group
+#   replica bounds). Turning it on rolls the cluster once.
+#
 # workloads.<name>.podSecurityContext (object): Overrides for the pod-level
 #   securityContext. Defaults to MozCloud's PSS-restricted baseline:
 #   runAsNonRoot: true, runAsUser/runAsGroup: 10001, seccompProfile:
