@@ -160,6 +160,31 @@ Returns:
 
 
 {{- /*
+Fails the render when a connection draining timeout is not shorter than the
+workload's terminationGracePeriodSeconds: the pod is killed before draining
+ends. The two live on different resources, so neither the schema nor the CRDs
+can enforce this. An unset grace period counts as 30, the Kubernetes default.
+
+Params:
+  config (dict):                       (required) The resolved options.connectionDraining values.
+  terminationGracePeriodSeconds (int): (optional) The workload's grace period.
+  hostName (string):                   (required) Host name, used in the error message.
+  backendName (string):                (optional) Backend name, used in the error message.
+
+Returns:
+  (string) Empty. Fails the render when drainingTimeoutSec >= the grace period.
+*/ -}}
+{{- define "mozcloud.validateConnectionDraining" -}}
+{{- $timeout := int (dig "drainingTimeoutSec" 0 (default dict .config)) -}}
+{{- $grace := int (default 30 .terminationGracePeriodSeconds) -}}
+{{- if and $timeout (ge $timeout $grace) -}}
+  {{- $backend := ternary (printf " backend %q" .backendName) "" (not (empty .backendName)) -}}
+  {{- fail (printf "hosts.%s%s: options.connectionDraining.drainingTimeoutSec (%d) must be less than the workload's terminationGracePeriodSeconds (%d)." .hostName $backend $timeout $grace) -}}
+{{- end -}}
+{{- end -}}
+
+
+{{- /*
 A debug utility that serializes the piped-in value as pretty-printed JSON and
 immediately fails the template render with that output as the error message.
 Use this to inspect any Helm variable or context dict during template

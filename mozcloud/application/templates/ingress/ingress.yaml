@@ -103,11 +103,16 @@ ingresses:
              backend's own options block overrides them field by field. deepCopy
              keeps one backend's merge from leaking into the next iteration. */}}
           {{- $options := mergeOverwrite (deepCopy (default dict $hostConfig.options)) (deepCopy (default dict $backendConfig.options)) }}
+          {{- include "mozcloud.validateConnectionDraining" (dict "config" $options.connectionDraining "terminationGracePeriodSeconds" $workloadConfig.terminationGracePeriodSeconds "hostName" $hostName "backendName" $backendName) }}
           - path: {{ $path }}
             pathType: {{ $pathType }}
             backend:
               config:
                 name: {{ $backendName }}
+                {{- if hasKey (default dict $options.connectionDraining) "drainingTimeoutSec" }}
+                connectionDraining:
+                  drainingTimeoutSec: {{ $options.connectionDraining.drainingTimeoutSec | int }}
+                {{- end }}
                 {{- /* GKE treats a missing iap block as "leave unchanged", not
                    "off", so an explicit false must be rendered to disable IAP.
                    Omitted only when enabled is unset at host and backend level. */}}
@@ -127,7 +132,6 @@ ingresses:
                   {{- fail (printf "hosts.%s.backends.%s: options.iap.oauth2ClientId requires options.iap.oauth2ClientSecret on Ingress; the BackendConfig reads the client from that Secret." $hostName $backendName) }}
                   {{- end }}
                 {{- end }}
-                {{- /* Presence check so logSampleRate 0 is honored, not omitted. */}}
                 {{- if hasKey $options "logSampleRate" }}
                 logging:
                   {{- $sampleRate := $options.logSampleRate | float64 }}

@@ -99,6 +99,9 @@ workloads:
           type: ManagedCertificate
           create: true
         options:
+          # Also covers connection draining on a host without backends.
+          connectionDraining:
+            drainingTimeoutSec: 25
           iap:
             enabled: false
             oauth2ClientId: my-client-id
@@ -146,5 +149,48 @@ workloads:
           logSampleRate: 0
         backends:
           silenced-gateway:
+            service:
+              port: 8080
+
+      # Connection draining set on the host, inherited by one backend and
+      # turned off on the other, where 0 must render rather than be dropped.
+      draining-host:
+        domains:
+          - draining-host.dev.test-domain.com
+        addresses:
+          - mozcloud-dev-ip-v4
+        api: gateway
+        tls:
+          type: ManagedCertificate
+          create: true
+        options:
+          connectionDraining:
+            drainingTimeoutSec: 20
+        backends:
+          drained:
+            service:
+              port: 8080
+          undrained:
+            service:
+              name: undrained
+              port: 8080
+            options:
+              connectionDraining:
+                drainingTimeoutSec: 0
+
+      # An empty connectionDraining block renders nothing.
+      draining-empty-host:
+        domains:
+          - draining-empty-host.dev.test-domain.com
+        addresses:
+          - mozcloud-dev-ip-v4
+        api: gateway
+        tls:
+          type: ManagedCertificate
+          create: true
+        options:
+          connectionDraining: {}
+        backends:
+          draining-empty:
             service:
               port: 8080

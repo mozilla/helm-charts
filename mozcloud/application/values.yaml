@@ -2275,12 +2275,25 @@ workloads:
         #  sslPolicy: mozilla-intermediate
 
         # Optionally configure the log sample rate for the load balancer, IAP
-        # details, a custom backend timeout, or a Cloud Armor security policy.
+        # details, connection draining, a custom backend timeout, or a Cloud
+        # Armor security policy.
         #
         # These apply to every backend on the host. Individual backends can
         # override any of them through backends.<name>.options; see the
         # "backends" examples above.
         #options:
+        #  # Configures connection draining: how long the load balancer lets
+        #  # in-flight requests finish on a pod leaving the backend during a
+        #  # rollout. Ranges from 0 (disabled) to 3600 seconds, and must be
+        #  # less than the workload's terminationGracePeriodSeconds (30 when
+        #  # unset) or the render fails.
+        #  #
+        #  # When unset, nothing is rendered. On Ingress, the backend service
+        #  # keeps whatever value it last had, so set 0 explicitly to turn
+        #  # draining off.
+        #  #connectionDraining:
+        #  #  drainingTimeoutSec: 20
+        #
         #  # Configures Identity-Aware Proxy for the service.
         #  #iap:
         #  #  # You must explicitly enable this feature. To turn IAP off once

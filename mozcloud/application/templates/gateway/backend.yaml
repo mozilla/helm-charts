@@ -52,6 +52,7 @@ backends:
      own options block overrides them field by field. deepCopy keeps one
      backend's merge from leaking into the next iteration. */}}
   {{- $options := mergeOverwrite (deepCopy (default dict $hostConfig.options)) (deepCopy (default dict $backendConfig.options)) }}
+  {{- include "mozcloud.validateConnectionDraining" (dict "config" $options.connectionDraining "terminationGracePeriodSeconds" $workloadConfig.terminationGracePeriodSeconds "hostName" $hostName "backendName" $backendName) }}
   {{- $backendPolicy := default dict $backendConfig.backendPolicy }}
   {{- $healthCheck := default dict $backendConfig.healthCheck }}
   {{- $hostHealthCheck := default dict $options.healthCheck }}
@@ -64,9 +65,12 @@ backends:
     {{- end }}
     {{- if and (eq $provider "gke") (dig "enabled" true $backendPolicy) }}
     backendPolicy:
+      {{- if hasKey (default dict $options.connectionDraining) "drainingTimeoutSec" }}
+      connectionDraining:
+        drainingTimeoutSec: {{ $options.connectionDraining.drainingTimeoutSec | int }}
+      {{- end }}
       logging:
         enabled: true
-      {{- /* Presence check so logSampleRate 0 is honored, not omitted. */}}
       {{- if hasKey $options "logSampleRate" }}
         {{- $sampleRate := $options.logSampleRate | float64 }}
         sampleRate: {{ mulf $sampleRate 10000 | int }}
@@ -145,6 +149,7 @@ backends:
     {{- end }}
   {{- end }}
   {{- else }}
+  {{- include "mozcloud.validateConnectionDraining" (dict "config" ($hostConfig.options).connectionDraining "terminationGracePeriodSeconds" $workloadConfig.terminationGracePeriodSeconds "hostName" $hostName) }}
   {{ $workloadName }}:
     component: {{ $workloadConfig.component }}
     api: {{ default "gateway" $hostConfig.api }}
@@ -153,9 +158,12 @@ backends:
       targetPort: {{ include "mozcloud.portName" (dict "name" (default "http" $hostConfig.targetPort)) }}
     {{- if eq $provider "gke" }}
     backendPolicy:
+      {{- if hasKey (default dict ($hostConfig.options).connectionDraining) "drainingTimeoutSec" }}
+      connectionDraining:
+        drainingTimeoutSec: {{ $hostConfig.options.connectionDraining.drainingTimeoutSec | int }}
+      {{- end }}
       logging:
         enabled: true
-      {{- /* Presence check so logSampleRate 0 is honored, not omitted. */}}
       {{- if hasKey (default dict $hostConfig.options) "logSampleRate" }}
         {{- $sampleRate := $hostConfig.options.logSampleRate | float64 }}
         sampleRate: {{ mulf $sampleRate 10000 | int }}
