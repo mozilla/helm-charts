@@ -277,3 +277,4 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30

@@ -215,6 +215,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.statefulSet.serviceName | string | `""` |  |
 | workloads.default.statefulSet.volumeClaimTemplates | object | `{}` |  |
 | workloads.default.strategy | string | `"RollingUpdate"` |  |
+| workloads.default.terminationGracePeriodSeconds | int | `30` |  |
 | workloads.default.tolerations | list | `[]` |  |
 | workloads.default.topologySpreadConstraints | list | `[]` |  |
 | workloads.default.type | string | `"deployment"` |  |

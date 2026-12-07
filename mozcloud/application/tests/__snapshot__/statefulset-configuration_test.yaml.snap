@@ -158,6 +158,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
       updateStrategy:
         type: RollingUpdate
       volumeClaimTemplates:
@@ -294,6 +295,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - emptyDir: {}
               name: scratch

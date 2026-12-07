@@ -593,6 +593,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: pr789-mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - configMap:
                 name: pr789-api-service-nginx

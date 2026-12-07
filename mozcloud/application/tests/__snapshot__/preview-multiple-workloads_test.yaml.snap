@@ -478,6 +478,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: pr456-mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - configMap:
                 name: pr456-admin-service-nginx
@@ -728,6 +729,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: pr456-mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - configMap:
                 name: pr456-api-service-nginx
@@ -978,6 +980,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: pr456-mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - configMap:
                 name: pr456-web-service-nginx

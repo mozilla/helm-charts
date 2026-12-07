@@ -362,6 +362,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - ephemeral:
                 volumeClaimTemplate:
@@ -488,6 +489,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - csi:
                 driver: gcsfuse.csi.storage.gke.io
@@ -586,6 +588,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
   8: |
     apiVersion: apps/v1
     kind: Deployment
@@ -733,6 +736,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - configMap:
                 name: test-service-nginx-volumes-nginx
@@ -945,6 +949,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - name: pvc-rwo
               persistentVolumeClaim:
@@ -1049,6 +1054,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
           volumes:
             - csi:
                 driver: gcsfuse.csi.storage.gke.io

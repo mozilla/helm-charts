@@ -91,6 +91,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
   2: |
     apiVersion: apps/v1
     kind: Deployment
@@ -184,6 +185,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
   3: |
     apiVersion: apps/v1
     kind: Deployment
@@ -277,6 +279,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
   4: |
     apiVersion: argoproj.io/v1alpha1
     kind: Rollout
@@ -374,6 +377,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
   5: |
     apiVersion: apps/v1
     kind: StatefulSet
@@ -467,6 +471,7 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
+          terminationGracePeriodSeconds: 30
       updateStrategy:
         type: RollingUpdate
       volumeClaimTemplates:
