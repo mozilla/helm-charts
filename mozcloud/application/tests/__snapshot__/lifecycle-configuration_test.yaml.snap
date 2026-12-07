@@ -344,7 +344,6 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
-          terminationGracePeriodSeconds: 30
   4: |
     apiVersion: apps/v1
     kind: Deployment
@@ -543,7 +542,6 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
-          terminationGracePeriodSeconds: 30
           volumes:
             - configMap:
                 name: test-service-nginx-nginx
@@ -746,4 +744,3 @@ Configuration matches entire snapshot:
             seccompProfile:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
-          terminationGracePeriodSeconds: 30

@@ -2285,8 +2285,8 @@ workloads:
         #  # Configures connection draining: how long the load balancer lets
         #  # in-flight requests finish on a pod leaving the backend during a
         #  # rollout. Ranges from 0 (disabled) to 3600 seconds, and must be
-        #  # less than the workload's terminationGracePeriodSeconds or the
-        #  # render fails.
+        #  # less than the workload's terminationGracePeriodSeconds (30 when
+        #  # unset) or the render fails.
         #  #
         #  # When unset, nothing is rendered. On Ingress, the backend service
         #  # keeps whatever value it last had, so set 0 explicitly to turn
@@ -3088,7 +3088,7 @@ workloads:
     # perform cleanup or graceful termination before deletion.
     #
     # Default: 30, min: 1
-    terminationGracePeriodSeconds: 30
+    #terminationGracePeriodSeconds: 30
 
 # We have additional features we will want to add in the coming releases.
 #

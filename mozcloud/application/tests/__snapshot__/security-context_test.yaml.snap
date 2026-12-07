@@ -102,4 +102,3 @@ Configuration matches entire snapshot:
               - name: net.core.somaxconn
                 value: "16384"
           serviceAccountName: mozcloud-test
-          terminationGracePeriodSeconds: 30

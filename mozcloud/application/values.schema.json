@@ -2046,7 +2046,7 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 3600,
-              "description": "Seconds the load balancer lets in-flight requests finish on an endpoint being removed. 0 disables draining. Not rendered when unset. Must be less than the workload's terminationGracePeriodSeconds; the render fails otherwise."
+              "description": "Seconds the load balancer lets in-flight requests finish on an endpoint being removed. 0 disables draining. Not rendered when unset. Must be less than the workload's terminationGracePeriodSeconds (30 when unset); the render fails otherwise."
             }
           }
         },
