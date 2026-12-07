@@ -68,7 +68,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: google-oauth
+      name: drained
     spec:
       ports:
         - name: http
@@ -95,7 +95,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: my-app
+      name: draining-empty
     spec:
       ports:
         - name: http
@@ -122,7 +122,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: opt-out-full
+      name: google-oauth
     spec:
       ports:
         - name: http
@@ -149,7 +149,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: opt-out-no-healthcheck
+      name: my-app
     spec:
       ports:
         - name: http
@@ -176,7 +176,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: opt-out-no-policy
+      name: opt-out-full
     spec:
       ports:
         - name: http
@@ -203,7 +203,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: optin-open
+      name: opt-out-no-healthcheck
     spec:
       ports:
         - name: http
@@ -230,7 +230,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: optin-protected
+      name: opt-out-no-policy
     spec:
       ports:
         - name: http
@@ -257,7 +257,7 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
-      name: silenced-gateway
+      name: optin-open
     spec:
       ports:
         - name: http
@@ -270,6 +270,87 @@ Configuration matches entire snapshot:
         env_code: dev
       type: ClusterIP
   11: |
+    apiVersion: v1
+    kind: Service
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: optin-protected
+    spec:
+      ports:
+        - name: http
+          port: 8080
+          protocol: TCP
+          targetPort: http
+      selector:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/name: mozcloud-test
+        env_code: dev
+      type: ClusterIP
+  12: |
+    apiVersion: v1
+    kind: Service
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: silenced-gateway
+    spec:
+      ports:
+        - name: http
+          port: 8080
+          protocol: TCP
+          targetPort: http
+      selector:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/name: mozcloud-test
+        env_code: dev
+      type: ClusterIP
+  13: |
+    apiVersion: v1
+    kind: Service
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: undrained
+    spec:
+      ports:
+        - name: http
+          port: 8080
+          protocol: TCP
+          targetPort: http
+      selector:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/name: mozcloud-test
+        env_code: dev
+      type: ClusterIP
+  14: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -301,7 +382,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: app
-  12: |
+  15: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -327,7 +408,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: app
-  13: |
+  16: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -356,7 +437,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: app-webhook
-  14: |
+  17: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -382,7 +463,111 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: app-webhook
-  15: |
+  18: |
+    apiVersion: networking.gke.io/v1
+    kind: GCPBackendPolicy
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: drained
+    spec:
+      default:
+        connectionDraining:
+          drainingTimeoutSec: 20
+        logging:
+          enabled: true
+          sampleRate: 100000
+      targetRef:
+        group: ""
+        kind: Service
+        name: drained
+  19: |
+    apiVersion: networking.gke.io/v1
+    kind: HealthCheckPolicy
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: drained
+    spec:
+      default:
+        config:
+          httpHealthCheck:
+            requestPath: /__lbheartbeat__
+          type: HTTP
+      targetRef:
+        group: ""
+        kind: Service
+        name: drained
+  20: |
+    apiVersion: networking.gke.io/v1
+    kind: GCPBackendPolicy
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-empty
+    spec:
+      default:
+        logging:
+          enabled: true
+          sampleRate: 100000
+      targetRef:
+        group: ""
+        kind: Service
+        name: draining-empty
+  21: |
+    apiVersion: networking.gke.io/v1
+    kind: HealthCheckPolicy
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-empty
+    spec:
+      default:
+        config:
+          httpHealthCheck:
+            requestPath: /__lbheartbeat__
+          type: HTTP
+      targetRef:
+        group: ""
+        kind: Service
+        name: draining-empty
+  22: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -409,7 +594,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: google-oauth
-  16: |
+  23: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -435,7 +620,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: google-oauth
-  17: |
+  24: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -453,6 +638,8 @@ Configuration matches entire snapshot:
       name: my-app
     spec:
       default:
+        connectionDraining:
+          drainingTimeoutSec: 25
         iap:
           enabled: false
         logging:
@@ -462,7 +649,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: my-app
-  18: |
+  25: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -488,7 +675,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: my-app
-  19: |
+  26: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -513,7 +700,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: opt-out-full
-  20: |
+  27: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -539,7 +726,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: opt-out-full
-  21: |
+  28: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -564,7 +751,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: opt-out-no-healthcheck
-  22: |
+  29: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -590,7 +777,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: opt-out-no-policy
-  23: |
+  30: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -617,7 +804,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: optin-open
-  24: |
+  31: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -643,7 +830,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: optin-open
-  25: |
+  32: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -670,7 +857,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: optin-protected
-  26: |
+  33: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -696,7 +883,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: optin-protected
-  27: |
+  34: |
     apiVersion: networking.gke.io/v1
     kind: GCPBackendPolicy
     metadata:
@@ -721,7 +908,7 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: silenced-gateway
-  28: |
+  35: |
     apiVersion: networking.gke.io/v1
     kind: HealthCheckPolicy
     metadata:
@@ -747,3 +934,56 @@ Configuration matches entire snapshot:
         group: ""
         kind: Service
         name: silenced-gateway
+  36: |
+    apiVersion: networking.gke.io/v1
+    kind: GCPBackendPolicy
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: undrained
+    spec:
+      default:
+        connectionDraining:
+          drainingTimeoutSec: 0
+        logging:
+          enabled: true
+          sampleRate: 100000
+      targetRef:
+        group: ""
+        kind: Service
+        name: undrained
+  37: |
+    apiVersion: networking.gke.io/v1
+    kind: HealthCheckPolicy
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: undrained
+    spec:
+      default:
+        config:
+          httpHealthCheck:
+            requestPath: /__lbheartbeat__
+          type: HTTP
+      targetRef:
+        group: ""
+        kind: Service
+        name: undrained

@@ -172,3 +172,47 @@ workloads:
             options:
               iap:
                 enabled: true
+
+      # Connection draining set on the host, inherited by one backend and
+      # turned off on the other. 0 must render explicitly, since a missing
+      # block leaves the backend service's last value in place.
+      draining-host:
+        domains:
+          - draining-host.dev.test-domain.com
+        addresses:
+          - mozcloud-dev-ip-v4
+        api: ingress
+        tls:
+          type: ManagedCertificate
+          create: true
+        options:
+          connectionDraining:
+            drainingTimeoutSec: 20
+        backends:
+          drained:
+            path: /
+          undrained:
+            path: /undrained
+            pathType: Exact
+            service:
+              name: undrained
+            options:
+              connectionDraining:
+                drainingTimeoutSec: 0
+
+      # An empty connectionDraining block must render nothing: GKE reads an
+      # empty block as a 0s timeout.
+      draining-empty-host:
+        domains:
+          - draining-empty-host.dev.test-domain.com
+        addresses:
+          - mozcloud-dev-ip-v4
+        api: ingress
+        tls:
+          type: ManagedCertificate
+          create: true
+        options:
+          connectionDraining: {}
+        backends:
+          draining-empty:
+            path: /

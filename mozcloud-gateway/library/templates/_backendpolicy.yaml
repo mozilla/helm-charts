@@ -11,7 +11,7 @@ metadata:
 spec:
   default:
     {{- $config := $backend_policy.config }}
-    {{- if ($config.connectionDraining).drainingTimeoutSec }}
+    {{- if hasKey (default dict $config.connectionDraining) "drainingTimeoutSec" }}
     connectionDraining:
       drainingTimeoutSec: {{ $config.connectionDraining.drainingTimeoutSec }}
     {{- end }}

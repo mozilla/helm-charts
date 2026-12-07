@@ -194,3 +194,51 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: "timeoutSec.*minimum"
+
+  - it: Connection draining renders when set, including 0, and never as an empty block
+    template: gke/backend.yaml
+    asserts:
+      - equal:
+          path: spec.default.connectionDraining.drainingTimeoutSec
+          value: 20
+        documentSelector:
+          path: $[?(@.kind == "GCPBackendPolicy")].metadata.name
+          value: drained
+      - equal:
+          path: spec.default.connectionDraining.drainingTimeoutSec
+          value: 0
+        documentSelector:
+          path: $[?(@.kind == "GCPBackendPolicy")].metadata.name
+          value: undrained
+      - equal:
+          path: spec.default.connectionDraining.drainingTimeoutSec
+          value: 25
+        documentSelector:
+          path: $[?(@.kind == "GCPBackendPolicy")].metadata.name
+          value: my-app
+      - notExists:
+          path: spec.default.connectionDraining
+        documentSelector:
+          path: $[?(@.kind == "GCPBackendPolicy")].metadata.name
+          value: draining-empty
+      - notExists:
+          path: spec.default.connectionDraining
+        documentSelector:
+          path: $[?(@.kind == "GCPBackendPolicy")].metadata.name
+          value: app
+
+  - it: Fails when drainingTimeoutSec is not below terminationGracePeriodSeconds
+    template: gke/backend.yaml
+    set:
+      workloads.my-app.terminationGracePeriodSeconds: 20
+    asserts:
+      - failedTemplate:
+          errorPattern: "drainingTimeoutSec \\(2[05]\\) must be less than the workload's terminationGracePeriodSeconds \\(20\\)"
+
+  - it: Fails on a host without backends when drainingTimeoutSec reaches the default grace period
+    template: gke/backend.yaml
+    set:
+      workloads.my-app.hosts.iap-off-host.options.connectionDraining.drainingTimeoutSec: 30
+    asserts:
+      - failedTemplate:
+          errorPattern: "hosts.iap-off-host: options.connectionDraining.drainingTimeoutSec \\(30\\) must be less than the workload's terminationGracePeriodSeconds \\(30\\)"

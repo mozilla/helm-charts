@@ -80,6 +80,108 @@ Configuration matches entire snapshot:
         mozcloud_chart: mozcloud
         mozcloud_chart_version: 1.0.0
         realm: nonprod
+      name: draining-empty
+    spec:
+      logging:
+        enable: true
+        sampleRate: 0.1
+  5: |
+    apiVersion: networking.gke.io/v1
+    kind: ManagedCertificate
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-empty-host-dev-test-domain-com
+    spec:
+      domains:
+        - draining-empty-host.dev.test-domain.com
+  6: |
+    apiVersion: cloud.google.com/v1
+    kind: BackendConfig
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: drained
+    spec:
+      connectionDraining:
+        drainingTimeoutSec: 20
+      logging:
+        enable: true
+        sampleRate: 0.1
+  7: |
+    apiVersion: cloud.google.com/v1
+    kind: BackendConfig
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: undrained
+    spec:
+      connectionDraining:
+        drainingTimeoutSec: 0
+      logging:
+        enable: true
+        sampleRate: 0.1
+  8: |
+    apiVersion: networking.gke.io/v1
+    kind: ManagedCertificate
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-host-dev-test-domain-com
+    spec:
+      domains:
+        - draining-host.dev.test-domain.com
+  9: |
+    apiVersion: cloud.google.com/v1
+    kind: BackendConfig
+    metadata:
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
       name: host-client-optin
     spec:
       iap:
@@ -90,7 +192,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.1
-  5: |
+  10: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -110,7 +212,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.1
-  6: |
+  11: |
     apiVersion: networking.gke.io/v1
     kind: ManagedCertificate
     metadata:
@@ -129,7 +231,7 @@ Configuration matches entire snapshot:
     spec:
       domains:
         - host-client-host.dev.test-domain.com
-  7: |
+  12: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -154,7 +256,7 @@ Configuration matches entire snapshot:
       securityPolicy:
         name: host-policy
       timeoutSec: 120
-  8: |
+  13: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -179,7 +281,7 @@ Configuration matches entire snapshot:
       securityPolicy:
         name: host-policy
       timeoutSec: 300
-  9: |
+  14: |
     apiVersion: networking.gke.io/v1
     kind: ManagedCertificate
     metadata:
@@ -198,7 +300,7 @@ Configuration matches entire snapshot:
     spec:
       domains:
         - iap-host.dev.test-domain.com
-  10: |
+  15: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -218,7 +320,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.5
-  11: |
+  16: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -238,7 +340,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0
-  12: |
+  17: |
     apiVersion: networking.gke.io/v1
     kind: ManagedCertificate
     metadata:
@@ -257,7 +359,7 @@ Configuration matches entire snapshot:
     spec:
       domains:
         - log-sample-host.dev.test-domain.com
-  13: |
+  18: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -279,7 +381,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.1
-  14: |
+  19: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -301,7 +403,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.1
-  15: |
+  20: |
     apiVersion: networking.gke.io/v1
     kind: ManagedCertificate
     metadata:
@@ -320,7 +422,7 @@ Configuration matches entire snapshot:
     spec:
       domains:
         - optin-host.dev.test-domain.com
-  16: |
+  21: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -342,7 +444,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.1
-  17: |
+  22: |
     apiVersion: cloud.google.com/v1
     kind: BackendConfig
     metadata:
@@ -364,7 +466,7 @@ Configuration matches entire snapshot:
       logging:
         enable: true
         sampleRate: 0.1
-  18: |
+  23: |
     apiVersion: networking.gke.io/v1
     kind: ManagedCertificate
     metadata:
@@ -383,7 +485,7 @@ Configuration matches entire snapshot:
     spec:
       domains:
         - shared-service-host.dev.test-domain.com
-  19: |
+  24: |
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -423,7 +525,7 @@ Configuration matches entire snapshot:
                       number: 8080
                 path: /webhook
                 pathType: Exact
-  20: |
+  25: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -453,7 +555,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  21: |
+  26: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -483,7 +585,164 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  22: |
+  27: |
+    apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      annotations:
+        kubernetes.io/ingress.class: gce
+        kubernetes.io/ingress.global-static-ip-name: mozcloud-dev-ip-v4
+        networking.gke.io/managed-certificates: draining-empty-host-dev-test-domain-com
+        networking.gke.io/v1beta1.FrontendConfig: draining-empty-host
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-empty-host
+    spec:
+      defaultBackend:
+        service:
+          name: draining-empty
+          port:
+            number: 8080
+  28: |
+    apiVersion: v1
+    kind: Service
+    metadata:
+      annotations:
+        cloud.google.com/backend-config: '{"default": "draining-empty"}'
+        cloud.google.com/neg: '{"ingress": true}'
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-empty
+    spec:
+      ports:
+        - name: http
+          port: 8080
+          protocol: TCP
+          targetPort: http
+      selector:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/name: mozcloud-test
+        env_code: dev
+      type: ClusterIP
+  29: |
+    apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      annotations:
+        kubernetes.io/ingress.class: gce
+        kubernetes.io/ingress.global-static-ip-name: mozcloud-dev-ip-v4
+        networking.gke.io/managed-certificates: draining-host-dev-test-domain-com
+        networking.gke.io/v1beta1.FrontendConfig: draining-host
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: draining-host
+    spec:
+      rules:
+        - host: draining-host.dev.test-domain.com
+          http:
+            paths:
+              - backend:
+                  service:
+                    name: drained
+                    port:
+                      number: 8080
+                path: /
+                pathType: Prefix
+              - backend:
+                  service:
+                    name: undrained
+                    port:
+                      number: 8080
+                path: /undrained
+                pathType: Exact
+  30: |
+    apiVersion: v1
+    kind: Service
+    metadata:
+      annotations:
+        cloud.google.com/backend-config: '{"default": "drained"}'
+        cloud.google.com/neg: '{"ingress": true}'
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: drained
+    spec:
+      ports:
+        - name: http
+          port: 8080
+          protocol: TCP
+          targetPort: http
+      selector:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/name: mozcloud-test
+        env_code: dev
+      type: ClusterIP
+  31: |
+    apiVersion: v1
+    kind: Service
+    metadata:
+      annotations:
+        cloud.google.com/backend-config: '{"default": "undrained"}'
+        cloud.google.com/neg: '{"ingress": true}'
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: app
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        realm: nonprod
+      name: undrained
+    spec:
+      ports:
+        - name: http
+          port: 8080
+          protocol: TCP
+          targetPort: http
+      selector:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/name: mozcloud-test
+        env_code: dev
+      type: ClusterIP
+  32: |
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -523,7 +782,7 @@ Configuration matches entire snapshot:
                       number: 8080
                 path: /
                 pathType: Prefix
-  23: |
+  33: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -553,7 +812,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  24: |
+  34: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -583,7 +842,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  25: |
+  35: |
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -623,7 +882,7 @@ Configuration matches entire snapshot:
                       number: 8080
                 path: /bugzilla_webhook
                 pathType: Exact
-  26: |
+  36: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -653,7 +912,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  27: |
+  37: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -683,7 +942,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  28: |
+  38: |
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -723,7 +982,7 @@ Configuration matches entire snapshot:
                       number: 8080
                 path: /quiet
                 pathType: Exact
-  29: |
+  39: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -753,7 +1012,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  30: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -783,7 +1042,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  31: |
+  41: |
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -823,7 +1082,7 @@ Configuration matches entire snapshot:
                       number: 8080
                 path: /admin
                 pathType: Exact
-  32: |
+  42: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -853,7 +1112,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  33: |
+  43: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -883,7 +1142,7 @@ Configuration matches entire snapshot:
         app.kubernetes.io/name: mozcloud-test
         env_code: dev
       type: ClusterIP
-  34: |
+  44: |
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -923,7 +1182,7 @@ Configuration matches entire snapshot:
                       number: 8080
                 path: /
                 pathType: Prefix
-  35: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:

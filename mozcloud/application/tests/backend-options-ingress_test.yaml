@@ -203,3 +203,67 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: "conflicting IAP postures"
+
+  - it: Connection draining renders when set, including 0, and never as an empty block
+    template: gke/ingress.yaml
+    asserts:
+      - equal:
+          path: spec.connectionDraining.drainingTimeoutSec
+          value: 20
+        documentSelector:
+          path: $[?(@.kind == "BackendConfig")].metadata.name
+          value: drained
+      - equal:
+          path: spec.connectionDraining.drainingTimeoutSec
+          value: 0
+        documentSelector:
+          path: $[?(@.kind == "BackendConfig")].metadata.name
+          value: undrained
+      - notExists:
+          path: spec.connectionDraining
+        documentSelector:
+          path: $[?(@.kind == "BackendConfig")].metadata.name
+          value: draining-empty
+      - notExists:
+          path: spec.connectionDraining
+        documentSelector:
+          path: $[?(@.kind == "BackendConfig")].metadata.name
+          value: app
+
+  # Schema rejections are kept as `set` because the point is an invalid value
+  # that should never appear in a values file.
+  - it: Schema rejects a negative drainingTimeoutSec
+    set:
+      workloads.my-app.hosts.draining-host.options.connectionDraining.drainingTimeoutSec: -1
+    asserts:
+      - failedTemplate:
+          errorPattern: "drainingTimeoutSec.*minimum"
+
+  - it: Schema rejects a drainingTimeoutSec above 3600
+    set:
+      workloads.my-app.hosts.draining-host.options.connectionDraining.drainingTimeoutSec: 3601
+    asserts:
+      - failedTemplate:
+          errorPattern: "drainingTimeoutSec.*maximum"
+
+  - it: Schema rejects a non-integer drainingTimeoutSec
+    set:
+      workloads.my-app.hosts.draining-host.options.connectionDraining.drainingTimeoutSec: "20"
+    asserts:
+      - failedTemplate:
+          errorPattern: "drainingTimeoutSec"
+
+  - it: Schema rejects unknown keys under connectionDraining
+    set:
+      workloads.my-app.hosts.draining-host.options.connectionDraining.enabled: true
+    asserts:
+      - failedTemplate:
+          errorPattern: "connectionDraining.*enabled"
+
+  - it: Fails when drainingTimeoutSec is not below terminationGracePeriodSeconds
+    template: ingress/ingress.yaml
+    set:
+      workloads.my-app.terminationGracePeriodSeconds: 20
+    asserts:
+      - failedTemplate:
+          errorPattern: 'backend "drained": options.connectionDraining.drainingTimeoutSec \(20\) must be less than the workload''s terminationGracePeriodSeconds \(20\)'
