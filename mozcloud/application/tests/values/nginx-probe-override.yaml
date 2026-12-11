@@ -9,5 +9,5 @@ workloads:
         liveness:
           probes:
             initialDelaySeconds: 5
-            timeoutSeconds: 2
+            timeoutSeconds: 3
             failureThreshold: 3

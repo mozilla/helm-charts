@@ -2877,8 +2877,9 @@ workloads:
       # By default, the nginx sidecar copies its readiness and liveness probe
       # settings from the app container's healthCheck (the sole container, or
       # the one named after the workload). Any field set here overrides just
-      # that field. Probe paths are fixed: /__lbheartbeat__ for readiness and
-      # /__nginxheartbeat__ for liveness.
+      # that field. The readiness path and httpHeaders also follow the app
+      # container (default /__lbheartbeat__); the liveness path is fixed at
+      # /__nginxheartbeat__.
       #
       # Example:
       #
@@ -2896,7 +2897,7 @@ workloads:
       # Optionally configure a lifecycle hook for the nginx sidecar container.
       #
       # When set, this lifecycle configuration is also inherited by any
-      # application or init containers in the same workload that do not have
+      # application containers in the same workload that do not have
       # their own lifecycle configuration. This ensures a consistent graceful
       # shutdown window across all containers. A container can opt out by
       # setting "lifecycle: {}" explicitly.

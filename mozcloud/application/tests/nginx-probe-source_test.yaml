@@ -47,13 +47,21 @@ tests:
           value: 5
       - equal:
           path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.timeoutSeconds
-          value: 2
+          value: 3
       - equal:
           path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.failureThreshold
           value: 3
+      # Not overridden, so it keeps the value it had without nginx.healthCheck
       - equal:
           path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.periodSeconds
           value: 6
+
+  - it: NGINX probe override rejects initialDelaySeconds 0
+    set:
+      workloads.web.nginx.healthCheck.liveness.probes.initialDelaySeconds: 0
+    asserts:
+      - failedTemplate:
+          errorPattern: "initialDelaySeconds"
 
   # FIXME MZCLD-4868
   - it: NGINX requires a matching container when multiple containers are enabled
