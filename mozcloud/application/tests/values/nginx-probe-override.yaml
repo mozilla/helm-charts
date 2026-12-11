@@ -1,0 +1,13 @@
+---
+workloads:
+  web:
+    nginx:
+      healthCheck:
+        readiness:
+          probes:
+            failureThreshold: 5
+        liveness:
+          probes:
+            initialDelaySeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3

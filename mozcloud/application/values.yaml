@@ -2844,6 +2844,25 @@ workloads:
         repository: us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged
         tag: "1.31"
 
+      # By default, the nginx sidecar copies its readiness and liveness probe
+      # settings from the app container's healthCheck (the sole container, or
+      # the one named after the workload). Any field set here overrides just
+      # that field. Probe paths are fixed: /__lbheartbeat__ for readiness and
+      # /__nginxheartbeat__ for liveness.
+      #
+      # Example:
+      #
+      #   healthCheck:
+      #     readiness:
+      #       probes:
+      #         failureThreshold: 10
+      #
+      healthCheck:
+        liveness:
+          probes: {}
+        readiness:
+          probes: {}
+
       # Optionally configure a lifecycle hook for the nginx sidecar container.
       #
       # When set, this lifecycle configuration is also inherited by any

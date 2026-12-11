@@ -1614,6 +1614,30 @@
               "configMap": {
                 "type": "string"
               },
+              "healthCheck": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "liveness": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "probes": {
+                        "$ref": "#/$defs/probeSettings"
+                      }
+                    }
+                  },
+                  "readiness": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "probes": {
+                        "$ref": "#/$defs/probeSettings"
+                      }
+                    }
+                  }
+                }
+              },
               "lifecycle": {
                 "$ref": "#/$defs/lifecycle"
               },
@@ -2196,6 +2220,32 @@
         }
       ],
       "description": "Target port for the httpGet probe: a port number, or the name of a port declared on this container. Defaults to the container's primary port. A number is needed to reach a port owned by another container in the pod (such as the nginx sidecar's 8080), because a port name only resolves against the probed container's own ports. Not inherited from readiness by liveness or startup, and cannot be combined with exec or tcpSocket."
+    },
+    "probeSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "failureThreshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "initialDelaySeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "periodSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "successThreshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     },
     "gcsFuseSidecar": {
       "type": "object",

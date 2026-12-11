@@ -30,6 +30,31 @@ tests:
           path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.initialDelaySeconds
           value: 15
 
+  - it: NGINX probe settings override the app container field by field
+    values:
+      - values/globals.yaml
+      - values/nginx-probe-source.yaml
+      - values/nginx-probe-override.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name=="nginx")].readinessProbe.failureThreshold
+          value: 5
+      - equal:
+          path: spec.template.spec.containers[?(@.name=="nginx")].readinessProbe.httpGet.path
+          value: /web-ready
+      - equal:
+          path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.initialDelaySeconds
+          value: 5
+      - equal:
+          path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.timeoutSeconds
+          value: 2
+      - equal:
+          path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.failureThreshold
+          value: 3
+      - equal:
+          path: spec.template.spec.containers[?(@.name=="nginx")].livenessProbe.periodSeconds
+          value: 6
+
   # FIXME MZCLD-4868
   - it: NGINX requires a matching container when multiple containers are enabled
     set:
