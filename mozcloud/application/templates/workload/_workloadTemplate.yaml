@@ -57,12 +57,12 @@ Returns:
   {{- end }}
 {{- end }}
 {{- /* If nginx.lifecycle is explicitly set, propagate it to any app container
-     that does not have its own lifecycle configuration. */}}
+     that does not set lifecycle. hasKey so an explicit {} opts out. */}}
 {{- $nginxLifecycle := ($config.nginx).lifecycle }}
 {{- if $nginxLifecycle }}
   {{- $enrichedContainers := dict }}
   {{- range $containerName, $containerConfig := $containers }}
-    {{- if not $containerConfig.lifecycle }}
+    {{- if not (hasKey $containerConfig "lifecycle") }}
       {{- $containerConfig = mergeOverwrite (deepCopy $containerConfig) (dict "lifecycle" $nginxLifecycle) }}
     {{- end }}
     {{- $_ := set $enrichedContainers $containerName $containerConfig }}

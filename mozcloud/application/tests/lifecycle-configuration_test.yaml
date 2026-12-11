@@ -100,5 +100,8 @@ tests:
           value: ["/bin/sh", "-c", "sleep 30"]
       # worker container has its own lifecycle and is not overridden
       - equal:
-          path: spec.template.spec.containers[2].lifecycle.preStop.exec.command
+          path: spec.template.spec.containers[?(@.name=="worker")].lifecycle.preStop.exec.command
           value: ["/bin/sh", "-c", "sleep 10"]
+      # statsd sets lifecycle: {} explicitly to opt out of inheritance
+      - notExists:
+          path: spec.template.spec.containers[?(@.name=="statsd")].lifecycle

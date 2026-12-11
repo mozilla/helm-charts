@@ -1649,9 +1649,13 @@ workloads:
         #       exec:
         #         command: ["/bin/sh", "-c", "curl -sf http://localhost:8080/started"]
         #
+        # Containers without a lifecycle inherit nginx.lifecycle, if set. To opt
+        # out (e.g. an image without a shell), set "lifecycle: {}" explicitly.
+        # Left commented here because a default {} would opt out every container.
+        #
         # For full lifecycle hook documentation, see:
         # https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
-        lifecycle: {}
+        #lifecycle: {}
 
         # Optionally configure a custom port for your container. The default
         # value is 8000.
@@ -2894,7 +2898,8 @@ workloads:
       # When set, this lifecycle configuration is also inherited by any
       # application or init containers in the same workload that do not have
       # their own lifecycle configuration. This ensures a consistent graceful
-      # shutdown window across all containers.
+      # shutdown window across all containers. A container can opt out by
+      # setting "lifecycle: {}" explicitly.
       #
       # Example — graceful shutdown with a preStop sleep:
       #
