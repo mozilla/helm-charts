@@ -868,6 +868,12 @@ tasks:
           #     - name: my-secret  # Should match an external secret/secret name.
           #       type: secret
           #       path: /path/to/secret_file.txt
+          #       # Optional, configMap and secret only: mount just the listed keys. Pod
+          #       # volumes are de-duplicated by name (first wins), so keep items the
+          #       # same wherever this volume is declared.
+          #       items:
+          #         - key: my-key
+          #           path: my-key.txt
           #     - name: my-pvc-volume
           #       type: persistentVolume
           #       path: /path/to/mount
@@ -1661,9 +1667,13 @@ workloads:
         #       exec:
         #         command: ["/bin/sh", "-c", "curl -sf http://localhost:8080/started"]
         #
+        # Containers without a lifecycle inherit nginx.lifecycle, if set. To opt
+        # out (e.g. an image without a shell), set "lifecycle: {}" explicitly.
+        # Left commented here because a default {} would opt out every container.
+        #
         # For full lifecycle hook documentation, see:
         # https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
-        lifecycle: {}
+        #lifecycle: {}
 
         # Optionally configure a custom port for your container. The default
         # value is 8000.
@@ -1873,6 +1883,12 @@ workloads:
         #     - name: my-secret  # Should match an external secret/secret name.
         #       type: secret
         #       path: /path/to/secret_file.txt
+        #       # Optional, configMap and secret only: mount just the listed keys. Pod
+        #       # volumes are de-duplicated by name (first wins), so keep items the
+        #       # same wherever this volume is declared.
+        #       items:
+        #         - key: my-key
+        #           path: my-key.txt
         #     - name: my-pvc-volume
         #       type: persistentVolume
         #       path: /path/to/mount
@@ -2770,6 +2786,12 @@ workloads:
         #     - name: my-secret  # Should match an external secret/secret name.
         #       type: secret
         #       path: /path/to/secret_file.txt
+        #       # Optional, configMap and secret only: mount just the listed keys. Pod
+        #       # volumes are de-duplicated by name (first wins), so keep items the
+        #       # same wherever this volume is declared.
+        #       items:
+        #         - key: my-key
+        #           path: my-key.txt
         #     - name: my-pvc-volume
         #       type: persistentVolume
         #       path: /path/to/mount
@@ -2856,18 +2878,47 @@ workloads:
     #     #     - name: nginx-proxy-cache
     #     #       type: emptyDir
     #     #       path: /media/nginx-proxy-cache
+    #     #     - name: my-htpasswd  # Should match an external secret/secret name.
+    #     #       type: secret
+    #     #       path: /etc/nginx/htpasswd
+    #     #       # Optional, as for a container's volumes. Pod volumes are
+    #     #       # de-duplicated by name (first wins), so keep items consistent.
+    #     #       items:
+    #     #         - key: htpasswd
+    #     #           path: htpasswd
     nginx:
       enabled: true
       image:
         repository: us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged
         tag: "1.31"
 
+      # By default, the nginx sidecar copies its readiness and liveness probe
+      # settings from the app container's healthCheck (the sole container, or
+      # the one named after the workload). Any field set here overrides just
+      # that field. The readiness path and httpHeaders also follow the app
+      # container (default /__lbheartbeat__); the liveness path is fixed at
+      # /__nginxheartbeat__.
+      #
+      # Example:
+      #
+      #   healthCheck:
+      #     readiness:
+      #       probes:
+      #         failureThreshold: 10
+      #
+      healthCheck:
+        liveness:
+          probes: {}
+        readiness:
+          probes: {}
+
       # Optionally configure a lifecycle hook for the nginx sidecar container.
       #
       # When set, this lifecycle configuration is also inherited by any
-      # application or init containers in the same workload that do not have
+      # application containers in the same workload that do not have
       # their own lifecycle configuration. This ensures a consistent graceful
-      # shutdown window across all containers.
+      # shutdown window across all containers. A container can opt out by
+      # setting "lifecycle: {}" explicitly.
       #
       # Example — graceful shutdown with a preStop sleep:
       #

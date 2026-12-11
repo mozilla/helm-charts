@@ -57,12 +57,12 @@ Returns:
   {{- end }}
 {{- end }}
 {{- /* If nginx.lifecycle is explicitly set, propagate it to any app container
-     that does not have its own lifecycle configuration. */}}
+     that does not set lifecycle. hasKey so an explicit {} opts out. */}}
 {{- $nginxLifecycle := ($config.nginx).lifecycle }}
 {{- if $nginxLifecycle }}
   {{- $enrichedContainers := dict }}
   {{- range $containerName, $containerConfig := $containers }}
-    {{- if not $containerConfig.lifecycle }}
+    {{- if not (hasKey $containerConfig "lifecycle") }}
       {{- $containerConfig = mergeOverwrite (deepCopy $containerConfig) (dict "lifecycle" $nginxLifecycle) }}
     {{- end }}
     {{- $_ := set $enrichedContainers $containerName $containerConfig }}
@@ -187,7 +187,9 @@ template:
             {{- end }}
             path: {{ default "/__lbheartbeat__" (($container.healthCheck).readiness).path }}
             port: http
-          {{- $probeSettings := default dict (($container.healthCheck).readiness).probes }}
+          {{- /* nginx.healthCheck probe fields override the app container's, field by field. */}}
+          {{- $nginxHealthCheck := default dict ($config.nginx).healthCheck }}
+          {{- $probeSettings := mergeOverwrite (deepCopy (default dict (($container.healthCheck).readiness).probes)) (default dict ($nginxHealthCheck.readiness).probes) }}
           initialDelaySeconds: {{ default 10 ($probeSettings.initialDelaySeconds) }}
           periodSeconds: {{ default 6 ($probeSettings.periodSeconds) }}
           timeoutSeconds: {{ default 5 ($probeSettings.timeoutSeconds) }}
@@ -197,7 +199,7 @@ template:
           httpGet:
             path: /__nginxheartbeat__
             port: http
-          {{- $probeSettings = default dict (($container.healthCheck).liveness).probes }}
+          {{- $probeSettings = mergeOverwrite (deepCopy (default dict (($container.healthCheck).liveness).probes)) (default dict ($nginxHealthCheck.liveness).probes) }}
           initialDelaySeconds: {{ default 5 ($probeSettings.initialDelaySeconds) }}
           periodSeconds: {{ default 6 ($probeSettings.periodSeconds) }}
           timeoutSeconds: {{ default 2 ($probeSettings.timeoutSeconds) }}

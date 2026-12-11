@@ -156,7 +156,6 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.image.repository | string | `""` |  |
 | workloads.default.containers.default.image.tag | string | `""` |  |
 | workloads.default.containers.default.imagePullPolicy | string | `"Always"` |  |
-| workloads.default.containers.default.lifecycle | object | `{}` |  |
 | workloads.default.containers.default.port | int | `8000` |  |
 | workloads.default.containers.default.portName | string | `""` |  |
 | workloads.default.containers.default.resources.cpu | string | `"100m"` |  |
@@ -196,6 +195,8 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
 | workloads.default.labels | object | `{}` |  |
 | workloads.default.nginx.enabled | bool | `true` |  |
+| workloads.default.nginx.healthCheck.liveness.probes | object | `{}` |  |
+| workloads.default.nginx.healthCheck.readiness.probes | object | `{}` |  |
 | workloads.default.nginx.image.repository | string | `"us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged"` |  |
 | workloads.default.nginx.image.tag | string | `"1.31"` |  |
 | workloads.default.nginx.lifecycle | object | `{}` |  |

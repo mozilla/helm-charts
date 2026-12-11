@@ -1614,6 +1614,31 @@
               "configMap": {
                 "type": "string"
               },
+              "healthCheck": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Per-field overrides for the nginx sidecar's probe settings, which otherwise follow the app container's healthCheck.",
+                "properties": {
+                  "liveness": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "probes": {
+                        "$ref": "#/$defs/probeSettings"
+                      }
+                    }
+                  },
+                  "readiness": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "probes": {
+                        "$ref": "#/$defs/probeSettings"
+                      }
+                    }
+                  }
+                }
+              },
               "lifecycle": {
                 "$ref": "#/$defs/lifecycle"
               },
@@ -1668,6 +1693,32 @@
                     },
                     "path": {
                       "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "description": "Keys to project into the volume. Only for configMap and secret volumes. Pod volumes are de-duplicated by name (first declaration wins), so a volume declared in several containers should use the same items everywhere.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "mode": {
+                            "type": "integer",
+                            "description": "File mode bits, as a decimal integer (e.g. 256 for 0400).",
+                            "minimum": 0,
+                            "maximum": 511
+                          },
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "path"
+                        ]
+                      }
                     },
                     "key": {
                       "type": "string"
@@ -2252,6 +2303,34 @@
       ],
       "description": "Target port for the httpGet probe: a port number, or the name of a port declared on this container. Defaults to the container's primary port. A number is needed to reach a port owned by another container in the pod (such as the nginx sidecar's 8080), because a port name only resolves against the probed container's own ports. Not inherited from readiness by liveness or startup, and cannot be combined with exec or tcpSocket."
     },
+    "probeSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "failureThreshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "initialDelaySeconds": {
+          "type": "integer",
+          "description": "Must be at least 1; the template treats 0 as unset and falls back to the default.",
+          "minimum": 1
+        },
+        "periodSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "successThreshold": {
+          "type": "integer",
+          "description": "Must be 1 for liveness probes; Kubernetes rejects other values.",
+          "minimum": 1
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
     "gcsFuseSidecar": {
       "type": "object",
       "additionalProperties": false,
@@ -2486,6 +2565,32 @@
               },
               "path": {
                 "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "description": "Keys to project into the volume. Only for configMap and secret volumes. Pod volumes are de-duplicated by name (first declaration wins), so a volume declared in several containers should use the same items everywhere.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "integer",
+                      "description": "File mode bits, as a decimal integer (e.g. 256 for 0400).",
+                      "minimum": 0,
+                      "maximum": 511
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "path"
+                  ]
+                }
               },
               "key": {
                 "type": "string"

@@ -70,6 +70,12 @@ workloads:
         image:
           repository: test-repo/test-image
           tag: 1.0.0
+      # Explicit empty lifecycle opts out of nginx.lifecycle inheritance.
+      statsd:
+        image:
+          repository: test-repo/test-image
+          tag: 1.0.0
+        lifecycle: {}
       worker:
         image:
           repository: test-repo/test-image

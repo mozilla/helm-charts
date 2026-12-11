@@ -491,6 +491,45 @@ tests:
         documentSelector:
           path: $[?(@.kind == "Deployment")].metadata.name
           value: test-service-nginx-volumes
+      # items on secret and configMap volumes render under the volume source.
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: antenna-htpasswd
+            secret:
+              secretName: antenna-htpasswd
+              items:
+                - key: antenna.htpasswd
+                  path: antenna.htpasswd
+        template: workload/deployment.yaml
+        documentSelector:
+          path: $[?(@.kind == "Deployment")].metadata.name
+          value: test-service-nginx-volumes
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-config
+            configMap:
+              name: app-config
+              items:
+                - key: app.ini
+                  path: app.ini
+                  mode: 256
+        template: workload/deployment.yaml
+        documentSelector:
+          path: $[?(@.kind == "Deployment")].metadata.name
+          value: test-service
+      # A volume without items renders no items key.
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-extra-config
+            configMap:
+              name: nginx-extra-config
+        template: workload/deployment.yaml
+        documentSelector:
+          path: $[?(@.kind == "Deployment")].metadata.name
+          value: test-service-nginx-volumes
       # nginx.volumes is ignored when the sidecar is disabled.
       - notContains:
           path: spec.template.spec.volumes
