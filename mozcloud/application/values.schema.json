@@ -1798,6 +1798,61 @@
             "minimum": 1,
             "default": 30
           },
+          "dnsPolicy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pod DNS policy. Unset keeps the Kubernetes default (ClusterFirst).",
+            "enum": [
+              "ClusterFirst",
+              "ClusterFirstWithHostNet",
+              "Default",
+              "None",
+              null
+            ]
+          },
+          "dnsConfig": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Pod DNS resolver configuration. Required when dnsPolicy is None.",
+            "additionalProperties": false,
+            "properties": {
+              "nameservers": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "searches": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "deployment": {
             "type": "object",
             "description": "Configuration specific to Deployment workloads.",
