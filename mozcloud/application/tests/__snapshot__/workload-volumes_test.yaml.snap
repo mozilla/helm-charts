@@ -355,6 +355,8 @@ Configuration matches entire snapshot:
                   readOnly: true
                 - mountPath: /data/ephemeral-scratch
                   name: ephemeral-scratch
+                - mountPath: /etc/app
+                  name: app-config
           securityContext:
             runAsGroup: 10001
             runAsNonRoot: true
@@ -363,6 +365,13 @@ Configuration matches entire snapshot:
               type: RuntimeDefault
           serviceAccountName: mozcloud-test
           volumes:
+            - configMap:
+                items:
+                  - key: app.ini
+                    mode: 256
+                    path: app.ini
+                name: app-config
+              name: app-config
             - ephemeral:
                 volumeClaimTemplate:
                   spec:
@@ -682,6 +691,9 @@ Configuration matches entire snapshot:
                   name: nginx-extra-config
                   readOnly: true
                   subPath: extra.conf
+                - mountPath: /etc/nginx/htpasswd
+                  name: antenna-htpasswd
+                  readOnly: true
             - envFrom:
                 - secretRef:
                     name: test-chart-secrets
@@ -737,6 +749,12 @@ Configuration matches entire snapshot:
             - configMap:
                 name: test-service-nginx-volumes-nginx
               name: nginx-conf
+            - name: antenna-htpasswd
+              secret:
+                items:
+                  - key: antenna.htpasswd
+                    path: antenna.htpasswd
+                secretName: antenna-htpasswd
             - configMap:
                 name: nginx-extra-config
               name: nginx-extra-config

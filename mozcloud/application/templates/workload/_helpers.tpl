@@ -86,9 +86,17 @@ Returns:
   {{- if eq $volumeConfig.type "configMap" }}
   configMap:
     name: {{ $volumeName }}
+    {{- with $volumeConfig.items }}
+    items:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
   {{- else if eq $volumeConfig.type "secret" }}
   secret:
     secretName: {{ $volumeName }}
+    {{- with $volumeConfig.items }}
+    items:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
   {{- end }}
   {{- end }}
 {{- end }}

@@ -99,6 +99,13 @@ workloads:
             accessModes:
               - ReadWriteOnce
             size: 20Gi
+          - name: app-config
+            type: configMap
+            path: /etc/app
+            items:
+              - key: app.ini
+                path: app.ini
+                mode: 256
   test-service-no-gcs:
     component: web
     containers:
@@ -157,6 +164,13 @@ workloads:
           path: /etc/nginx/conf.d/extra.conf
           key: extra.conf
           readOnly: true
+        - name: antenna-htpasswd
+          type: secret
+          path: /etc/nginx/htpasswd
+          readOnly: true
+          items:
+            - key: antenna.htpasswd
+              path: antenna.htpasswd
     hosts:
       test-service-nginx-volumes:
         domains:

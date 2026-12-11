@@ -1693,6 +1693,32 @@
                     "path": {
                       "type": "string"
                     },
+                    "items": {
+                      "type": "array",
+                      "description": "Specific keys to project into the volume, applies to configMap and secret volumes. Pod volumes are de-duplicated by name (first declaration wins), so a volume declared in several containers should use the same items everywhere.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "mode": {
+                            "type": "integer",
+                            "description": "File mode bits, as a decimal integer (e.g. 256 for 0400).",
+                            "minimum": 0,
+                            "maximum": 511
+                          },
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "path"
+                        ]
+                      }
+                    },
                     "key": {
                       "type": "string"
                     },
@@ -2481,6 +2507,32 @@
               },
               "path": {
                 "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "description": "Specific keys to project into the volume, applies to configMap and secret volumes. Pod volumes are de-duplicated by name (first declaration wins), so a volume declared in several containers should use the same items everywhere.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "integer",
+                      "description": "File mode bits, as a decimal integer (e.g. 256 for 0400).",
+                      "minimum": 0,
+                      "maximum": 511
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "path"
+                  ]
+                }
               },
               "key": {
                 "type": "string"
