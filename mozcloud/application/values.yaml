@@ -1150,6 +1150,13 @@ workloads:
     #dnsPolicy: ClusterFirst
     #dnsConfig: {}
 
+    # Optionally run this workload's pods under a RuntimeClass. Use gvisor to
+    # run them in GKE Sandbox. The cluster must have a gVisor node pool; the
+    # built-in gvisor RuntimeClass adds the matching nodeSelector and
+    # toleration. Sandboxed pods can't use hostPath, hostNetwork or privileged
+    # containers.
+    #runtimeClassName: gvisor
+
     # Optionally configure topology spread constraints to control how pods are
     # distributed across failure domains such as zones or nodes. Accepts the
     # standard Kubernetes topologySpreadConstraints structure.

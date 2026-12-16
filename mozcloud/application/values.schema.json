@@ -1849,6 +1849,13 @@
             "minimum": 1,
             "default": 30
           },
+          "runtimeClassName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RuntimeClass for the workload's pods. Set to gvisor to run them in GKE Sandbox; the cluster must have a gVisor node pool."
+          },
           "dnsPolicy": {
             "type": [
               "string",

@@ -279,6 +279,9 @@ template:
     dnsConfig:
       {{- $config.dnsConfig | toYaml | nindent 6 }}
     {{- end }}
+    {{- if $config.runtimeClassName }}
+    runtimeClassName: {{ $config.runtimeClassName }}
+    {{- end }}
     {{- if or $nginxEnabled (gt (keys $podVolumes | len) 0) }}
     volumes:
       {{- include "mozcloud.workload.volumes" (dict

@@ -1,0 +1,45 @@
+---
+suite: "mozcloud: Workload runtimeClassName"
+release:
+  name: mozcloud-test
+  namespace: mozcloud-test-dev
+chart:
+  version: 1.0.0
+tests:
+  - it: Workload renders runtimeClassName when configured
+    template: workload/deployment.yaml
+    values:
+      - values/globals.yaml
+      - values/basic-configuration.yaml
+    set:
+      workloads.test-service.runtimeClassName: gvisor
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: test-service
+    asserts:
+      - equal:
+          path: spec.template.spec.runtimeClassName
+          value: gvisor
+
+  - it: Workload omits runtimeClassName when unset
+    template: workload/deployment.yaml
+    values:
+      - values/globals.yaml
+      - values/basic-configuration.yaml
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: test-service
+    asserts:
+      - notExists:
+          path: spec.template.spec.runtimeClassName
+
+  - it: Schema rejects a non-string runtimeClassName
+    template: workload/deployment.yaml
+    values:
+      - values/globals.yaml
+      - values/basic-configuration.yaml
+    set:
+      workloads.test-service.runtimeClassName:
+        bogus: true
+    asserts:
+      - failedTemplate: {}
