@@ -70,11 +70,14 @@ preview:
       namespace: preview-shared-infrastructure  # Default gateway namespace
   endpointCheck:
     enabled: true           # Default: true - Enable endpoint health check
+    affinity: {}            # Default: {} - See workloads.default.affinity
     checkPath: "__heartbeat__"  # Default health check path
     image: "us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-dockerhub-cache/curlimages/curl:8.14.1"
     maxAttempts: 60         # Default: 60
     maxTimePerAttempt: 5    # Default: 5 seconds
+    nodeSelector: {}        # Default: {} - See workloads.default.nodeSelector
     sleepSeconds: 15        # Default: 15 seconds
+    tolerations: []         # Default: [] - Not inherited from workloads. See workloads.default.tolerations
     backoffLimit: 1         # Default: 1
     activeDeadlineSeconds: 900  # Default: 900 seconds (15 minutes)
 

@@ -1,0 +1,108 @@
+Configuration matches entire snapshot:
+  1: |
+    apiVersion: batch/v1
+    kind: Job
+    metadata:
+      annotations:
+        argocd.argoproj.io/hook: PostSync
+        argocd.argoproj.io/hook-delete-policy: HookSucceeded,BeforeHookCreation
+      labels:
+        app.kubernetes.io/component: preview
+        app.kubernetes.io/managed-by: argocd
+        app.kubernetes.io/name: mozcloud-test
+        app_code: mozcloud-test
+        component_code: preview
+        env_code: dev
+        helm.sh/chart: test-chart
+        mozcloud_chart: mozcloud
+        mozcloud_chart_version: 1.0.0
+        preview_pr: "789"
+        realm: nonprod
+      name: pr789-mozcloud-test-endpoint-check
+    spec:
+      activeDeadlineSeconds: 900
+      backoffLimit: 1
+      template:
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/arch
+                        operator: In
+                        values:
+                          - amd64
+          containers:
+            - args:
+                - /bin/sh
+                - -c
+                - |
+                  FAILED=0
+                  CHECKPATH="__heartbeat__"
+                  MAX_ATTEMPTS=60
+                  SLEEP_SECONDS=15
+                  MAX_TIME=5
+
+                  echo "=== Preview Endpoint Check ==="
+                  echo "Checking 1 endpoint(s)..."
+                  echo ""
+                  echo "Checking: https://pr789-test.preview.mozilla.cloud/$CHECKPATH"
+                  for i in $(seq 1 $MAX_ATTEMPTS); do
+                    if curl -sSf --max-time $MAX_TIME https://pr789-test.preview.mozilla.cloud/$CHECKPATH > /dev/null 2>&1; then
+                      echo "[OK] https://pr789-test.preview.mozilla.cloud/$CHECKPATH is ready"
+                      break
+                    fi
+                    if [ $i -eq $MAX_ATTEMPTS ]; then
+                      echo "[FAILED] https://pr789-test.preview.mozilla.cloud/$CHECKPATH failed after $MAX_ATTEMPTS attempts"
+                      FAILED=1
+                    else
+                      echo "  Attempt $i/$MAX_ATTEMPTS - not ready yet, waiting ${SLEEP_SECONDS}s..."
+                      sleep $SLEEP_SECONDS
+                    fi
+                  done
+                  echo ""
+
+                  if [ $FAILED -eq 1 ]; then
+                    echo "=== Endpoint check FAILED ==="
+                    echo "One or more endpoints did not become ready"
+                    exit 1
+                  else
+                    echo "=== Endpoint check PASSED ==="
+                    echo "All 1 endpoint(s) are ready"
+                    exit 0
+                  fi
+              image: us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-dockerhub-cache/curlimages/curl:8.14.1
+              name: wait-for-endpoint
+              resources:
+                limits:
+                  cpu: 200m
+                  memory: 256Mi
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                runAsGroup: 1000
+                runAsNonRoot: true
+                runAsUser: 1000
+                seccompProfile:
+                  type: RuntimeDefault
+          nodeSelector:
+            cloud.google.com/compute-class: cost-optimized
+          restartPolicy: Never
+          securityContext:
+            fsGroup: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          tolerations:
+            - effect: NoSchedule
+              key: cloud.google.com/compute-class
+              operator: Equal
+              value: cost-optimized

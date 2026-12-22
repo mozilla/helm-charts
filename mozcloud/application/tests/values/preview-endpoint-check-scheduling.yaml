@@ -1,0 +1,19 @@
+---
+preview:
+  endpointCheck:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: kubernetes.io/arch
+                  operator: In
+                  values:
+                    - amd64
+    nodeSelector:
+      cloud.google.com/compute-class: cost-optimized
+    tolerations:
+      - key: cloud.google.com/compute-class
+        operator: Equal
+        value: cost-optimized
+        effect: NoSchedule
