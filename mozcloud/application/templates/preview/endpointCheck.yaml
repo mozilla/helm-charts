@@ -89,6 +89,18 @@ spec:
             capabilities:
               drop: ["ALL"]
       restartPolicy: Never
+      {{- if $config.affinity }}
+      affinity:
+        {{- $config.affinity | toYaml | nindent 8 }}
+      {{- end }}
+      {{- if $config.nodeSelector }}
+      nodeSelector:
+        {{- $config.nodeSelector | toYaml | nindent 8 }}
+      {{- end }}
+      {{- if $config.tolerations }}
+      tolerations:
+        {{- $config.tolerations | toYaml | nindent 8 }}
+      {{- end }}
       securityContext:
         seccompProfile:
           type: "RuntimeDefault"

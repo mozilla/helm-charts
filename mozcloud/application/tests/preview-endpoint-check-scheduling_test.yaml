@@ -1,0 +1,62 @@
+---
+suite: "mozcloud: Preview endpoint check scheduling"
+release:
+  name: mozcloud-test
+  namespace: mozcloud-test-dev
+chart:
+  version: 1.0.0
+values:
+  - values/globals.yaml
+  - values/preview-all-resources.yaml
+set:
+  preview.enabled: true
+  global.preview.pr: "789"
+  global.preview.host: "pr789-test.preview.mozilla.cloud"
+templates:
+  # Defines the mozcloud.gateway.httpRoutes helper used by the endpoint check.
+  - gateway/httproute.yaml
+  - preview/endpointCheck.yaml
+tests:
+  - it: Configuration matches entire snapshot
+    template: preview/endpointCheck.yaml
+    values:
+      - values/preview-endpoint-check-scheduling.yaml
+    asserts:
+      - notFailedTemplate: {}
+      - matchSnapshot: {}
+      - equal:
+          path: spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchExpressions[0].key
+          value: kubernetes.io/arch
+      - equal:
+          path: spec.template.spec.nodeSelector
+          value:
+            cloud.google.com/compute-class: cost-optimized
+      - equal:
+          path: spec.template.spec.tolerations
+          value:
+            - key: cloud.google.com/compute-class
+              operator: Equal
+              value: cost-optimized
+              effect: NoSchedule
+
+  # The fields are opt-in. A default here would change where the job of every
+  # existing preview environment is scheduled.
+  - it: Endpoint check job omits scheduling fields by default
+    template: preview/endpointCheck.yaml
+    asserts:
+      - notExists:
+          path: spec.template.spec.affinity
+      - notExists:
+          path: spec.template.spec.nodeSelector
+      - notExists:
+          path: spec.template.spec.tolerations
+
+  - it: Schema rejects an invalid toleration effect
+    template: preview/endpointCheck.yaml
+    set:
+      preview.endpointCheck.tolerations:
+        - key: cloud.google.com/compute-class
+          effect: NoScheduling
+    asserts:
+      - failedTemplate:
+          errorPattern: "value must be one of"

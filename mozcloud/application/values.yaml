@@ -70,11 +70,30 @@ preview:
       namespace: preview-shared-infrastructure  # Default gateway namespace
   endpointCheck:
     enabled: true           # Default: true - Enable endpoint health check
+    # Optionally configure pod affinity rules for the endpoint check job. This
+    # is not inherited from workloads or tasks. See workloads.default.affinity
+    # for full documentation and examples.
+    affinity: {}
     checkPath: "__heartbeat__"  # Default health check path
     image: "us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-dockerhub-cache/curlimages/curl:8.14.1"
     maxAttempts: 60         # Default: 60
     maxTimePerAttempt: 5    # Default: 5 seconds
+    # Optionally restrict the endpoint check job to specific nodes using label
+    # selectors. See workloads.default.nodeSelector for full documentation.
+    nodeSelector: {}
     sleepSeconds: 15        # Default: 15 seconds
+    # Optionally configure tolerations so the endpoint check job can be
+    # scheduled on tainted nodes. Set this if your preview workloads need
+    # tolerations, otherwise the job can stay Pending while the app is healthy.
+    #
+    # Example:
+    #
+    #   tolerations:
+    #     - key: cloud.google.com/compute-class
+    #       operator: Equal
+    #       value: cost-optimized
+    #       effect: NoSchedule
+    tolerations: []
     backoffLimit: 1         # Default: 1
     activeDeadlineSeconds: 900  # Default: 900 seconds (15 minutes)
 

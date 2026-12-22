@@ -50,13 +50,16 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | podMonitorings | object | `{}` |  |
 | preview.enabled | bool | `false` |  |
 | preview.endpointCheck.activeDeadlineSeconds | int | `900` |  |
+| preview.endpointCheck.affinity | object | `{}` |  |
 | preview.endpointCheck.backoffLimit | int | `1` |  |
 | preview.endpointCheck.checkPath | string | `"__heartbeat__"` |  |
 | preview.endpointCheck.enabled | bool | `true` |  |
 | preview.endpointCheck.image | string | `"us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-dockerhub-cache/curlimages/curl:8.14.1"` |  |
 | preview.endpointCheck.maxAttempts | int | `60` |  |
 | preview.endpointCheck.maxTimePerAttempt | int | `5` |  |
+| preview.endpointCheck.nodeSelector | object | `{}` |  |
 | preview.endpointCheck.sleepSeconds | int | `15` |  |
+| preview.endpointCheck.tolerations | list | `[]` |  |
 | preview.httpRoute.enabled | bool | `true` |  |
 | preview.httpRoute.gateway.name | string | `"sandbox-high-preview-gateway"` |  |
 | preview.httpRoute.gateway.namespace | string | `"preview-shared-infrastructure"` |  |
