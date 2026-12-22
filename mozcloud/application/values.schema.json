@@ -180,23 +180,23 @@
     },
     "preview": {
       "type": "object",
-      "description": "Preview environment configuration.",
+      "description": "Preview environment configuration",
       "properties": {
         "endpointCheck": {
           "type": "object",
-          "description": "Job that checks that every preview hostname responds.",
+          "description": "Preview endpoint check job",
           "properties": {
             "affinity": {
               "$ref": "#/$defs/job/properties/affinity",
-              "description": "Pod affinity rules for the endpoint check job."
+              "description": "Pod affinity rules for the endpoint check job"
             },
             "nodeSelector": {
               "$ref": "#/$defs/job/properties/nodeSelector",
-              "description": "Node label selectors for the endpoint check job."
+              "description": "Node label selectors for the endpoint check job"
             },
             "tolerations": {
               "$ref": "#/$defs/job/properties/tolerations",
-              "description": "Tolerations that allow the endpoint check job to run on tainted nodes."
+              "description": "Pod tolerations for the endpoint check job"
             }
           }
         }

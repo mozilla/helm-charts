@@ -13,7 +13,7 @@ set:
   global.preview.pr: "789"
   global.preview.host: "pr789-test.preview.mozilla.cloud"
 templates:
-  # Defines the mozcloud.gateway.httpRoutes helper used by the endpoint check.
+  # Needed for the httpRoutes helper
   - gateway/httproute.yaml
   - preview/endpointCheck.yaml
 tests:
@@ -39,8 +39,6 @@ tests:
               value: cost-optimized
               effect: NoSchedule
 
-  # The fields are opt-in. A default here would change where the job of every
-  # existing preview environment is scheduled.
   - it: Endpoint check job omits scheduling fields by default
     template: preview/endpointCheck.yaml
     asserts:
