@@ -246,16 +246,20 @@ tests:
         documentSelector:
           path: $[?(@.kind == "CronJob")].metadata.name
           value: test-cronjob
-      # A CronJob renders no Job resource of its own, so a jobConfig annotation
-      # has nothing to attach to and is dropped. Pinned here so that wiring it
-      # up later is a deliberate change rather than an accident.
-      - notExists:
-          path: spec.jobTemplate.spec.template.metadata.annotations["example.com/ignored"]
+      # jobConfig annotations go on the Job only.
+      - equal:
+          path: spec.jobTemplate.metadata.annotations["example.com/tier"]
+          value: batch
         documentSelector:
           path: $[?(@.kind == "CronJob")].metadata.name
           value: test-cronjob
       - notExists:
-          path: metadata.annotations["example.com/ignored"]
+          path: spec.jobTemplate.spec.template.metadata.annotations["example.com/tier"]
+        documentSelector:
+          path: $[?(@.kind == "CronJob")].metadata.name
+          value: test-cronjob
+      - notExists:
+          path: metadata.annotations["example.com/tier"]
         documentSelector:
           path: $[?(@.kind == "CronJob")].metadata.name
           value: test-cronjob

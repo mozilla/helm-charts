@@ -4,8 +4,7 @@
 # stay unconfigured as the control.
 #
 # jobConfig carries a label and an annotation on purpose. Labels reach the pod
-# template, annotations have nothing to attach to: a CronJob renders no Job
-# resource of its own, its Jobs are created by Kubernetes from jobTemplate.
+# template, annotations reach the Job.
 tasks:
   cronJobs:
     test-cronjob:
@@ -15,6 +14,6 @@ tasks:
         team: mozcloud
       jobConfig:
         annotations:
-          example.com/ignored: "true"
+          example.com/tier: batch
         labels:
           tier: batch
