@@ -495,7 +495,7 @@ tasks:
       #   - suspend
       #   - ttlSecondsAfterFinished
       #
-      # "labels" here applies to the pods only, "annotations" to the Jobs only.
+      # "labels" here applies to the pods only, "annotations" to the Jobs.
       jobConfig: {}
 
   jobs:
