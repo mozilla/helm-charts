@@ -41,9 +41,9 @@ repos:
         exclude: '^deprecated/'
         language: system
         pass_filenames: false
-      - id: check-host-keys
-        name: check host keys
-        entry: make check-host-keys
-        files: '^mozcloud/application/(templates/|values\.schema\.json$)'
+      - id: check-schema
+        name: check schema
+        entry: make check-schema
+        files: '^mozcloud/application/(templates/|values\.(yaml|schema\.json)$)'
         language: system
         pass_filenames: false

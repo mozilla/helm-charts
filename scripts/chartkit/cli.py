@@ -5,7 +5,7 @@ from semver import Version
 from .git import diff_files, git_root, staged_files
 from .charts import ChartGraph
 from .mermaid import MermaidDiagram
-from .schema import host_key_mismatches
+from .schema import host_key_mismatches, values_missing_from_schema
 from .versions import VersionManager
 
 
@@ -214,15 +214,19 @@ def run_unittest(
         raise SystemExit(1)
 
 
-@cli.command("check-host-keys")
-def check_host_keys():
-    """Check that mozcloud templates and values.schema.json use the same host keys."""
-    missing, unused = host_key_mismatches(git_root() / "mozcloud/application")
+@cli.command("check-schema")
+def check_schema():
+    """Check that the mozcloud schema matches values.yaml and the host keys in templates."""
+    chart_dir = git_root() / "mozcloud/application"
+    undefined = values_missing_from_schema(chart_dir)
+    missing, unused = host_key_mismatches(chart_dir)
+    for key in undefined:
+        click.echo(f"{key} is in values.yaml but not in the schema")
     for key in missing:
         click.echo(f"hosts.<host>.{key} is read by a template but not in the schema")
     for key in unused:
         click.echo(f"hosts.<host>.{key} is in the schema but not read by a template")
-    if missing or unused:
+    if undefined or missing or unused:
         raise SystemExit(1)
 
 
