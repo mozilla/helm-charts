@@ -7,7 +7,7 @@ ACTION = re.compile(r"\{\{-?(.*?)-?\}\}", re.DOTALL)
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|:=|\)(?:\.[\w.]+)?|[(|,=]|[^\s()|,="]+')
 
 # Functions that return one of their arguments
-PASS_THROUGH = {"deepCopy", "default", "mergeOverwrite", "omit"}
+PASS_THROUGH = {"deepCopy", "default", "mergeOverwrite"}
 
 # A path in values.yaml. "*" is any list item or any name chosen by the user.
 Key = Tuple[str, ...]
@@ -20,10 +20,10 @@ class Value(NamedTuple):
     words: Tuple[str, ...] = ()
 
 
-class Reads:
-    """The values.yaml paths a template reads."""
+class TemplateReader:
+    """Collects the values.yaml paths a template reads."""
 
-    def __init__(self) -> None:
+    def __init__(self, template: str) -> None:
         # Each read lists its alternatives, since merged dicts have several sources
         self.keys: Set[FrozenSet[Key]] = set()
         # Passed on in full, so everything below is used
@@ -31,19 +31,13 @@ class Reads:
         # Set by the template itself
         self.assigned: Set[Key] = set()
 
-
-class TemplateReader:
-    def __init__(self) -> None:
-        self.reads = Reads()
         self.scopes: List[Dict[str, Value]] = [{}]
         # The variable being changed by set
         self.target = ""
 
-    def read(self, template: str) -> Reads:
         for action in ACTION.findall(COMMENT.sub("", template)):
             if tokens := TOKEN.findall(action):
                 self.run(tokens)
-        return self.reads
 
     def run(self, tokens: List[str]) -> None:
         keyword = tokens[0]
@@ -52,7 +46,7 @@ class TemplateReader:
         if keyword == "else":
             self.scopes.append({})
             tokens = tokens[1:]
-        elif keyword in ("if", "range", "with", "define", "block"):
+        elif keyword in ("if", "range", "with", "define"):
             self.scopes.append({})
         if tokens and tokens[0] in ("if", "range", "with"):
             tokens = tokens[1:]
@@ -84,7 +78,7 @@ class TemplateReader:
     def child(self, value: Value, key: str) -> Value:
         paths = frozenset(p + (key,) for p in value.paths)
         if paths:
-            self.reads.keys.add(paths)
+            self.keys.add(paths)
         return Value(paths)
 
     def items(self, value: Value) -> Value:
@@ -156,12 +150,10 @@ class TemplateReader:
         if function == "fromYaml":
             return args[0]
         if function == "toYaml":
-            self.reads.whole |= args[0].paths
+            self.whole |= args[0].paths
         if function == "set" and args[1].words:
-            self.reads.whole |= args[2].paths
-            self.reads.assigned |= {
-                p + (w,) for p in args[0].paths for w in args[1].words
-            }
+            self.whole |= args[2].paths
+            self.assigned |= {p + (w,) for p in args[0].paths for w in args[1].words}
         elif function == "set":
             # Collects items in another dict, e.g. only the enabled backends
             parents = {p[:-1] for p in args[2].paths if p[-1:] == ("*",)}
@@ -176,10 +168,10 @@ class TemplateReader:
         return Value(frozenset().union(*(f.paths for f in found)))
 
 
-def template_reads(chart_dir: Path) -> List[Reads]:
+def read_templates(chart_dir: Path) -> List[TemplateReader]:
     """Return what each template in the chart reads from values.yaml."""
     return [
-        TemplateReader().read(path.read_text())
+        TemplateReader(path.read_text())
         for path in sorted((chart_dir / "templates").rglob("*"))
         if path.is_file()
     ]
