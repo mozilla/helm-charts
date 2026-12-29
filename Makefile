@@ -78,6 +78,9 @@ unit-tests-affected: ## Run unit tests for staged charts and their dependents
 		$(CHART_KIT) unittest $(UPDATE_SNAPSHOTS_ARG) $$affected; \
 	fi
 
+check-host-keys: ## Check that mozcloud templates and schema use the same host keys
+	@$(CHART_KIT) check-host-keys
+
 policy-tests: ## Run conftest unit tests for the automerge policies
 	@echo "Running conftest verify against policy/..."
 	@conftest verify -p policy
