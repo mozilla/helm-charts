@@ -15,11 +15,10 @@ templates:
   - gke/ingress.yaml
   - ingress/ingress.yaml
 tests:
-  - it: Disabled workloads pass validation without domains or hosts
+  - it: Configuration matches entire snapshot
     asserts:
       - notFailedTemplate: {}
-      - hasDocuments:
-          count: 0
+      - matchSnapshot: {}
 
   - it: Schema rejects a host without domains on an enabled workload
     template: workload/deployment.yaml
