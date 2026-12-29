@@ -8,10 +8,7 @@ HOST_KEY = re.compile(r"\$hostConfig\)?\.(\w+)")
 
 
 def host_key_mismatches(chart_dir: Path) -> Tuple[List[str], List[str]]:
-    """Compare the hosts.<host> keys read by templates with those in the schema.
-
-    Returns the keys missing from the schema and the keys no template reads.
-    """
+    """Return host keys missing from the schema and host keys no template reads."""
     schema = json.loads((chart_dir / "values.schema.json").read_text())
     workload = schema["properties"]["workloads"]["additionalProperties"]
     host = workload["properties"]["hosts"]["additionalProperties"]
