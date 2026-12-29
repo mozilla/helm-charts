@@ -45,6 +45,11 @@ spec:
   timeZone: {{ $config.timeZone | quote }}
   {{- end }}
   jobTemplate:
+    {{- if ($config.jobConfig).annotations }}
+    metadata:
+      annotations:
+        {{- $config.jobConfig.annotations | toYaml | nindent 8 }}
+    {{- end }}
     spec:
       {{- /*
       The template below can be found in templates/task/_jobTemplate.yaml

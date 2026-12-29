@@ -2854,7 +2854,7 @@
         },
         "annotations": {
           "type": "object",
-          "description": "Annotations to apply to the Job resource. Values set here take precedence over the ArgoCD hook and sync-wave annotations the chart generates. Under cronJobs.<name>.jobConfig they have no effect, because a CronJob renders no Job resource of its own.",
+          "description": "Annotations to apply to the Job resource. Values set here take precedence over the ArgoCD hook and sync-wave annotations the chart generates. Under cronJobs.<name>.jobConfig they apply to the Jobs the CronJob creates.",
           "additionalProperties": {
             "type": "string"
           }
