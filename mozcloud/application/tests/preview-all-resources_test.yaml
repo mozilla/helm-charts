@@ -157,3 +157,23 @@ tests:
           path: spec.template.spec.containers[0].args[2]
           pattern: "pr789-test.preview.mozilla.cloud"
         template: preview/endpointCheck.yaml
+
+  - it: Schema rejects preview settings with the wrong type
+    template: preview/endpointCheck.yaml
+    set:
+      global.preview.pr: true
+      nameOverride: 1
+      preview.urlTransformKeys: APP_URL
+      preview.httpRoute.gateway.name: 1
+      preview.endpointCheck.maxAttempts: "10"
+    asserts:
+      - failedTemplate:
+          errorPattern: "/global/preview/pr': got \\w+, want integer or string"
+      - failedTemplate:
+          errorPattern: "/nameOverride': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/preview/urlTransformKeys': got \\w+, want array"
+      - failedTemplate:
+          errorPattern: "/preview/httpRoute/gateway/name': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/maxAttempts': got \\w+, want integer"
