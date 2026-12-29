@@ -48,9 +48,30 @@ tests:
           value: test-repo/curl:1.0.0
         template: preview/endpointCheck.yaml
 
+  - it: Name override changes the endpoint check job name
+    template: preview/endpointCheck.yaml
+    set:
+      global.preview.pr: 789
+      nameOverride: my-name
+    asserts:
+      - equal:
+          path: metadata.name
+          value: pr789-mozcloud-test-my-name-endpoint-check
+
+  - it: Full name override replaces the whole name
+    template: preview/endpointCheck.yaml
+    set:
+      fullnameOverride: my-full-name
+    asserts:
+      - equal:
+          path: metadata.name
+          value: pr789-my-full-name-endpoint-check
+
   - it: Schema rejects preview settings with the wrong type
     template: preview/endpointCheck.yaml
     set:
+      global.preview.host: 1
+      global.preview.pr: true
       preview.enabled: "yes"
       preview.urlTransformKeys: APP_URL
       preview.httpRoute.enabled: "yes"
@@ -65,6 +86,10 @@ tests:
       preview.endpointCheck.maxTimePerAttempt: "3"
       preview.endpointCheck.sleepSeconds: "5"
     asserts:
+      - failedTemplate:
+          errorPattern: "/global/preview/host': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/global/preview/pr': got \\w+, want integer or string"
       - failedTemplate:
           errorPattern: "/preview/enabled': got \\w+, want boolean"
       - failedTemplate:

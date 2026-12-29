@@ -1,0 +1,15 @@
+---
+workloads:
+  test-service:
+    component: web
+    containers: {}
+    hosts:
+      backendref-group:
+        domains: ["backendref.group"]
+        httpRoutes:
+          rules:
+            - backendRefs:
+                - group: example.com
+                  kind: CustomBackend
+                  name: my-backend
+                  port: 8080

@@ -53,6 +53,20 @@
             }
           },
           "additionalProperties": true
+        },
+        "preview": {
+          "description": "Preview environment details. These are automatically populated by Argo CD.",
+          "type": "object",
+          "properties": {
+            "host": {
+              "description": "Hostname of the preview environment.",
+              "type": "string"
+            },
+            "pr": {
+              "description": "Pull request number, used to prefix resource names.",
+              "type": ["integer", "string"]
+            }
+          }
         }
       }
     },
@@ -136,6 +150,14 @@
           "gsmSecretName"
         ]
       }
+    },
+    "fullnameOverride": {
+      "description": "Replaces the full name used for the preview endpoint check job.",
+      "type": "string"
+    },
+    "nameOverride": {
+      "description": "Replaces the chart name in the full name.",
+      "type": "string"
     },
     "persistentVolumes": {
       "type": "object",
@@ -1187,6 +1209,10 @@
                               "type": "object",
                               "additionalProperties": false,
                               "properties": {
+                                "group": {
+                                  "description": "API group of the backend. Defaults to the core group, or net.gke.io when kind is ServiceImport.",
+                                  "type": "string"
+                                },
                                 "kind": {
                                   "type": "string"
                                 },
