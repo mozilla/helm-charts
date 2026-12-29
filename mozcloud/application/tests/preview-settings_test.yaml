@@ -1,0 +1,93 @@
+---
+suite: "mozcloud: Preview settings"
+release:
+  name: mozcloud-test
+  namespace: mozcloud-test-dev
+chart:
+  version: 1.0.0
+values:
+  - values/globals.yaml
+  - values/preview-all-resources.yaml
+  - values/preview-settings.yaml
+set:
+  global.preview.pr: "789"
+  global.preview.host: "pr789-test.preview.mozilla.cloud"
+templates:
+  - configmap/configmap.yaml
+  # Needed for the httpRoutes helper
+  - gateway/httproute.yaml
+  - preview/endpointCheck.yaml
+  - preview/httpRoute.yaml
+tests:
+  - it: Configuration matches entire snapshot
+    asserts:
+      - notFailedTemplate: {}
+      - matchSnapshot: {}
+      - equal:
+          path: data.APP_URL
+          value: "https://pr789-test.preview.mozilla.cloud"
+        template: configmap/configmap.yaml
+      - equal:
+          path: spec.parentRefs[0].name
+          value: my-preview-gateway
+        template: preview/httpRoute.yaml
+      - equal:
+          path: spec.parentRefs[0].namespace
+          value: my-preview-namespace
+        template: preview/httpRoute.yaml
+      - equal:
+          path: spec.activeDeadlineSeconds
+          value: 300
+        template: preview/endpointCheck.yaml
+      - equal:
+          path: spec.backoffLimit
+          value: 2
+        template: preview/endpointCheck.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: test-repo/curl:1.0.0
+        template: preview/endpointCheck.yaml
+
+  - it: Schema rejects preview settings with the wrong type
+    template: preview/endpointCheck.yaml
+    set:
+      preview.enabled: "yes"
+      preview.urlTransformKeys: APP_URL
+      preview.httpRoute.enabled: "yes"
+      preview.httpRoute.gateway.name: 1
+      preview.httpRoute.gateway.namespace: 1
+      preview.endpointCheck.enabled: "yes"
+      preview.endpointCheck.activeDeadlineSeconds: "300"
+      preview.endpointCheck.backoffLimit: "2"
+      preview.endpointCheck.checkPath: 1
+      preview.endpointCheck.image: 1
+      preview.endpointCheck.maxAttempts: "10"
+      preview.endpointCheck.maxTimePerAttempt: "3"
+      preview.endpointCheck.sleepSeconds: "5"
+    asserts:
+      - failedTemplate:
+          errorPattern: "/preview/enabled': got \\w+, want boolean"
+      - failedTemplate:
+          errorPattern: "/preview/urlTransformKeys': got \\w+, want array"
+      - failedTemplate:
+          errorPattern: "/preview/httpRoute/enabled': got \\w+, want boolean"
+      - failedTemplate:
+          errorPattern: "/preview/httpRoute/gateway/name': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/preview/httpRoute/gateway/namespace': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/enabled': got \\w+, want boolean"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/activeDeadlineSeconds': got \\w+, want integer"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/backoffLimit': got \\w+, want integer"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/checkPath': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/image': got \\w+, want string"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/maxAttempts': got \\w+, want integer"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/maxTimePerAttempt': got \\w+, want integer"
+      - failedTemplate:
+          errorPattern: "/preview/endpointCheck/sleepSeconds': got \\w+, want integer"

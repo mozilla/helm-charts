@@ -1,0 +1,24 @@
+---
+preview:
+  enabled: true
+  urlTransformKeys:
+    - APP_URL
+  httpRoute:
+    enabled: true
+    gateway:
+      name: my-preview-gateway
+      namespace: my-preview-namespace
+  endpointCheck:
+    enabled: true
+    activeDeadlineSeconds: 300
+    backoffLimit: 2
+    checkPath: health
+    image: test-repo/curl:1.0.0
+    maxAttempts: 10
+    maxTimePerAttempt: 3
+    sleepSeconds: 5
+
+configMaps:
+  app-config:
+    data:
+      APP_URL: ""

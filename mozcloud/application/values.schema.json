@@ -182,22 +182,101 @@
       "type": "object",
       "description": "Preview environment configuration",
       "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to prefix resources with the PR number and configure them for a preview environment. Also requires global.preview.pr."
+        },
         "endpointCheck": {
           "type": "object",
           "description": "Preview endpoint check job",
           "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether to create the endpoint check job."
+            },
+            "activeDeadlineSeconds": {
+              "type": "integer",
+              "default": 900,
+              "description": "Maximum time in seconds the endpoint check job can run."
+            },
             "affinity": {
               "$ref": "#/$defs/job/properties/affinity",
               "description": "Pod affinity rules for the endpoint check job"
+            },
+            "backoffLimit": {
+              "type": "integer",
+              "default": 1,
+              "description": "Number of times to retry the endpoint check job before marking it as failed."
+            },
+            "checkPath": {
+              "type": "string",
+              "default": "__heartbeat__",
+              "description": "Path to request on each preview hostname, without a leading slash."
+            },
+            "image": {
+              "type": "string",
+              "default": "us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-dockerhub-cache/curlimages/curl:8.14.1",
+              "description": "Image to use for the endpoint check job. It must include curl."
+            },
+            "maxAttempts": {
+              "type": "integer",
+              "default": 60,
+              "description": "Number of times to request each hostname before the check fails."
+            },
+            "maxTimePerAttempt": {
+              "type": "integer",
+              "default": 5,
+              "description": "Timeout in seconds for each request."
             },
             "nodeSelector": {
               "$ref": "#/$defs/job/properties/nodeSelector",
               "description": "Node label selectors for the endpoint check job"
             },
+            "sleepSeconds": {
+              "type": "integer",
+              "default": 15,
+              "description": "Time in seconds to wait between requests."
+            },
             "tolerations": {
               "$ref": "#/$defs/job/properties/tolerations",
               "description": "Pod tolerations for the endpoint check job"
             }
+          }
+        },
+        "httpRoute": {
+          "type": "object",
+          "description": "Preview HTTPRoute that uses the shared preview gateway.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether to create the preview HTTPRoute in place of the standard one."
+            },
+            "gateway": {
+              "type": "object",
+              "description": "Gateway to attach the preview HTTPRoute to.",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "default": "sandbox-high-preview-gateway",
+                  "description": "Name of the preview gateway."
+                },
+                "namespace": {
+                  "type": "string",
+                  "default": "preview-shared-infrastructure",
+                  "description": "Namespace of the preview gateway."
+                }
+              }
+            }
+          }
+        },
+        "urlTransformKeys": {
+          "type": "array",
+          "description": "ConfigMap keys to fill in with the preview URL. Only keys with empty values are changed.",
+          "items": {
+            "type": "string"
           }
         }
       }
