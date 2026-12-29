@@ -20,7 +20,7 @@ workload with:
   - A Service on port 8080.
   - A BackendPolicy with access logging enabled (and optional IAP, sample rate,
     and timeout settings from host options).
-  - A HealthCheckPolicy derived from host options or healthCheckEndpoints.
+  - A HealthCheckPolicy derived from host options.
 
 Params:
   workloads (dict): (required) The formatted workloads dict as returned by
@@ -109,14 +109,7 @@ backends:
     {{- end }}
     {{- if and (eq $provider "gke") (dig "enabled" true $healthCheck) }}
     healthCheck:
-      {{- $lbEndpoint := ($hostConfig.healthCheckEndpoints).loadBalancer }}
-      {{- $lbPath := "" }}
-      {{- if kindIs "string" $lbEndpoint }}
-        {{- $lbPath = $lbEndpoint }}
-      {{- else if kindIs "map" $lbEndpoint }}
-        {{- $lbPath = default "" $lbEndpoint.path }}
-      {{- end }}
-      path: {{ $healthCheck.path | default $hostHealthCheck.path | default $lbPath | default $defaultHealthCheckPath }}
+      path: {{ $healthCheck.path | default $hostHealthCheck.path | default $defaultHealthCheckPath }}
       {{- $healthCheckPort := $healthCheck.port | default $hostHealthCheck.port }}
       {{- if $healthCheckPort }}
       port: {{ $healthCheckPort }}
@@ -194,10 +187,6 @@ backends:
       {{- end }}
       {{- if (($hostConfig.options).healthCheck).path }}
       path: {{ $hostConfig.options.healthCheck.path }}
-      {{- else if kindIs "string" (($hostConfig).healthCheckEndpoints).loadBalancer }}
-      path: {{ default $defaultHealthCheckPath (($hostConfig).healthCheckEndpoints).loadBalancer }}
-      {{- else if kindIs "map" (($hostConfig).healthCheckEndpoints).loadBalancer }}
-      path: {{ default $defaultHealthCheckPath ($hostConfig.healthCheckEndpoints.loadBalancer).path }}
       {{- end }}
       {{- range $field := list "checkIntervalSec" "timeoutSec" "healthyThreshold" "unhealthyThreshold" }}
         {{- with index (default dict (($hostConfig.options).healthCheck)) $field }}
