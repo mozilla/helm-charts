@@ -1558,9 +1558,6 @@
                   "description": "Gateway API gatewayClassName. Required when cloud.provider is not \"gke\"."
                 }
               },
-              "required": [
-                "domains"
-              ],
               "allOf": [
                 {
                   "if": {
@@ -2212,6 +2209,18 @@
                     }
                   }
                 }
+              }
+            }
+          },
+          {
+            "description": "Disabled workload should not require domains. (MZCLD-5086)",
+            "if": {
+              "properties": { "enabled": { "const": false } },
+              "required": ["enabled"]
+            },
+            "else": {
+              "properties": {
+                "hosts": { "additionalProperties": { "required": ["domains"] } }
               }
             }
           }

@@ -1,0 +1,38 @@
+---
+suite: "mozcloud: Only require host domains on enabled workloads"
+release:
+  name: mozcloud-test
+  namespace: mozcloud-test-dev
+chart:
+  version: 1.0.0
+values:
+  - values/globals.yaml
+  - values/workload-disabled-hosts.yaml
+templates:
+  - workload/deployment.yaml
+  - gateway/httproute.yaml
+  - gke/gateway.yaml
+  - gke/ingress.yaml
+  - ingress/ingress.yaml
+tests:
+  - it: Configuration matches entire snapshot
+    asserts:
+      - notFailedTemplate: {}
+      - matchSnapshot: {}
+
+  - it: Schema rejects a host without domains on an enabled workload
+    template: workload/deployment.yaml
+    set:
+      workloads.test-service.enabled: true
+    asserts:
+      - failedTemplate:
+          errorPattern: "test-service/hosts/gateway-host.*missing property 'domains'"
+
+  - it: Schema rejects a host without domains when enabled is omitted
+    template: workload/deployment.yaml
+    set:
+      workloads.enabled-omitted.component: web
+      workloads.enabled-omitted.hosts.omitted-host.api: gateway
+    asserts:
+      - failedTemplate:
+          errorPattern: "enabled-omitted/hosts/omitted-host.*missing property 'domains'"

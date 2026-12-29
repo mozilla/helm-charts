@@ -1,0 +1,16 @@
+workloads:
+  test-service:
+    enabled: false
+    component: web
+    containers:
+      app: {}
+    hosts:
+      gateway-host:
+        api: gateway
+      ingress-host:
+        api: ingress
+  test-service-without-hosts:
+    enabled: false
+    component: web
+    containers:
+      app: {}
