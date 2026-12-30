@@ -146,7 +146,7 @@ tests:
       tasks.jobs.migrate.initContainers.cloud-sql-proxy.port: http
     asserts:
       - failedTemplate:
-          errorPattern: "cloud-sql-proxy[./]port.*(want integer|Expected: integer)"
+          errorPattern: "cloud-sql-proxy[./]port.*(want null or integer|Expected: integer)"
 
   - it: Rejects a non-string port name on a CronJob sidecar
     template: task/cronjob.yaml

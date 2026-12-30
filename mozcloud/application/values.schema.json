@@ -1845,10 +1845,7 @@
             "additionalProperties": false,
             "properties": {
               "enabled": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": "boolean"
               }
             }
           },
@@ -2923,10 +2920,7 @@
           "type": "string"
         },
         "startingDeadlineSeconds": {
-          "type": [
-            "integer",
-            "null"
-          ],
+          "type": "integer",
           "minimum": 0,
           "description": "Deadline in seconds for starting a scheduled job if it misses its scheduled time. A run that cannot start within this window is counted as failed."
         },
@@ -3100,10 +3094,7 @@
           }
         },
         "ttlSecondsAfterFinished": {
-          "type": [
-            "integer",
-            "null"
-          ],
+          "type": "integer",
           "minimum": 0
         }
       }

@@ -336,7 +336,7 @@ tasks:
       jobHistory: {}
       labels: {}
       schedule: ''
-      startingDeadlineSeconds: null
+      #startingDeadlineSeconds:
       suspend: null
       timeZone: null
 
@@ -377,7 +377,7 @@ tasks:
       security: {}
       serviceAccount: ''
       suspend: null # e.g. false
-      ttlSecondsAfterFinished: null
+      #ttlSecondsAfterFinished:
 
   cronJobs:
     # This is the name of your cron job. Use any name other than "default",
@@ -456,7 +456,7 @@ tasks:
       #
       # This is unset by default, which means Kubernetes will start a missed job
       # whenever it can.
-      startingDeadlineSeconds: null # e.g. 600
+      #startingDeadlineSeconds: 600
 
       # When Kubernetes creates CronJob resources, the Job controller will
       # immediately enforce the cron job in the schedule you define. If
@@ -1015,7 +1015,7 @@ tasks:
 
       # The time, in seconds, that a job will be kept after completing or
       # failing before Kubernetes cleans it up.
-      ttlSecondsAfterFinished: null
+      #ttlSecondsAfterFinished:
 
 # PodMonitoring resources for metrics scraping. Each entry creates one
 # PodMonitoring resource named "{app_code}-{key}". Only rendered on GKE and
@@ -3005,8 +3005,8 @@ workloads:
     # top-level `reloader`). Unset inherits that value; true or false forces
     # this workload on or off regardless of the chart-wide setting.
     #
-    reloader:
-      enabled: null # e.g. true
+    # reloader:
+    #   enabled: true
 
     # Optionally override some securityContext settings for the pod.
     # section should not be configured unless the user knows what they are
