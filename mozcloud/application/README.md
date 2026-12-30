@@ -136,7 +136,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.affinity | object | `{}` |  |
 | workloads.default.annotations | object | `{}` |  |
 | workloads.default.autoscaling.enabled | bool | `true` |  |
-| workloads.default.autoscaling.keda.triggers | object | not set |  |
+| workloads.default.autoscaling.keda.triggers | object | `{}` |  |
 | workloads.default.autoscaling.metrics[0].threshold | int | `60` |  |
 | workloads.default.autoscaling.metrics[0].type | string | `"cpu"` |  |
 | workloads.default.autoscaling.replicas.max | int | `30` |  |
@@ -185,12 +185,12 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.resources.limits | object | `{}` |  |
 | workloads.default.containers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.containers.default.secrets | list | `[]` |  |
-| workloads.default.containers.default.security.addCapabilities | list | not set |  |
+| workloads.default.containers.default.security.addCapabilities | list | `[]` |  |
 | workloads.default.containers.default.security.privileged | bool | `false` |  |
-| workloads.default.containers.default.volumes | list | not set |  |
+| workloads.default.containers.default.volumes | list | `[]` |  |
 | workloads.default.containers.default.workingDir | string | not set |  |
 | workloads.default.deployment.rollingUpdate | object | `{}` |  |
-| workloads.default.dnsConfig | object | not set |  |
+| workloads.default.dnsConfig | object | `{}` |  |
 | workloads.default.dnsPolicy | string | not set |  |
 | workloads.default.enabled | bool | `true` |  |
 | workloads.default.gcsFuseSidecar.cpu | string | not set |  |
@@ -207,8 +207,8 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.hosts.default.httpRoutes.rules | list | `[]` |  |
 | workloads.default.hosts.default.multiCluster | bool | `false` |  |
 | workloads.default.hosts.default.options.connectionDraining | object | `{}` |  |
-| workloads.default.hosts.default.options.customRequestHeaders | list | not set |  |
-| workloads.default.hosts.default.options.customResponseHeaders | list | not set |  |
+| workloads.default.hosts.default.options.customRequestHeaders | list | `[]` |  |
+| workloads.default.hosts.default.options.customResponseHeaders | list | `[]` |  |
 | workloads.default.hosts.default.options.healthCheck.checkIntervalSec | int | not set |  |
 | workloads.default.hosts.default.options.healthCheck.healthyThreshold | int | not set |  |
 | workloads.default.hosts.default.options.healthCheck.host | string | not set |  |
@@ -224,7 +224,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.hosts.default.options.securityPolicy | string | not set |  |
 | workloads.default.hosts.default.options.timeoutSec | int | not set |  |
 | workloads.default.hosts.default.servicePort | int | `8080` |  |
-| workloads.default.hosts.default.sharedGateway | object | not set |  |
+| workloads.default.hosts.default.sharedGateway | object | `{}` |  |
 | workloads.default.hosts.default.targetPort | string | `"http"` |  |
 | workloads.default.hosts.default.tls.certs | list | `[]` |  |
 | workloads.default.hosts.default.tls.create | bool | `true` |  |
@@ -249,7 +249,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.resources.limits | object | `{}` |  |
 | workloads.default.initContainers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.initContainers.default.secrets | list | `[]` |  |
-| workloads.default.initContainers.default.security.addCapabilities | list | not set |  |
+| workloads.default.initContainers.default.security.addCapabilities | list | `[]` |  |
 | workloads.default.initContainers.default.security.privileged | bool | `false` |  |
 | workloads.default.initContainers.default.sidecar | bool | `false` |  |
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
@@ -279,7 +279,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.security.fsGroupChangePolicy | string | not set |  |
 | workloads.default.security.group | int | `10001` |  |
 | workloads.default.security.runAsRoot | bool | `false` |  |
-| workloads.default.security.sysctls | list | not set |  |
+| workloads.default.security.sysctls | list | `[]` |  |
 | workloads.default.security.user | int | `10001` |  |
 | workloads.default.serviceAccount | string | `""` |  |
 | workloads.default.statefulSet.partition | int | `0` |  |

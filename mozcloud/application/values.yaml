@@ -1169,9 +1169,7 @@ workloads:
     # -- (string)
     # @default -- not set
     dnsPolicy: null # e.g. ClusterFirst
-    # -- (object)
-    # @default -- not set
-    dnsConfig: null
+    dnsConfig: {}
 
     # Optionally run this workload's pods under a RuntimeClass. Use gvisor to
     # run them in GKE Sandbox. The cluster must have a gVisor node pool; the
@@ -1330,9 +1328,7 @@ workloads:
       # Use the same key in each values file to override individual fields.
       # If you want a KEDA trigger name, set name inside the trigger entry.
       keda:
-        # -- (object)
-        # @default -- not set
-        triggers: null
+        triggers: {}
 
     # All of the (non-init) containers you need to deploy for your work. Init
     # containers can be specified in the initContainers section below.
@@ -1802,9 +1798,7 @@ workloads:
         #   #
         #   # For more details, visit the page below:
         #   # https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
-          # -- (list)
-          # @default -- not set
-          addCapabilities: null
+          addCapabilities: []
         #
         #   # Run the container in privileged mode. Defaults to false. Intended for
         #   # init containers that must mutate kernel state the declarative path
@@ -1949,9 +1943,7 @@ workloads:
         #       mountOptions: implicit-dirs
         #       readOnly: true
         #
-        # -- (list)
-        # @default -- not set
-        volumes: null
+        volumes: []
 
     # Resource overrides for the GKE-injected gcsfuse sidecar. Only takes
     # effect when this workload mounts a gcsFuseCsi volume.
@@ -2217,9 +2209,7 @@ workloads:
         #
         # Only applicable when "api" is set to "gateway".
         #
-        # -- (object)
-        # @default -- not set
-        sharedGateway: null
+        sharedGateway: {}
         #  # The name of the shared gateway to reference.
         #  name: shared-gateway-name
         #
@@ -2499,16 +2489,12 @@ workloads:
         #  # Values may use GCLB variable substitution like {tls_version} and
         #  # {tls_cipher_suite}; see
         #  # https://cloud.google.com/load-balancing/docs/https/custom-headers.
-          # -- (list)
-          # @default -- not set
-          customRequestHeaders: null
+          customRequestHeaders: []
         #  #  - "X-Client-TLS:{tls_version} {tls_cipher_suite}"
         #
         #  # Custom headers the GCLB adds to responses before returning to
         #  # clients (Ingress API only).
-          # -- (list)
-          # @default -- not set
-          customResponseHeaders: null
+          customResponseHeaders: []
         #  #  - "Strict-Transport-Security:max-age=31536000"
 
     # All of the init containers you need to deploy for your workload.
@@ -2746,9 +2732,7 @@ workloads:
         #   #
         #   # For more details, visit the page below:
         #   # https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
-          # -- (list)
-          # @default -- not set
-          addCapabilities: null
+          addCapabilities: []
         #
         #   # Run the container in privileged mode. Defaults to false. Intended for
         #   # init containers that must mutate kernel state the declarative path
@@ -3134,9 +3118,7 @@ workloads:
     #   # kubelet on the target node pool must list them in
     #   # --allowed-unsafe-sysctls, or the pod is rejected with reason
     #   # SysctlForbidden. Values are always emitted as strings.
-      # -- (list)
-      # @default -- not set
-      sysctls: null
+      sysctls: []
     #     - name: net.ipv4.ip_local_port_range
     #       value: "2000 65000"
 

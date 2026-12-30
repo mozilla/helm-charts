@@ -642,10 +642,7 @@
                     "required": ["failureThreshold", "replicas"]
                   },
                   "triggers": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": "object",
                     "description": "Native KEDA triggers keyed by identifier for merging across values files. Scaler-specific metadata values must be strings",
                     "additionalProperties": {
                       "type": "object",
@@ -1337,10 +1334,7 @@
                   "default": "external"
                 },
                 "sharedGateway": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
+                  "type": "object",
                   "additionalProperties": false,
                   "properties": {
                     "name": {
@@ -1350,8 +1344,15 @@
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "name"
+                  "anyOf": [
+                    {
+                      "maxProperties": 0
+                    },
+                    {
+                      "required": [
+                        "name"
+                      ]
+                    }
                   ]
                 },
                 "gatewayName": {
@@ -1926,10 +1927,7 @@
             ]
           },
           "dnsConfig": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": "object",
             "description": "Pod DNS resolver configuration. Required when dnsPolicy is None.",
             "additionalProperties": false,
             "properties": {
@@ -2368,20 +2366,14 @@
           }
         },
         "customRequestHeaders": {
-          "type": [
-            "array",
-            "null"
-          ],
+          "type": "array",
           "description": "Custom headers the GCLB adds to requests before forwarding to backends (Ingress API only). Each entry is a 'Name:Value' string. Values may use GCLB variable substitution like {tls_version} and {tls_cipher_suite}; see https://cloud.google.com/load-balancing/docs/https/custom-headers.",
           "items": {
             "type": "string"
           }
         },
         "customResponseHeaders": {
-          "type": [
-            "array",
-            "null"
-          ],
+          "type": "array",
           "description": "Custom headers the GCLB adds to responses before returning to clients (Ingress API only). Each entry is a 'Name:Value' string. See https://cloud.google.com/load-balancing/docs/https/custom-headers.",
           "items": {
             "type": "string"
@@ -2669,10 +2661,7 @@
               "minimum": 0
             },
             "addCapabilities": {
-              "type": [
-                "array",
-                "null"
-              ]
+              "type": "array"
             },
             "privileged": {
               "description": "Run the container in privileged mode (maps to securityContext.privileged). Defaults to false. Intended for init containers that must mutate kernel state the declarative path cannot reach - e.g. writing unsafe sysctls via `sysctl -w` when the target node pool's kubelet does not list them in --allowed-unsafe-sysctls. Prefer workloads.<name>.security.sysctls where the sysctl is safe or the pool is allowlisted. Requires the target namespace to permit privileged pods via the 'privileged' Pod Security Standard. When true, allowPrivilegeEscalation and the capability drop list are omitted, since the API server rejects privileged=true with allowPrivilegeEscalation=false.",
@@ -2682,10 +2671,7 @@
           }
         },
         "volumes": {
-          "type": [
-            "array",
-            "null"
-          ],
+          "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -3210,10 +3196,7 @@
         },
         "sysctls": {
           "description": "List of pod-level sysctl entries applied via securityContext.sysctls. Safe sysctls (e.g. net.ipv4.ip_local_port_range, and since k8s 1.29 the net.ipv4.tcp_keepalive_* family) need nothing extra. Unsafe sysctls (e.g. net.ipv4.tcp_max_syn_backlog, net.ipv4.tcp_max_tw_buckets, net.ipv4.tcp_retries2) are gated twice: the pod's namespace must permit them via the 'privileged' Pod Security Standard, AND the kubelet on the target node pool must list them in --allowed-unsafe-sysctls. A privileged namespace alone only lets the pod declare the sysctl; without the kubelet allowlist the pod is rejected with reason SysctlForbidden. Where the pool cannot be allowlisted, an init container with security.privileged can set them via `sysctl -w` instead.",
-          "type": [
-            "array",
-            "null"
-          ],
+          "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
