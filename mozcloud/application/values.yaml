@@ -1800,8 +1800,12 @@ workloads:
         #   # non-default.
         #   #
         #   # The default value for both is 10001.
-        #   user: 10001
-        #   group: 10001
+          # -- (int)
+          # @default -- not set
+          user: null # e.g. 10001
+          # -- (int)
+          # @default -- not set
+          group: null # e.g. 10001
         #
         #   # By default, all OS capabilities are dropped. If needed, you can
         #   # list one or more capabilities to add to the container here.
@@ -2743,8 +2747,12 @@ workloads:
         #   # non-default.
         #   #
         #   # The default value for both is 10001.
-        #   user: 10001
-        #   group: 10001
+          # -- (int)
+          # @default -- not set
+          user: null # e.g. 10001
+          # -- (int)
+          # @default -- not set
+          group: null # e.g. 10001
         #
         #   # By default, all OS capabilities are dropped. If needed, you can
         #   # list one or more capabilities to add to the container here.

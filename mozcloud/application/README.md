@@ -185,7 +185,9 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.containers.default.secrets | list | `[]` |  |
 | workloads.default.containers.default.security.addCapabilities | list | not set |  |
+| workloads.default.containers.default.security.group | int | not set |  |
 | workloads.default.containers.default.security.privileged | bool | `false` |  |
+| workloads.default.containers.default.security.user | int | not set |  |
 | workloads.default.containers.default.volumes | list | not set |  |
 | workloads.default.containers.default.workingDir | string | not set |  |
 | workloads.default.deployment.rollingUpdate | object | `{}` |  |
@@ -248,7 +250,9 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.initContainers.default.secrets | list | `[]` |  |
 | workloads.default.initContainers.default.security.addCapabilities | list | not set |  |
+| workloads.default.initContainers.default.security.group | int | not set |  |
 | workloads.default.initContainers.default.security.privileged | bool | `false` |  |
+| workloads.default.initContainers.default.security.user | int | not set |  |
 | workloads.default.initContainers.default.sidecar | bool | `false` |  |
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
 | workloads.default.initContainers.default.workingDir | string | not set |  |

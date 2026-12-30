@@ -198,8 +198,8 @@ capabilities:
   drop:
     - ALL
 {{- end }}
-{{- $hasUser := hasKey . "user" }}
-{{- $hasGroup := hasKey . "group" }}
+{{- $hasUser := not (kindIs "invalid" .user) }}
+{{- $hasGroup := not (kindIs "invalid" .group) }}
 {{- if or $hasUser $hasGroup }}
 runAsUser: {{ ternary .user .group $hasUser }}
 runAsGroup: {{ ternary .group .user $hasGroup }}
