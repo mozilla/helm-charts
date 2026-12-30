@@ -1534,12 +1534,18 @@
                                 {
                                   "required": [
                                     "host"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "host": { "not": { "type": "null" } }
+                                  }
                                 },
                                 {
                                   "required": [
                                     "path"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "path": { "not": { "type": "null" } }
+                                  }
                                 }
                               ]
                             }
@@ -1598,12 +1604,18 @@
                                 {
                                   "required": [
                                     "requestPath"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "requestPath": { "not": { "type": "null" } }
+                                  }
                                 },
                                 {
                                   "required": [
                                     "type"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "type": { "not": { "type": "null" } }
+                                  }
                                 }
                               ]
                             }
@@ -2302,15 +2314,22 @@
               "description": "Host header sent by the GCLB health check (Gateway API only). The Ingress API's BackendConfig health check does not accept a Host header; set the Host header via container-level healthCheck.readiness.httpHeaders instead."
             },
             "requestPath": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Path the GCLB health check should send GET requests to (Ingress API only). Required for multi-container backends per GKE docs (https://cloud.google.com/kubernetes-engine/docs/concepts/ingress#direct_hc_instead). If unset, GKE picks a container readiness probe path arbitrarily."
             },
             "type": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "enum": [
                 "HTTP",
                 "HTTPS",
-                "HTTP2"
+                "HTTP2",
+                null
               ],
               "description": "Protocol used by the GCLB health check (Ingress API only). See https://cloud.google.com/kubernetes-engine/docs/how-to/ingress-features#direct_health."
             },

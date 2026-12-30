@@ -309,14 +309,19 @@ tasks:
       command: []
       configMaps: []
       envVars: {}
+      envFromFields: {}
       secrets: []
       image: {}
       imagePullPolicy: Always
+      lifecycle: {}
       resources:
         cpu: 100m
         memory: 128Mi
-      security: {}
+        limits: {}
+      security:
+        privileged: false
       volumes: []
+      workingDir: null
 
     # Common cron job configurations. These can be used as defaults for all cron
     # job configurations.
@@ -1986,6 +1991,7 @@ workloads:
         #
         httpRoutes:
           createHttpRoutes: true
+          rules: []
         #  rules:
         #    - backendRefs:
         #        - kind: ServiceImport
@@ -2334,6 +2340,7 @@ workloads:
         #  # draining off.
         #  #connectionDraining:
         #  #  drainingTimeoutSec: 20
+          connectionDraining: {}
         #
         #  # Configures Identity-Aware Proxy for the service.
           iap:
@@ -2400,11 +2407,11 @@ workloads:
         #  #
         #  #  # Ingress API only. Path the GCLB sends GET requests to on the
         #  #  # emitted BackendConfig (required for multi-container backends).
-        #  #  #requestPath: /__lbheartbeat__
+            requestPath: null # e.g. /__lbheartbeat__
         #  #
         #  #  # Ingress API only. Protocol used by the GCLB health check.
         #  #  # One of HTTP, HTTPS, HTTP2.
-        #  #  #type: HTTP
+            type: null # e.g. HTTP
         #  #
         #  #  # Both APIs. Interval in seconds between probes.
             checkIntervalSec: null # e.g. 10
@@ -2897,6 +2904,10 @@ workloads:
       image:
         repository: us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged
         tag: "1.31"
+      configMap: ''
+      resources:
+        cpu: 50m
+        memory: 128Mi
 
       # By default, the nginx sidecar copies its readiness and liveness probe
       # settings from the app container's healthCheck (the sole container, or
@@ -3006,6 +3017,7 @@ workloads:
     #
     # reloader:
     #   enabled: true
+    reloader: {}
 
     # Optionally override some securityContext settings for the pod.
     # section should not be configured unless the user knows what they are
