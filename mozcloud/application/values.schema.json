@@ -836,7 +836,7 @@
                           },
                           "then": {
                             "properties": {
-                              "port": false
+                              "port": { "type": "null" }
                             }
                           }
                         }
@@ -932,7 +932,7 @@
                           },
                           "then": {
                             "properties": {
-                              "port": false
+                              "port": { "type": "null" }
                             }
                           }
                         }
@@ -1034,7 +1034,7 @@
                           },
                           "then": {
                             "properties": {
-                              "port": false
+                              "port": { "type": "null" }
                             }
                           }
                         }
@@ -2414,7 +2414,7 @@
       }
     },
     "probePort": {
-      "type": ["integer", "string"],
+      "type": ["integer", "string", "null"],
       "minimum": 1,
       "maximum": 65535,
       "maxLength": 15,
@@ -2617,7 +2617,10 @@
               "default": "128Mi"
             },
             "ephemeral-storage": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Ephemeral storage request using K, Ki, M, Mi, G, or Gi units",
               "pattern": "^\\d+(K|Ki|M|Mi|G|Gi)$"
             },

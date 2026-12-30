@@ -152,6 +152,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.healthCheck.liveness.enabled | bool | `true` |  |
 | workloads.default.containers.default.healthCheck.liveness.httpHeaders | list | `[]` |  |
 | workloads.default.containers.default.healthCheck.liveness.path | string | `"/__lbheartbeat__"` |  |
+| workloads.default.containers.default.healthCheck.liveness.port | int or string | not set |  |
 | workloads.default.containers.default.healthCheck.liveness.probes.failureThreshold | int | `5` |  |
 | workloads.default.containers.default.healthCheck.liveness.probes.initialDelaySeconds | int | `10` |  |
 | workloads.default.containers.default.healthCheck.liveness.probes.periodSeconds | int | `6` |  |
@@ -160,6 +161,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.healthCheck.readiness.enabled | bool | `true` |  |
 | workloads.default.containers.default.healthCheck.readiness.httpHeaders | list | `[]` |  |
 | workloads.default.containers.default.healthCheck.readiness.path | string | `"/__lbheartbeat__"` |  |
+| workloads.default.containers.default.healthCheck.readiness.port | int or string | not set |  |
 | workloads.default.containers.default.healthCheck.readiness.probes.failureThreshold | int | `3` |  |
 | workloads.default.containers.default.healthCheck.readiness.probes.initialDelaySeconds | int | `10` |  |
 | workloads.default.containers.default.healthCheck.readiness.probes.periodSeconds | int | `6` |  |
@@ -168,6 +170,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.healthCheck.startup.enabled | bool | `false` |  |
 | workloads.default.containers.default.healthCheck.startup.httpHeaders | list | `[]` |  |
 | workloads.default.containers.default.healthCheck.startup.path | string | `"/__lbheartbeat__"` |  |
+| workloads.default.containers.default.healthCheck.startup.port | int or string | not set |  |
 | workloads.default.containers.default.healthCheck.startup.probes.failureThreshold | int | `30` |  |
 | workloads.default.containers.default.healthCheck.startup.probes.initialDelaySeconds | int | `0` |  |
 | workloads.default.containers.default.healthCheck.startup.probes.periodSeconds | int | `10` |  |
@@ -178,6 +181,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.port | int | `8000` |  |
 | workloads.default.containers.default.portName | string | `""` |  |
 | workloads.default.containers.default.resources.cpu | string | `"100m"` |  |
+| workloads.default.containers.default.resources.ephemeral-storage | string | not set |  |
 | workloads.default.containers.default.resources.limits | object | `{}` |  |
 | workloads.default.containers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.containers.default.secrets | list | `[]` |  |
@@ -241,6 +245,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.lifecycle | object | `{}` |  |
 | workloads.default.initContainers.default.port | int | not set |  |
 | workloads.default.initContainers.default.resources.cpu | string | `"100m"` |  |
+| workloads.default.initContainers.default.resources.ephemeral-storage | string | not set |  |
 | workloads.default.initContainers.default.resources.limits | object | `{}` |  |
 | workloads.default.initContainers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.initContainers.default.secrets | list | `[]` |  |
@@ -269,6 +274,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.podDisruptionBudget.maxUnavailable | string | `""` |  |
 | workloads.default.podDisruptionBudget.minAvailable | string | `""` |  |
 | workloads.default.reloader | object | `{}` |  |
+| workloads.default.replicas | int | not set |  |
 | workloads.default.runtimeClassName | string | not set |  |
 | workloads.default.security.fsGroupChangePolicy | string | not set |  |
 | workloads.default.security.group | int | `10001` |  |

@@ -1230,9 +1230,9 @@ workloads:
     # omits spec.replicas entirely so the external autoscaler is free to scale
     # the workload without Argo CD reverting it.
     #
-    # Example:
-    #
-    #   replicas: 3
+    # -- (int)
+    # @default -- not set
+    replicas: null # e.g. 3
 
     # Optionally require a newly created pod to stay ready for this many seconds,
     # without any of its containers crashing, before it counts as available.
@@ -1471,9 +1471,9 @@ workloads:
             #
             # Default: the container's primary port
             #
-            # Example:
-            #
-            #   port: 8080
+            # -- (int or string)
+            # @default -- not set
+            port: null # e.g. 8080
 
             # Probe configurations for health checks. Here, you can fine tune
             # your health checks based on the needs of your application.
@@ -1554,9 +1554,9 @@ workloads:
             #
             # Default: the container's primary port
             #
-            # Example:
-            #
-            #   port: 8080
+            # -- (int or string)
+            # @default -- not set
+            port: null # e.g. 8080
 
             # Probe configurations for health checks. The format matches the
             # readiness probes above, although the values differ slightly.
@@ -1617,9 +1617,9 @@ workloads:
             #
             # Default: the container's primary port
             #
-            # Example:
-            #
-            #   port: 8080
+            # -- (int or string)
+            # @default -- not set
+            port: null # e.g. 8080
 
             # Probe configurations for the startup probe. The format matches the
             # readiness probes above, minus successThreshold, which Kubernetes
@@ -1760,8 +1760,9 @@ workloads:
           # G, or Gi suffixes. Unlike CPU and memory, limits are not
           # auto-calculated, the limit is set equal to the request.
           #
-          # Example:
-          #   ephemeral-storage: 1Gi
+          # -- (string)
+          # @default -- not set
+          ephemeral-storage: null # e.g. 1Gi
 
           # Optional explicit container resource limits. If unset, limits
           # default to 2x requests for cpu and memory. Use this when the
@@ -2703,8 +2704,9 @@ workloads:
           # G, or Gi suffixes. Unlike CPU and memory, limits are not
           # auto-calculated, the limit is set equal to the request.
           #
-          # Example:
-          #   ephemeral-storage: 1Gi
+          # -- (string)
+          # @default -- not set
+          ephemeral-storage: null # e.g. 1Gi
 
           # Optional explicit container resource limits. If unset, limits
           # default to 2x requests for cpu and memory. Use this when the
