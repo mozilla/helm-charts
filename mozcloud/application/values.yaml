@@ -34,12 +34,16 @@ enabled: true
 cloud:
   provider: gke
   ingress:
+    # -- (string)
+    # @default -- not set
     default: null # e.g. traefik
   #
   # Default cert-manager configuration for all hosts using tls.type: certManager.
   # Per-host tls.issuer and tls.issuerKind override these values.
   #
   certManager:
+    # -- (string)
+    # @default -- not set
     issuer: null # e.g. letsencrypt-prod
     issuerKind: ClusterIssuer # ClusterIssuer (default) or Issuer
 
@@ -309,19 +313,14 @@ tasks:
       command: []
       configMaps: []
       envVars: {}
-      envFromFields: {}
       secrets: []
       image: {}
       imagePullPolicy: Always
-      lifecycle: {}
       resources:
         cpu: 100m
         memory: 128Mi
-        limits: {}
-      security:
-        privileged: false
+      security: {}
       volumes: []
-      workingDir: null
 
     # Common cron job configurations. These can be used as defaults for all cron
     # job configurations.
@@ -481,6 +480,8 @@ tasks:
       #
       # Kubernetes rejects a name it cannot resolve, so a typo fails the
       # CronJob rather than silently falling back.
+      # -- (string)
+      # @default -- not set
       timeZone: null # e.g. America/Los_Angeles
 
       # This section follows the same format as .Values.tasks.jobs.default,
@@ -561,6 +562,8 @@ tasks:
       # job reaches the configured threshold, the job will be immediately
       # marked with a status of "Failed" regardless of any backoffLimit that
       # may be configured.
+      # -- (int)
+      # @default -- not set
       activeDeadlineSeconds: null
 
       # Annotations to apply to the Job resource, in addition to the ones the
@@ -581,6 +584,8 @@ tasks:
       # benefit from lower values. The default value is 6.
       #
       # Defaults are set in .Values.tasks.common.job
+      # -- (int)
+      # @default -- not set
       backoffLimit: null # e.g. 6
 
       # Named init containers. Use the same options as workloads.default.initContainers.
@@ -900,7 +905,11 @@ tasks:
       # shape as container resources). Unset fields default — see the
       # annotations helper.
       gcsFuseSidecar:
+        # -- (string)
+        # @default -- not set
         cpu: null # e.g. "500m"
+        # -- (string)
+        # @default -- not set
         memory: null # e.g. "512Mi"
 
 
@@ -963,12 +972,16 @@ tasks:
       # run at a time.
       #
       # Defaults are set in .Values.tasks.common.job
+      # -- (int)
+      # @default -- not set
       parallelism: null # e.g. 1
 
       # This determines if the job should be restarted if the job fails.
       # Options are "Never" and "OnFailure". Default is "Never".
       #
       # Defaults are set in .Values.tasks.common.job
+      # -- (string)
+      # @default -- not set
       restartPolicy: null # e.g. Never
 
       # Optionally override some securityContext settings for the pod.
@@ -1153,7 +1166,11 @@ workloads:
     #     options:
     #       - name: ndots
     #         value: "1"
+    # -- (string)
+    # @default -- not set
     dnsPolicy: null # e.g. ClusterFirst
+    # -- (object)
+    # @default -- not set
     dnsConfig: null
 
     # Optionally run this workload's pods under a RuntimeClass. Use gvisor to
@@ -1161,6 +1178,8 @@ workloads:
     # built-in gvisor RuntimeClass adds the matching nodeSelector and
     # toleration. Sandboxed pods can't use hostPath, hostNetwork or privileged
     # containers.
+    # -- (string)
+    # @default -- not set
     runtimeClassName: null # e.g. gvisor
 
     # Optionally configure topology spread constraints to control how pods are
@@ -1311,6 +1330,8 @@ workloads:
       # Use the same key in each values file to override individual fields.
       # If you want a KEDA trigger name, set name inside the trigger entry.
       keda:
+        # -- (object)
+        # @default -- not set
         triggers: null
 
     # All of the (non-init) containers you need to deploy for your work. Init
@@ -1337,6 +1358,8 @@ workloads:
 
         # The directory inside the container to run the command in. Overrides
         # the WORKDIR baked into the image. Omit to use the image's default.
+        # -- (string)
+        # @default -- not set
         workingDir: null # e.g. /app
 
         # A list of config map names to mount into the container as environment
@@ -1778,6 +1801,8 @@ workloads:
         #   #
         #   # For more details, visit the page below:
         #   # https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+          # -- (list)
+          # @default -- not set
           addCapabilities: null
         #
         #   # Run the container in privileged mode. Defaults to false. Intended for
@@ -1923,6 +1948,8 @@ workloads:
         #       mountOptions: implicit-dirs
         #       readOnly: true
         #
+        # -- (list)
+        # @default -- not set
         volumes: null
 
     # Resource overrides for the GKE-injected gcsfuse sidecar. Only takes
@@ -1932,7 +1959,11 @@ workloads:
     # as container resources). Unset fields default — see the annotations
     # helper.
     gcsFuseSidecar:
+      # -- (string)
+      # @default -- not set
       cpu: null # e.g. "500m"
+      # -- (string)
+      # @default -- not set
       memory: null # e.g. "512Mi"
 
     # Define host details in this section. This section can be omitted or set
@@ -2185,6 +2216,8 @@ workloads:
         #
         # Only applicable when "api" is set to "gateway".
         #
+        # -- (object)
+        # @default -- not set
         sharedGateway: null
         #  # The name of the shared gateway to reference.
         #  name: shared-gateway-name
@@ -2205,6 +2238,8 @@ workloads:
         #
         # Only applicable when "api" is set to "gateway".
         #
+        # -- (string)
+        # @default -- not set
         gatewayName: null # e.g. my-custom-gateway-name
 
         # The Kubernetes Service port exposed to the load balancer. Defaults to
@@ -2256,11 +2291,15 @@ workloads:
           # Required when type is "certManager". The name of the cert-manager
           # ClusterIssuer or Issuer to use (e.g. "letsencrypt-prod").
           # Overrides cloud.certManager.issuer for this host.
+          # -- (string)
+          # @default -- not set
           issuer: null
 
           # Required when type is "certManager". "ClusterIssuer" (default) or
           # "Issuer" for namespace-scoped issuers.
           # Overrides cloud.certManager.issuerKind for this host.
+          # -- (string)
+          # @default -- not set
           issuerKind: null # e.g. ClusterIssuer
 
           # Prefix to use for auto-generated ManagedCertificate names. Only
@@ -2358,12 +2397,16 @@ workloads:
         #  #  #
         #  #  # The OAuth2 client ID. On Ingress the controller takes the ID
         #  #  # from the secret instead, so this only labels the client there.
+            # -- (string)
+            # @default -- not set
             oauth2ClientId: null
         #  #
         #  #  # Name of the Kubernetes secret holding the OAuth2 client. On
         #  #  # Gateway API it holds the client secret under the key "key". On
         #  #  # Ingress it holds "client_id" and "client_secret", and this
         #  #  # setting is required whenever oauth2ClientId is set.
+            # -- (string)
+            # @default -- not set
             oauth2ClientSecret: null
         #
         #  # The sample rate at which HTTP access should be logged. This can be
@@ -2377,10 +2420,14 @@ workloads:
         #  # NOTE: This option exists only to support migration of existing
         #  # applications that already use Cloud Armor. New applications should
         #  # NOT use this — use Fastly for WAF instead.
+          # -- (string)
+          # @default -- not set
           securityPolicy: null # e.g. my-app-policy
         #
         #  # Backend service timeout period in seconds. GCP requires at least
         #  # 1 second.
+          # -- (int)
+          # @default -- not set
           timeoutSec: null # e.g. 30
         #
         #  # Custom config for the backend health check. The supported fields
@@ -2397,35 +2444,53 @@ workloads:
         #  #  # Gateway API only. The Ingress API has no Host-header equivalent
         #  #  # on the BackendConfig; set the Host header via container-level
         #  #  # healthCheck.readiness.httpHeaders instead.
+            # -- (string)
+            # @default -- not set
             host: null # e.g. my-custom-backend-host
         #  #
         #  #  # Gateway API only. Path the HealthCheckPolicy probes.
+            # -- (string)
+            # @default -- not set
             path: null # e.g. /readiness/
         #  #
         #  #  # Both APIs. Port the GCLB health check targets.
+            # -- (string or number)
+            # @default -- not set
             port: null # e.g. 8000
         #  #
         #  #  # Ingress API only. Path the GCLB sends GET requests to on the
         #  #  # emitted BackendConfig (required for multi-container backends).
+            # -- (string)
+            # @default -- not set
             requestPath: null # e.g. /__lbheartbeat__
         #  #
         #  #  # Ingress API only. Protocol used by the GCLB health check.
         #  #  # One of HTTP, HTTPS, HTTP2.
+            # -- (string)
+            # @default -- not set
             type: null # e.g. HTTP
         #  #
         #  #  # Both APIs. Interval in seconds between probes.
+            # -- (int)
+            # @default -- not set
             checkIntervalSec: null # e.g. 10
         #  #
         #  #  # Both APIs. Per-probe timeout in seconds. Must be <=
         #  #  # checkIntervalSec (5 when that is unset).
+            # -- (int)
+            # @default -- not set
             timeoutSec: null # e.g. 5
         #  #
         #  #  # Both APIs. Consecutive successful probes required to
         #  #  # mark a backend healthy.
+            # -- (int)
+            # @default -- not set
             healthyThreshold: null # e.g. 1
         #  #
         #  #  # Both APIs. Consecutive failed probes required to mark
         #  #  # a backend unhealthy.
+            # -- (int)
+            # @default -- not set
             unhealthyThreshold: null # e.g. 2
         #
         #  # Custom headers the GCLB adds to requests before forwarding to
@@ -2433,11 +2498,15 @@ workloads:
         #  # Values may use GCLB variable substitution like {tls_version} and
         #  # {tls_cipher_suite}; see
         #  # https://cloud.google.com/load-balancing/docs/https/custom-headers.
+          # -- (list)
+          # @default -- not set
           customRequestHeaders: null
         #  #  - "X-Client-TLS:{tls_version} {tls_cipher_suite}"
         #
         #  # Custom headers the GCLB adds to responses before returning to
         #  # clients (Ingress API only).
+          # -- (list)
+          # @default -- not set
           customResponseHeaders: null
         #  #  - "Strict-Transport-Security:max-age=31536000"
 
@@ -2466,6 +2535,8 @@ workloads:
 
         # The directory inside the container to run the command in. Overrides
         # the WORKDIR baked into the image. Omit to use the image's default.
+        # -- (string)
+        # @default -- not set
         workingDir: null # e.g. /app
 
         # A list of config map names to mount into the container as environment
@@ -2597,6 +2668,8 @@ workloads:
         # value is none/unset.
         #
         # This value should be an integer.
+        # -- (int)
+        # @default -- not set
         port: null
 
         # The "resources" section allows you to specify the amount of CPU and
@@ -2671,6 +2744,8 @@ workloads:
         #   #
         #   # For more details, visit the page below:
         #   # https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+          # -- (list)
+          # @default -- not set
           addCapabilities: null
         #
         #   # Run the container in privileged mode. Defaults to false. Intended for
@@ -3044,6 +3119,8 @@ workloads:
       fsGroup: null # e.g. 10001
     #   # Controls when volume ownership is changed to match fsGroup.
     #   # "Always" (default) or "OnRootMismatch" (faster for large volumes).
+      # -- (string)
+      # @default -- not set
       fsGroupChangePolicy: null # e.g. OnRootMismatch
     #
     #   # Optional list of pod-level sysctls (maps to securityContext.sysctls).
@@ -3055,6 +3132,8 @@ workloads:
     #   # kubelet on the target node pool must list them in
     #   # --allowed-unsafe-sysctls, or the pod is rejected with reason
     #   # SysctlForbidden. Values are always emitted as strings.
+      # -- (list)
+      # @default -- not set
       sysctls: null
     #     - name: net.ipv4.ip_local_port_range
     #       value: "2000 65000"
@@ -3174,6 +3253,8 @@ workloads:
     # perform cleanup or graceful termination before deletion.
     #
     # Default: 30, min: 1
+    # -- (int)
+    # @default -- not set
     terminationGracePeriodSeconds: null # e.g. 30
 
 # We have additional features we will want to add in the coming releases.
