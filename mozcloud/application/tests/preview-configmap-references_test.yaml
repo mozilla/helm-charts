@@ -1,0 +1,274 @@
+---
+suite: "mozcloud: Preview ConfigMap references"
+release:
+  name: mozcloud-test
+  namespace: mozcloud-test-dev
+chart:
+  version: 1.0.0
+values:
+  - values/globals.yaml
+  - values/preview-configmap-references.yaml
+set:
+  preview.enabled: true
+  global.preview.pr: "808"
+  global.preview.host: "pr808-test.preview.mozilla.cloud"
+templates:
+  - configmap/configmap.yaml
+  - workload/deployment.yaml
+  - task/job.yaml
+  - task/cronjob.yaml
+tests:
+  - it: Configuration matches entire snapshot
+    asserts:
+      - notFailedTemplate: {}
+      - matchSnapshot: {}
+
+  - it: Preview ConfigMaps created as pr808-<name>
+    template: configmap/configmap.yaml
+    asserts:
+      - containsDocument:
+          kind: ConfigMap
+          apiVersion: v1
+          name: pr808-custom-nginx
+          any: true
+      - containsDocument:
+          kind: ConfigMap
+          apiVersion: v1
+          name: pr808-app-files
+          any: true
+
+  - it: Preview nginx.configMap and nginx.volumes use ConfigMaps
+    template: workload/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: pr808-managed
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: pr808-custom-nginx
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: pr808-app-files
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: external-files
+            configMap:
+              name: external-files
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: app-files
+            mountPath: /etc/nginx-files
+          any: true
+      - exists:
+          path: spec.template.metadata.annotations["checksum/configmap-custom-nginx"]
+      - exists:
+          path: spec.template.metadata.annotations["checksum/configmap-app-files"]
+
+  - it: Preview external nginx.configMap declarations keeps names and volumes
+    template: workload/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: pr808-external
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: external-nginx
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: pr808-app-files
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: external-files
+            configMap:
+              name: external-files
+
+  - it: Preview with unset nginx.configMap uses default ConfigMap for workload
+    template: workload/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: pr808-defaulted
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: pr808-defaulted-nginx
+
+  - it: Preview job volumes work as expected
+    template: task/job.yaml
+    documentSelector:
+      path: metadata.name
+      value: pr808-migrate
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: pr808-app-files
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: external-files
+            configMap:
+              name: external-files
+
+  - it: Preview CronJob volumes work as expected
+    template: task/cronjob.yaml
+    documentSelector:
+      path: metadata.name
+      value: pr808-maintenance
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: pr808-app-files
+
+  - it: Non-Preview ConfigMaps created as <name>
+    template: configmap/configmap.yaml
+    set:
+      preview.enabled: false
+    asserts:
+      - containsDocument:
+          kind: ConfigMap
+          apiVersion: v1
+          name: custom-nginx
+          any: true
+      - containsDocument:
+          kind: ConfigMap
+          apiVersion: v1
+          name: app-files
+          any: true
+
+  - it: Non-Preview nginx.configMap and nginx.volumes use ConfigMaps
+    set:
+      preview.enabled: false
+    template: workload/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: managed
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: custom-nginx
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: app-files
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: external-files
+            configMap:
+              name: external-files
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: app-files
+            mountPath: /etc/nginx-files
+          any: true
+      - exists:
+          path: spec.template.metadata.annotations["checksum/configmap-custom-nginx"]
+      - exists:
+          path: spec.template.metadata.annotations["checksum/configmap-app-files"]
+
+  - it: Non-Preview external nginx.configMap declarations keeps names and volumes
+    set:
+      preview.enabled: false
+    template: workload/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: external
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: external-nginx
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: app-files
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: external-files
+            configMap:
+              name: external-files
+
+  - it: Non-Preview unset nginx.configMap uses default ConfigMap for workload
+    set:
+      preview.enabled: false
+    template: workload/deployment.yaml
+    documentSelector:
+      path: metadata.name
+      value: defaulted
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: defaulted-nginx
+
+  - it: Non-Preview Job volumes work as expected
+    set:
+      preview.enabled: false
+    template: task/job.yaml
+    documentSelector:
+      path: metadata.name
+      value: migrate
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: app-files
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: external-files
+            configMap:
+              name: external-files
+
+  - it: Non-Preview CronJob volumes work as expected
+    set:
+      preview.enabled: false
+    template: task/cronjob.yaml
+    documentSelector:
+      path: metadata.name
+      value: maintenance
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: app-files
+            configMap:
+              name: app-files

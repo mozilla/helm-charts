@@ -124,6 +124,27 @@ Returns:
 
 
 {{- /*
+Returns the name to use when referencing pod specification ConfigMaps. Preview
+prefixes reference .Values.configMaps keys. Non-chart configMaps retain their
+names. Outside preview mode, the returned prefix remains an empty string.
+
+Params:
+  name (string):  (required) The referenced ConfigMap name, sans prefix.
+  context (dict): (required) The Helm root context.
+
+Returns:
+  (string) The prefixed ConfigMap name, if chart-managed and in preview mode,
+           like "pr123-app-config".
+*/ -}}
+{{- define "mozcloud.preview.configMapName" -}}
+{{- if hasKey (default dict .context.Values.configMaps) .name -}}
+{{- include "mozcloud.preview.prefix" .context -}}
+{{- end -}}
+{{- .name -}}
+{{- end -}}
+
+
+{{- /*
 Transforms ConfigMap data values for preview environments. For each key listed
 in transformKeys, if the current value is empty, replaces it with the full
 preview host URL (e.g. "https://pr123-app.preview.mozilla.cloud"). Keys not

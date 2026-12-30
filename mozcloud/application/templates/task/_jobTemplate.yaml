@@ -241,6 +241,7 @@ template:
     {{- if gt (keys $volumes | len) 0 }}
     volumes:
       {{- include "mozcloud.workload.volumes" (dict
+        "context" $context
         "volumes" $volumes
         "nginxEnabled" false
       ) | trim | nindent 6 }}

@@ -28,7 +28,11 @@ configmap volume (when enabled) and all user-defined volumes.
 Used by both the workload pod template and the task (Job/CronJob) pod template;
 task callers pass nginxEnabled false.
 
+Chart-managed ConfigMaps will have preview mode prefixed names (see
+mozcloud.preview.configMapName). Volume names remain unaffected.
+
 Params:
+  context (dict):              (required) The Helm root context.
   nginxConfigMapName (string): (optional) Name of the NGINX configmap. Required
                                when nginxEnabled is true; omit otherwise.
   nginxEnabled (bool):         (required) Whether the NGINX sidecar is enabled.
@@ -41,7 +45,7 @@ Returns:
 {{- if .nginxEnabled }}
 - name: nginx-conf
   configMap:
-    name: {{ .nginxConfigMapName }}
+    name: {{ include "mozcloud.preview.configMapName" (dict "name" .nginxConfigMapName "context" .context) }}
 {{- end }}
 {{- range $volumeName, $volumeConfig := .volumes }}
 {{- /* Skip nginx configmap volume since it's already added as nginx-conf above */ -}}
@@ -85,7 +89,7 @@ Returns:
   {{- else }}
   {{- if eq $volumeConfig.type "configMap" }}
   configMap:
-    name: {{ $volumeName }}
+    name: {{ include "mozcloud.preview.configMapName" (dict "name" $volumeName "context" $.context) }}
     {{- with $volumeConfig.items }}
     items:
       {{- toYaml . | nindent 6 }}
