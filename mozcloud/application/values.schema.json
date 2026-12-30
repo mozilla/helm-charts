@@ -651,7 +651,10 @@
                     "required": ["failureThreshold", "replicas"]
                   },
                   "triggers": {
-                    "type": "object",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
                     "description": "Native KEDA triggers keyed by identifier for merging across values files. Scaler-specific metadata values must be strings",
                     "additionalProperties": {
                       "type": "object",
@@ -1050,7 +1053,10 @@
                 },
                 "port": {
                   "description": "The container's primary port. Rendered as a `containerPort` on the pod, referenced by the workload's startupProbe/livenessProbe/readinessProbe port targeting, and (for StatefulSet workloads) exposed on the headless Service. For Ingress/Gateway workloads the backing Service's `targetPort` defaults to the nginx sidecar's `http` port name (8080 → forwards to `127.0.0.1:8000`); this default assumes nginx is enabled and `port` is 8000. When nginx is disabled or the container listens on a non-8000 port, override the Service target via `hosts.<host>.targetPort` (points at any port name on the container) or `hosts.<host>.backends.<backend>.service.targetPort` for per-backend routing. The nginx sidecar upstream itself is hardcoded to `127.0.0.1:8000`; supply a custom `nginx.configMap` to change it.",
-                  "type": "integer",
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
                   "default": 8000
                 },
                 "portName": {
@@ -1340,7 +1346,10 @@
                   "default": "external"
                 },
                 "sharedGateway": {
-                  "type": "object",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
                   "additionalProperties": false,
                   "properties": {
                     "name": {
@@ -1355,7 +1364,10 @@
                   ]
                 },
                 "gatewayName": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "Override the auto-generated Gateway resource name. Useful when migrating from a chart that used a different Gateway name."
                 },
                 "servicePort": {
@@ -1389,15 +1401,22 @@
                       "default": true
                     },
                     "issuer": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "description": "cert-manager ClusterIssuer or Issuer name. Overrides cloud.certManager.issuer for this host."
                     },
                     "issuerKind": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "description": "\"ClusterIssuer\" (default) or \"Issuer\". Overrides cloud.certManager.issuerKind for this host.",
                       "enum": [
                         "ClusterIssuer",
-                        "Issuer"
+                        "Issuer",
+                        null
                       ]
                     },
                     "prefix": {
@@ -1524,12 +1543,18 @@
                                 {
                                   "required": [
                                     "host"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "host": { "not": { "type": "null" } }
+                                  }
                                 },
                                 {
                                   "required": [
                                     "path"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "path": { "not": { "type": "null" } }
+                                  }
                                 }
                               ]
                             }
@@ -1588,12 +1613,18 @@
                                 {
                                   "required": [
                                     "requestPath"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "requestPath": { "not": { "type": "null" } }
+                                  }
                                 },
                                 {
                                   "required": [
                                     "type"
-                                  ]
+                                  ],
+                                  "properties": {
+                                    "type": { "not": { "type": "null" } }
+                                  }
                                 }
                               ]
                             }
@@ -1875,7 +1906,10 @@
             ]
           },
           "terminationGracePeriodSeconds": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 1,
             "default": 30
           },
@@ -2145,7 +2179,10 @@
           "description": "Ingress controller configuration for non-GKE deployments. Ignored when cloud.provider is \"gke\".",
           "properties": {
             "default": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Default ingress controller key. Used as the gatewayClass/ingressClass when a host does not specify an explicit gatewayClass."
             }
           },
@@ -2171,7 +2208,10 @@
           "additionalProperties": false,
           "properties": {
             "issuer": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Name of the cert-manager ClusterIssuer or Issuer (e.g. \"letsencrypt-prod\")."
             },
             "issuerKind": {
@@ -2214,10 +2254,16 @@
               "default": false
             },
             "oauth2ClientId": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "oauth2ClientSecret": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         },
@@ -2230,11 +2276,17 @@
           "default": 10
         },
         "securityPolicy": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Cloud Armor security policy name to attach to the load balancer backend. For migration of existing applications only \u2014 new applications should use Fastly for WAF instead."
         },
         "timeoutSec": {
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 1,
           "default": 30,
           "description": "Backend service timeout in seconds. GCP requires at least 1; the GCPBackendPolicy CRD rejects 0."
@@ -2244,7 +2296,10 @@
           "additionalProperties": false,
           "properties": {
             "path": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Health check request path on the HealthCheckPolicy (Gateway API only). For the Ingress API, use requestPath instead."
             },
             "port": {
@@ -2254,57 +2309,88 @@
                 },
                 {
                   "type": "number"
+                },
+                {
+                  "type": "null"
                 }
               ]
             },
             "host": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Host header sent by the GCLB health check (Gateway API only). The Ingress API's BackendConfig health check does not accept a Host header; set the Host header via container-level healthCheck.readiness.httpHeaders instead."
             },
             "requestPath": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "description": "Path the GCLB health check should send GET requests to (Ingress API only). Required for multi-container backends per GKE docs (https://cloud.google.com/kubernetes-engine/docs/concepts/ingress#direct_hc_instead). If unset, GKE picks a container readiness probe path arbitrarily."
             },
             "type": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "enum": [
                 "HTTP",
                 "HTTPS",
-                "HTTP2"
+                "HTTP2",
+                null
               ],
               "description": "Protocol used by the GCLB health check (Ingress API only). See https://cloud.google.com/kubernetes-engine/docs/how-to/ingress-features#direct_health."
             },
             "checkIntervalSec": {
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 1,
               "description": "Interval in seconds between health check probes (both APIs)."
             },
             "timeoutSec": {
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 1,
               "description": "Timeout in seconds for an individual health check probe (both APIs). Must be less than or equal to checkIntervalSec, which is 5 when unset."
             },
             "healthyThreshold": {
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 1,
               "description": "Consecutive successful probes required to mark a backend healthy (both APIs)."
             },
             "unhealthyThreshold": {
-              "type": "integer",
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 1,
               "description": "Consecutive failed probes required to mark a backend unhealthy (both APIs)."
             }
           }
         },
         "customRequestHeaders": {
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "description": "Custom headers the GCLB adds to requests before forwarding to backends (Ingress API only). Each entry is a 'Name:Value' string. Values may use GCLB variable substitution like {tls_version} and {tls_cipher_suite}; see https://cloud.google.com/load-balancing/docs/https/custom-headers.",
           "items": {
             "type": "string"
           }
         },
         "customResponseHeaders": {
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "description": "Custom headers the GCLB adds to responses before returning to clients (Ingress API only). Each entry is a 'Name:Value' string. See https://cloud.google.com/load-balancing/docs/https/custom-headers.",
           "items": {
             "type": "string"
@@ -2386,11 +2472,17 @@
       "description": "Pod-level resource overrides for the GCS FUSE CSI sidecar (rendered as gke-gcsfuse/* annotations). cpu and memory are resource requests; limits are auto-calculated as 2x the request.",
       "properties": {
         "cpu": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^(\\d+|\\d+m)$"
         },
         "memory": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^\\d+(K|Ki|M|Mi|G|Gi)$"
         }
       }
@@ -2583,7 +2675,10 @@
               "minimum": 0
             },
             "addCapabilities": {
-              "type": "array"
+              "type": [
+                "array",
+                "null"
+              ]
             },
             "privileged": {
               "description": "Run the container in privileged mode (maps to securityContext.privileged). Defaults to false. Intended for init containers that must mutate kernel state the declarative path cannot reach - e.g. writing unsafe sysctls via `sysctl -w` when the target node pool's kubelet does not list them in --allowed-unsafe-sysctls. Prefer workloads.<name>.security.sysctls where the sysctl is safe or the pool is allowlisted. Requires the target namespace to permit privileged pods via the 'privileged' Pod Security Standard. When true, allowPrivilegeEscalation and the capability drop list are omitted, since the API server rejects privileged=true with allowPrivilegeEscalation=false.",
@@ -2593,7 +2688,10 @@
           }
         },
         "volumes": {
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -2778,7 +2876,10 @@
           }
         },
         "workingDir": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Path inside the container to use as its working directory. Overrides the WORKDIR baked into the image."
         }
       }
@@ -2835,7 +2936,10 @@
           "type": "boolean"
         },
         "timeZone": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "minLength": 1,
           "description": "Time zone the schedule is interpreted in, as a name from the IANA database (for example \"America/Los_Angeles\"). Unset means the schedule follows the time zone of the kube-controller-manager process, which is not something a tenant controls. Kubernetes rejects a name it cannot resolve."
         }
@@ -2884,10 +2988,16 @@
           "type": "boolean"
         },
         "activeDeadlineSeconds": {
-          "type": "integer"
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "backoffLimit": {
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "default": 6
         },
         "labels": {
@@ -2911,15 +3021,22 @@
           "$ref": "#/$defs/otel"
         },
         "parallelism": {
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 1,
           "default": 1
         },
         "restartPolicy": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "enum": [
             "Never",
-            "OnFailure"
+            "OnFailure",
+            null
           ],
           "default": "Never"
         },
@@ -3099,15 +3216,22 @@
         },
         "fsGroupChangePolicy": {
           "description": "Controls when volume ownership is changed to match fsGroup. 'Always' (default) changes ownership on every mount; 'OnRootMismatch' only changes ownership when the top-level directory does not match fsGroup (faster for large volumes).",
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "enum": [
             "Always",
-            "OnRootMismatch"
+            "OnRootMismatch",
+            null
           ]
         },
         "sysctls": {
           "description": "List of pod-level sysctl entries applied via securityContext.sysctls. Safe sysctls (e.g. net.ipv4.ip_local_port_range, and since k8s 1.29 the net.ipv4.tcp_keepalive_* family) need nothing extra. Unsafe sysctls (e.g. net.ipv4.tcp_max_syn_backlog, net.ipv4.tcp_max_tw_buckets, net.ipv4.tcp_retries2) are gated twice: the pod's namespace must permit them via the 'privileged' Pod Security Standard, AND the kubelet on the target node pool must list them in --allowed-unsafe-sysctls. A privileged namespace alone only lets the pod declare the sysctl; without the kubelet allowlist the pod is rejected with reason SysctlForbidden. Where the pool cannot be allowlisted, an init container with security.privileged can set them via `sysctl -w` instead.",
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "object",
             "additionalProperties": false,

@@ -82,6 +82,65 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for contribution workflows, unit te
 */ -}}
 
 {{- /*
+  chart.valuesTable
+  Overrides the helm-docs table, which lists null settings as type string with a default of nil.
+  The type of a null setting comes from values.schema.json instead.
+*/ -}}
+{{- define "chart.valuesTable" -}}
+{{- $schema := .Files.Get "values.schema.json" | default "{}" | fromJson -}}
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+{{- range .Values }}
+{{- $default := default .AutoDefault .Default }}
+{{- $type := .Type }}
+{{- if eq $default "`nil`" }}
+  {{- $default = "not set" }}
+  {{- if eq $type "string" }}
+    {{- $type = "" }}
+    {{- /* Walk the schema one key at a time, following $ref, allOf and anyOf. */}}
+    {{- $nodes := list $schema }}
+    {{- range $key := append (splitList "." .Key) "" }}
+      {{- range until 4 }}
+        {{- $expanded := list }}
+        {{- range $node := $nodes }}
+          {{- $expanded = append $expanded (omit $node "$ref" "allOf" "anyOf") }}
+          {{- if hasKey $node "$ref" }}
+            {{- $target := $schema }}
+            {{- range $part := splitList "/" (trimPrefix "#/" (get $node "$ref")) }}
+              {{- $target = get $target $part }}
+            {{- end }}
+            {{- $expanded = append $expanded $target }}
+          {{- end }}
+          {{- $expanded = concat $expanded (default list $node.allOf) (default list $node.anyOf) }}
+        {{- end }}
+        {{- $nodes = $expanded }}
+      {{- end }}
+      {{- if $key }}
+        {{- $children := list }}
+        {{- range $node := $nodes }}
+          {{- if hasKey (default dict $node.properties) $key }}
+            {{- $children = append $children (get $node.properties $key) }}
+          {{- else if kindIs "map" $node.additionalProperties }}
+            {{- $children = append $children $node.additionalProperties }}
+          {{- end }}
+        {{- end }}
+        {{- $nodes = $children }}
+      {{- end }}
+    {{- end }}
+    {{- $types := list }}
+    {{- range $node := $nodes }}
+      {{- if $node.type }}
+        {{- $types = concat $types (kindIs "slice" $node.type | ternary $node.type (list $node.type)) }}
+      {{- end }}
+    {{- end }}
+    {{- $type = without $types "null" | uniq | join " or " }}
+  {{- end }}
+{{- end }}
+| {{ .Key }} | {{ $type }} | {{ $default }} | {{ default .AutoDescription .Description }} |
+{{- end }}
+{{ end -}}
+
+{{- /*
   deprecated.use-mozcloud
   Standard deprecation notice for charts superseded by the unified mozcloud chart.
   Prepend this to mozcloud.readme in a chart's README.md.gotmpl.

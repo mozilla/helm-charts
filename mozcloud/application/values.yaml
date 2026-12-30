@@ -33,15 +33,15 @@ enabled: true
 #       gatewayClass: nginx
 cloud:
   provider: gke
-  # ingress:
-  #   default: traefik
+  ingress:
+    default: null # e.g. traefik
   #
   # Default cert-manager configuration for all hosts using tls.type: certManager.
   # Per-host tls.issuer and tls.issuerKind override these values.
   #
-  #   certManager:
-  #     issuer: letsencrypt-prod
-  #     issuerKind: ClusterIssuer   # ClusterIssuer (default) or Issuer
+  certManager:
+    issuer: null # e.g. letsencrypt-prod
+    issuerKind: ClusterIssuer # ClusterIssuer (default) or Issuer
 
 # Preview mode configuration - when enabled, all resources will be prefixed with "pr{PR}-"
 # and configured for preview environments using a shared preview gateway.
@@ -309,14 +309,19 @@ tasks:
       command: []
       configMaps: []
       envVars: {}
+      envFromFields: {}
       secrets: []
       image: {}
       imagePullPolicy: Always
+      lifecycle: {}
       resources:
         cpu: 100m
         memory: 128Mi
-      security: {}
+        limits: {}
+      security:
+        privileged: false
       volumes: []
+      workingDir: null
 
     # Common cron job configurations. These can be used as defaults for all cron
     # job configurations.
@@ -388,7 +393,7 @@ tasks:
       # without removing the configuration block.
       #
       # Default: true
-      #enabled: false
+      enabled: true
 
       # Annotations to apply to the CronJob resource.
       #
@@ -464,7 +469,7 @@ tasks:
       # cron job, effectively disabling it.
       #
       # This is unset/disabled by default.
-      #suspend: false
+      suspend: false
 
       # Time zone the schedule above is interpreted in, given as a name from
       # the IANA database — for example "America/Los_Angeles" or "UTC".
@@ -476,7 +481,7 @@ tasks:
       #
       # Kubernetes rejects a name it cannot resolve, so a typo fails the
       # CronJob rather than silently falling back.
-      #timeZone: America/Los_Angeles
+      timeZone: null # e.g. America/Los_Angeles
 
       # This section follows the same format as .Values.tasks.jobs.default,
       # however options are limited to the following:
@@ -507,7 +512,7 @@ tasks:
       # removing the configuration block.
       #
       # Default: true
-      #enabled: false
+      enabled: true
 
       # The job type can either be "preDeployment" or "postDeployment".
       #
@@ -556,7 +561,7 @@ tasks:
       # job reaches the configured threshold, the job will be immediately
       # marked with a status of "Failed" regardless of any backoffLimit that
       # may be configured.
-      #activeDeadlineSeconds:
+      activeDeadlineSeconds: null
 
       # Annotations to apply to the Job resource, in addition to the ones the
       # chart generates.
@@ -576,7 +581,7 @@ tasks:
       # benefit from lower values. The default value is 6.
       #
       # Defaults are set in .Values.tasks.common.job
-      #backoffLimit: 6
+      backoffLimit: null # e.g. 6
 
       # Named init containers. Use the same options as workloads.default.initContainers.
       initContainers: {}
@@ -894,9 +899,9 @@ tasks:
       # `cpu` and `memory` are requests; limits are auto-doubled (same
       # shape as container resources). Unset fields default — see the
       # annotations helper.
-      # gcsFuseSidecar:
-      #   cpu: "500m"
-      #   memory: "512Mi"
+      gcsFuseSidecar:
+        cpu: null # e.g. "500m"
+        memory: null # e.g. "512Mi"
 
 
       # Labels to apply to the Job resource and to its pods, in addition to the
@@ -958,13 +963,13 @@ tasks:
       # run at a time.
       #
       # Defaults are set in .Values.tasks.common.job
-      #parallelism: 1
+      parallelism: null # e.g. 1
 
       # This determines if the job should be restarted if the job fails.
       # Options are "Never" and "OnFailure". Default is "Never".
       #
       # Defaults are set in .Values.tasks.common.job
-      #restartPolicy: Never
+      restartPolicy: null # e.g. Never
 
       # Optionally override some securityContext settings for the pod.
       # section should not be configured unless the user knows what they are
@@ -972,14 +977,13 @@ tasks:
       #
       # Configuration options:
       #
-      # security:
+      security:
       #   # By default, no containers should run as root. The few exceptions to
       #   # this rule can configure this by setting "runAsRoot" to "true".
       #   #
       #   # Note: The webservices-high and dataservices-high Kubernetes clusters
       #   # will not allow you to deploy containers using the root user.
-      #   runAsRoot: false
-      security: {}
+        runAsRoot: false
 
       # Optionally configure pod affinity rules. Accepts the standard
       # Kubernetes affinity structure. See workloads.default.affinity for
@@ -1011,7 +1015,7 @@ tasks:
       # disabling the job.
       #
       # This is unset/disabled by default.
-      #suspend: false
+      suspend: false
 
       # The time, in seconds, that a job will be kept after completing or
       # failing before Kubernetes cleans it up.
@@ -1149,15 +1153,15 @@ workloads:
     #     options:
     #       - name: ndots
     #         value: "1"
-    #dnsPolicy: ClusterFirst
-    #dnsConfig: {}
+    dnsPolicy: null # e.g. ClusterFirst
+    dnsConfig: null
 
     # Optionally run this workload's pods under a RuntimeClass. Use gvisor to
     # run them in GKE Sandbox. The cluster must have a gVisor node pool; the
     # built-in gvisor RuntimeClass adds the matching nodeSelector and
     # toleration. Sandboxed pods can't use hostPath, hostNetwork or privileged
     # containers.
-    #runtimeClassName: gvisor
+    runtimeClassName: null # e.g. gvisor
 
     # Optionally configure topology spread constraints to control how pods are
     # distributed across failure domains such as zones or nodes. Accepts the
@@ -1306,8 +1310,8 @@ workloads:
       # With scaler: keda, supply a map with at least one native KEDA trigger.
       # Use the same key in each values file to override individual fields.
       # If you want a KEDA trigger name, set name inside the trigger entry.
-      # keda:
-      #   triggers: {}
+      keda:
+        triggers: null
 
     # All of the (non-init) containers you need to deploy for your work. Init
     # containers can be specified in the initContainers section below.
@@ -1323,7 +1327,7 @@ workloads:
       default:
         # Whether this container is enabled. Set to false to disable a
         # container without removing its configuration. Defaults to true.
-        # enabled: true
+        enabled: true
 
         # Arguments to pass to a container. This can be an array or a string.
         args: []
@@ -1333,7 +1337,7 @@ workloads:
 
         # The directory inside the container to run the command in. Overrides
         # the WORKDIR baked into the image. Omit to use the image's default.
-        #workingDir: /app
+        workingDir: null # e.g. /app
 
         # A list of config map names to mount into the container as environment
         # variables. These should be defined higher up in the file under the
@@ -1756,7 +1760,7 @@ workloads:
         #
         # Configuration options:
         #
-        # security:
+        security:
         #   # The 'user' and 'group' values to use for the container, if
         #   # non-default.
         #   #
@@ -1774,7 +1778,7 @@ workloads:
         #   #
         #   # For more details, visit the page below:
         #   # https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
-        #   addCapabilities: []
+          addCapabilities: null
         #
         #   # Run the container in privileged mode. Defaults to false. Intended for
         #   # init containers that must mutate kernel state the declarative path
@@ -1791,8 +1795,7 @@ workloads:
         #   # To write root-owned /proc/sys entries the container also needs
         #   # `user: 0`, which in turn requires the workload's pod-level
         #   # security.runAsRoot: true so the kubelet admits a root container.
-        #   privileged: false
-        security: {}
+          privileged: false
 
         # Optionally mount volumes to the container. The supported volume types
         # are "configMap" (default), "secret", "persistentVolume", "emptyDir",
@@ -1920,7 +1923,7 @@ workloads:
         #       mountOptions: implicit-dirs
         #       readOnly: true
         #
-        #volumes: []
+        volumes: null
 
     # Resource overrides for the GKE-injected gcsfuse sidecar. Only takes
     # effect when this workload mounts a gcsFuseCsi volume.
@@ -1928,9 +1931,9 @@ workloads:
     # `cpu` and `memory` are requests; limits are auto-doubled (same shape
     # as container resources). Unset fields default — see the annotations
     # helper.
-    # gcsFuseSidecar:
-    #   cpu: "500m"
-    #   memory: "512Mi"
+    gcsFuseSidecar:
+      cpu: null # e.g. "500m"
+      memory: null # e.g. "512Mi"
 
     # Define host details in this section. This section can be omitted or set
     # to an empty dictionary if your workload does not handle inbound traffic.
@@ -1978,7 +1981,7 @@ workloads:
         # ServiceImport resources on GKE clusters in different regions (e.g.
         # us-west1 & europe-west1).
         #
-        #multiCluster: false
+        multiCluster: false
 
         #
         # Options for HTTPRoutes.
@@ -1988,6 +1991,7 @@ workloads:
         #
         httpRoutes:
           createHttpRoutes: true
+          rules: []
         #  rules:
         #    - backendRefs:
         #        - kind: ServiceImport
@@ -2181,7 +2185,7 @@ workloads:
         #
         # Only applicable when "api" is set to "gateway".
         #
-        #sharedGateway:
+        sharedGateway: null
         #  # The name of the shared gateway to reference.
         #  name: shared-gateway-name
         #
@@ -2201,7 +2205,7 @@ workloads:
         #
         # Only applicable when "api" is set to "gateway".
         #
-        #gatewayName: my-custom-gateway-name
+        gatewayName: null # e.g. my-custom-gateway-name
 
         # The Kubernetes Service port exposed to the load balancer. Defaults to
         # 8080. Set this when your service needs to listen on a different port.
@@ -2252,12 +2256,12 @@ workloads:
           # Required when type is "certManager". The name of the cert-manager
           # ClusterIssuer or Issuer to use (e.g. "letsencrypt-prod").
           # Overrides cloud.certManager.issuer for this host.
-          #issuer: ''
+          issuer: null
 
           # Required when type is "certManager". "ClusterIssuer" (default) or
           # "Issuer" for namespace-scoped issuers.
           # Overrides cloud.certManager.issuerKind for this host.
-          #issuerKind: ClusterIssuer
+          issuerKind: null # e.g. ClusterIssuer
 
           # Prefix to use for auto-generated ManagedCertificate names. Only
           # applies when "type" is "ManagedCertificate" and "certs" is empty.
@@ -2302,20 +2306,20 @@ workloads:
         # When redirectToHttps.enabled is false, responseCodeName is omitted
         # from the rendered FrontendConfig spec (it only applies when the
         # redirect fires).
-        #frontendConfig:
-        #  redirectToHttps:
+        frontendConfig:
+          redirectToHttps:
         #    # Whether the GCLB issues an HTTP -> HTTPS redirect at the load
         #    # balancer. Set false to serve HTTP directly without
         #    # redirecting.
-        #    enabled: true
+            enabled: true
         #
         #    # HTTP status code returned by the redirect. One of:
         #    # MOVED_PERMANENTLY_DEFAULT, FOUND, SEE_OTHER, TEMPORARY_REDIRECT,
         #    # PERMANENT_REDIRECT.
-        #    responseCodeName: MOVED_PERMANENTLY_DEFAULT
+            responseCodeName: MOVED_PERMANENTLY_DEFAULT
         #
         #  # GCP SSL policy attached to the HTTPS frontend.
-        #  sslPolicy: mozilla-intermediate
+          sslPolicy: mozilla-intermediate
 
         # Optionally configure the log sample rate for the load balancer, IAP
         # details, connection draining, a custom backend timeout, or a Cloud
@@ -2324,7 +2328,7 @@ workloads:
         # These apply to every backend on the host. Individual backends can
         # override any of them through backends.<name>.options; see the
         # "backends" examples above.
-        #options:
+        options:
         #  # Configures connection draining: how long the load balancer lets
         #  # in-flight requests finish on a pod leaving the backend during a
         #  # rollout. Ranges from 0 (disabled) to 3600 seconds, and must be
@@ -2336,9 +2340,10 @@ workloads:
         #  # draining off.
         #  #connectionDraining:
         #  #  drainingTimeoutSec: 20
+          connectionDraining: {}
         #
         #  # Configures Identity-Aware Proxy for the service.
-        #  #iap:
+          iap:
         #  #  # You must explicitly enable this feature. To turn IAP off once
         #  #  # enabled, set this to false; removing the block leaves IAP on.
         #  #  enabled: false
@@ -2353,18 +2358,18 @@ workloads:
         #  #  #
         #  #  # The OAuth2 client ID. On Ingress the controller takes the ID
         #  #  # from the secret instead, so this only labels the client there.
-        #  #  #oauth2ClientId:
+            oauth2ClientId: null
         #  #
         #  #  # Name of the Kubernetes secret holding the OAuth2 client. On
         #  #  # Gateway API it holds the client secret under the key "key". On
         #  #  # Ingress it holds "client_id" and "client_secret", and this
         #  #  # setting is required whenever oauth2ClientId is set.
-        #  #  #oauth2ClientSecret:
+            oauth2ClientSecret: null
         #
         #  # The sample rate at which HTTP access should be logged. This can be
         #  # configured as a float, integer, or string. The default is 10 (10%).
         #  # Set to 0 to disable access logging for the backend.
-        #  #logSampleRate: 10
+          logSampleRate: 10
         #
         #  # Cloud Armor security policy to attach to the load balancer backend.
         #  # This should match the name of an existing Cloud Armor policy in GCP.
@@ -2372,11 +2377,11 @@ workloads:
         #  # NOTE: This option exists only to support migration of existing
         #  # applications that already use Cloud Armor. New applications should
         #  # NOT use this — use Fastly for WAF instead.
-        #  #securityPolicy: my-app-policy
+          securityPolicy: null # e.g. my-app-policy
         #
         #  # Backend service timeout period in seconds. GCP requires at least
         #  # 1 second.
-        #  #timeoutSec: 30
+          timeoutSec: null # e.g. 30
         #
         #  # Custom config for the backend health check. The supported fields
         #  # depend on which API the host uses — each subkey is labeled with
@@ -2388,52 +2393,52 @@ workloads:
         #  #     https://cloud.google.com/kubernetes-engine/docs/how-to/gateway-health-checks
         #  #   * Ingress API BackendConfig health check:
         #  #     https://cloud.google.com/kubernetes-engine/docs/how-to/ingress-features#direct_health
-        #  #healthCheck:
+          healthCheck:
         #  #  # Gateway API only. The Ingress API has no Host-header equivalent
         #  #  # on the BackendConfig; set the Host header via container-level
         #  #  # healthCheck.readiness.httpHeaders instead.
-        #  #  #host: my-custom-backend-host
+            host: null # e.g. my-custom-backend-host
         #  #
         #  #  # Gateway API only. Path the HealthCheckPolicy probes.
-        #  #  #path: /readiness/
+            path: null # e.g. /readiness/
         #  #
         #  #  # Both APIs. Port the GCLB health check targets.
-        #  #  #port: 8000
+            port: null # e.g. 8000
         #  #
         #  #  # Ingress API only. Path the GCLB sends GET requests to on the
         #  #  # emitted BackendConfig (required for multi-container backends).
-        #  #  #requestPath: /__lbheartbeat__
+            requestPath: null # e.g. /__lbheartbeat__
         #  #
         #  #  # Ingress API only. Protocol used by the GCLB health check.
         #  #  # One of HTTP, HTTPS, HTTP2.
-        #  #  #type: HTTP
+            type: null # e.g. HTTP
         #  #
         #  #  # Both APIs. Interval in seconds between probes.
-        #  #  #checkIntervalSec: 10
+            checkIntervalSec: null # e.g. 10
         #  #
         #  #  # Both APIs. Per-probe timeout in seconds. Must be <=
         #  #  # checkIntervalSec (5 when that is unset).
-        #  #  #timeoutSec: 5
+            timeoutSec: null # e.g. 5
         #  #
         #  #  # Both APIs. Consecutive successful probes required to
         #  #  # mark a backend healthy.
-        #  #  #healthyThreshold: 1
+            healthyThreshold: null # e.g. 1
         #  #
         #  #  # Both APIs. Consecutive failed probes required to mark
         #  #  # a backend unhealthy.
-        #  #  #unhealthyThreshold: 2
+            unhealthyThreshold: null # e.g. 2
         #
         #  # Custom headers the GCLB adds to requests before forwarding to
         #  # backends (Ingress API only). Each entry is a "Name:Value" string.
         #  # Values may use GCLB variable substitution like {tls_version} and
         #  # {tls_cipher_suite}; see
         #  # https://cloud.google.com/load-balancing/docs/https/custom-headers.
-        #  #customRequestHeaders:
+          customRequestHeaders: null
         #  #  - "X-Client-TLS:{tls_version} {tls_cipher_suite}"
         #
         #  # Custom headers the GCLB adds to responses before returning to
         #  # clients (Ingress API only).
-        #  #customResponseHeaders:
+          customResponseHeaders: null
         #  #  - "Strict-Transport-Security:max-age=31536000"
 
     # All of the init containers you need to deploy for your workload.
@@ -2450,7 +2455,7 @@ workloads:
       default:
         # Whether this init container is enabled. Set to false to disable an
         # init container without removing its configuration. Defaults to true.
-        # enabled: true
+        enabled: true
 
         # Arguments to pass to an init container. This can be an array or a
         # string.
@@ -2461,7 +2466,7 @@ workloads:
 
         # The directory inside the container to run the command in. Overrides
         # the WORKDIR baked into the image. Omit to use the image's default.
-        #workingDir: /app
+        workingDir: null # e.g. /app
 
         # A list of config map names to mount into the container as environment
         # variables. These should be defined higher up in the file under the
@@ -2592,7 +2597,7 @@ workloads:
         # value is none/unset.
         #
         # This value should be an integer.
-        #port:
+        port: null
 
         # The "resources" section allows you to specify the amount of CPU and
         # memory that your container needs to run. The top-level "cpu" and
@@ -2648,7 +2653,7 @@ workloads:
         #
         # Configuration options:
         #
-        # security:
+        security:
         #   # The 'user' and 'group' values to use for the container, if
         #   # non-default.
         #   #
@@ -2666,7 +2671,7 @@ workloads:
         #   #
         #   # For more details, visit the page below:
         #   # https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
-        #   addCapabilities: []
+          addCapabilities: null
         #
         #   # Run the container in privileged mode. Defaults to false. Intended for
         #   # init containers that must mutate kernel state the declarative path
@@ -2683,8 +2688,7 @@ workloads:
         #   # To write root-owned /proc/sys entries the container also needs
         #   # `user: 0`, which in turn requires the workload's pod-level
         #   # security.runAsRoot: true so the kubelet admits a root container.
-        #   privileged: false
-        security: {}
+          privileged: false
 
         # If enabled, this init container will continue running as a sidecar
         # container once all other init containers successfully complete. This
@@ -2900,6 +2904,10 @@ workloads:
       image:
         repository: us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged
         tag: "1.31"
+      configMap: ''
+      resources:
+        cpu: 50m
+        memory: 128Mi
 
       # By default, the nginx sidecar copies its readiness and liveness probe
       # settings from the app container's healthCheck (the sole container, or
@@ -3009,6 +3017,7 @@ workloads:
     #
     # reloader:
     #   enabled: true
+    reloader: {}
 
     # Optionally override some securityContext settings for the pod.
     # section should not be configured unless the user knows what they are
@@ -3021,21 +3030,21 @@ workloads:
     #   # non-default.
     #   #
     #   # The default value for both is 10001.
-    #   user: 10001
-    #   group: 10001
+      user: 10001
+      group: 10001
     #
     #   # By default, no containers should run as root. The few exceptions to
     #   # this rule can configure this by setting "runAsRoot" to "true".
     #   #
     #   # Note: The webservices-high and dataservices-high Kubernetes clusters
     #   # will not allow you to deploy containers using the root user.
-    #   runAsRoot: false
+      runAsRoot: false
     #
     #   # Group ID applied to mounted volumes (maps to securityContext.fsGroup).
       fsGroup: null # e.g. 10001
     #   # Controls when volume ownership is changed to match fsGroup.
     #   # "Always" (default) or "OnRootMismatch" (faster for large volumes).
-    #   fsGroupChangePolicy: OnRootMismatch
+      fsGroupChangePolicy: null # e.g. OnRootMismatch
     #
     #   # Optional list of pod-level sysctls (maps to securityContext.sysctls).
     #   # Safe sysctls (e.g. net.ipv4.ip_local_port_range, and since k8s 1.29
@@ -3046,7 +3055,7 @@ workloads:
     #   # kubelet on the target node pool must list them in
     #   # --allowed-unsafe-sysctls, or the pod is rejected with reason
     #   # SysctlForbidden. Values are always emitted as strings.
-    #   sysctls:
+      sysctls: null
     #     - name: net.ipv4.ip_local_port_range
     #       value: "2000 65000"
 
@@ -3165,7 +3174,7 @@ workloads:
     # perform cleanup or graceful termination before deletion.
     #
     # Default: 30, min: 1
-    #terminationGracePeriodSeconds: 30
+    terminationGracePeriodSeconds: null # e.g. 30
 
 # We have additional features we will want to add in the coming releases.
 #
