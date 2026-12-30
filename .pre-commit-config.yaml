@@ -2,7 +2,7 @@ fail_fast: true
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.13.0
+    rev: 13a6bda8ea7612b3aec844ded16569d424b9a1ab # frozen: v0.13.0
     hooks:
       - id: ruff-format # formatter
         types_or: [python, pyi, jupyter, toml]
@@ -21,12 +21,12 @@ repos:
         language: system
         pass_filenames: false
   - repo: https://github.com/gruntwork-io/pre-commit
-    rev: v0.1.30
+    rev: 40f924cd642f5dc98d12bd97b07f3752223553da # frozen: v0.1.30
     hooks:
       - id: helmlint
         exclude: '^deprecated/'
   - repo: https://github.com/norwoodj/helm-docs
-    rev: v1.14.2
+    rev: 37d3055fece566105cf8cff7c17b7b2355a01677 # frozen: v1.14.2
     hooks:
       - id: helm-docs
         args:
