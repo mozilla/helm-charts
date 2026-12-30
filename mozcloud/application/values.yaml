@@ -2855,9 +2855,10 @@ workloads:
     #     #   us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged:1.31
     #     image: ''
     #
-    #     # Optionally define an NGINX configuration to use for nginx.conf. This
-    #     # should refer to a template created outside the scope of this Helm
-    #     # chart.
+    #     # Optionally define an NGINX configuration to use for nginx.conf.
+    #     # This ConfigMap name either ends up:
+    #     #   - Defined under configMaps, then preview mode automatically prefixes name
+    #     #   - Used as-is because its creation remains outside the helm chart
     #     configMap: ''
     #
     #     # To customize the resource allocation for the NGINX container, use the

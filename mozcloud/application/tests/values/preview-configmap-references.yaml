@@ -1,0 +1,93 @@
+---
+configMaps:
+  custom-nginx:
+    data:
+      nginx.conf: "events {}"
+  app-files:
+    data:
+      settings.ini: "debug=false"
+
+workloads:
+  # nginx.configMap used within a chart ConfigMap
+  managed:
+    component: web
+    nginx:
+      configMap: custom-nginx
+      volumes:
+        - name: app-files
+          type: configMap
+          path: /etc/nginx-files
+        - name: external-files
+          type: configMap
+          path: /etc/external-files
+    containers:
+      app:
+        image:
+          repository: app
+          tag: "1.0"
+    hosts:
+      managed:
+        domains: [managed.example.mozilla.org]
+
+  # nginx.configMap uses non-chart ConfigMap
+  external:
+    component: web
+    nginx:
+      configMap: external-nginx
+    containers:
+      app:
+        image:
+          repository: app
+          tag: "1.0"
+        volumes:
+          - name: app-files
+            type: configMap
+            path: /etc/app-files
+          - name: external-files
+            type: configMap
+            path: /etc/external-files
+    hosts:
+      external:
+        domains: [external.example.mozilla.org]
+
+  # nginx.configMap unset
+  defaulted:
+    component: web
+    containers:
+      app:
+        image:
+          repository: app
+          tag: "1.0"
+    hosts:
+      defaulted:
+        domains: [defaulted.example.mozilla.org]
+
+tasks:
+  jobs:
+    migrate:
+      type: preDeployment
+      containers:
+        app:
+          image:
+            repository: app
+            tag: "1.0"
+          volumes:
+            - name: app-files
+              type: configMap
+              path: /etc/app-files
+            - name: external-files
+              type: configMap
+              path: /etc/external-files
+  cronJobs:
+    maintenance:
+      schedule: "@daily"
+      jobConfig:
+        containers:
+          app:
+            image:
+              repository: app
+              tag: "1.0"
+            volumes:
+              - name: app-files
+                type: configMap
+                path: /etc/app-files
