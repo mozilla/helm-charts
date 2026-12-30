@@ -82,6 +82,20 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for contribution workflows, unit te
 */ -}}
 
 {{- /*
+  chart.valuesTable
+  Overrides the helm-docs table, which lists null settings as type string with a default of nil.
+*/ -}}
+{{- define "chart.valuesTable" -}}
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+{{- range .Values }}
+{{- $default := default .AutoDefault .Default }}
+{{- $unset := eq $default "`nil`" }}
+| {{ .Key }} | {{ if not (and $unset (eq .Type "string")) }}{{ .Type }}{{ end }} | {{ if $unset }}not set{{ else }}{{ $default }}{{ end }} | {{ default .AutoDescription .Description }} |
+{{- end }}
+{{ end -}}
+
+{{- /*
   deprecated.use-mozcloud
   Standard deprecation notice for charts superseded by the unified mozcloud chart.
   Prepend this to mozcloud.readme in a chart's README.md.gotmpl.
