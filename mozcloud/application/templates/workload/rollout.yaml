@@ -33,13 +33,13 @@ spec:
   {{- end }}
   {{- /* Opt-in soak period before a ready pod counts as available. Emitted only when
      set, so existing workloads render unchanged. */}}
-  {{- if hasKey $workloadConfig "minReadySeconds" }}
+  {{- if not (kindIs "invalid" $workloadConfig.minReadySeconds) }}
   minReadySeconds: {{ $workloadConfig.minReadySeconds }}
   {{- end }}
-  {{- if hasKey $workloadConfig "progressDeadlineSeconds" }}
+  {{- if not (kindIs "invalid" $workloadConfig.progressDeadlineSeconds) }}
   progressDeadlineSeconds: {{ $workloadConfig.progressDeadlineSeconds }}
   {{- end }}
-  {{- if hasKey $workloadConfig "revisionHistoryLimit" }}
+  {{- if not (kindIs "invalid" $workloadConfig.revisionHistoryLimit) }}
   revisionHistoryLimit: {{ $workloadConfig.revisionHistoryLimit }}
   {{- end }}
   selector:

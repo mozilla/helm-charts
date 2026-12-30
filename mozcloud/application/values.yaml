@@ -456,7 +456,7 @@ tasks:
       #
       # This is unset by default, which means Kubernetes will start a missed job
       # whenever it can.
-      #startingDeadlineSeconds: 600
+      startingDeadlineSeconds: null # e.g. 600
 
       # When Kubernetes creates CronJob resources, the Job controller will
       # immediately enforce the cron job in the schedule you define. If
@@ -1015,7 +1015,7 @@ tasks:
 
       # The time, in seconds, that a job will be kept after completing or
       # failing before Kubernetes cleans it up.
-      #ttlSecondsAfterFinished:
+      ttlSecondsAfterFinished: null
 
 # PodMonitoring resources for metrics scraping. Each entry creates one
 # PodMonitoring resource named "{app_code}-{key}". Only rendered on GKE and
@@ -1236,7 +1236,7 @@ workloads:
     #
     # Must be greater than minReadySeconds, otherwise the API rejects it.
     #
-    #progressDeadlineSeconds: 300
+    progressDeadlineSeconds: null # e.g. 300
 
     # Optionally cap how many old revisions Kubernetes keeps around for rollback
     # — ReplicaSets for deployment and rollout, ControllerRevisions for
@@ -1248,7 +1248,7 @@ workloads:
     # a day. 0 is valid and keeps no history at all, which also means no rollback
     # target — deliberate, but worth knowing before you set it.
     #
-    #revisionHistoryLimit: 3
+    revisionHistoryLimit: null # e.g. 3
 
     # Configure autoscaling for this workload.
     autoscaling:
@@ -1678,11 +1678,11 @@ workloads:
         #
         # Containers without a lifecycle inherit nginx.lifecycle, if set. To opt
         # out (e.g. an image without a shell), set "lifecycle: {}" explicitly.
-        # Left commented here because a default {} would opt out every container.
+        # Left as null here because a default {} would opt out every container.
         #
         # For full lifecycle hook documentation, see:
         # https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
-        #lifecycle: {}
+        lifecycle: null
 
         # Optionally configure a custom port for your container. The default
         # value is 8000.
@@ -3016,7 +3016,7 @@ workloads:
     #
     # Configuration options:
     #
-    # security:
+    security:
     #   # The 'user' and 'group' values to use for all containers in the pod, if
     #   # non-default.
     #   #
@@ -3032,7 +3032,7 @@ workloads:
     #   runAsRoot: false
     #
     #   # Group ID applied to mounted volumes (maps to securityContext.fsGroup).
-    #   fsGroup: 10001
+      fsGroup: null # e.g. 10001
     #   # Controls when volume ownership is changed to match fsGroup.
     #   # "Always" (default) or "OnRootMismatch" (faster for large volumes).
     #   fsGroupChangePolicy: OnRootMismatch
@@ -3049,7 +3049,6 @@ workloads:
     #   sysctls:
     #     - name: net.ipv4.ip_local_port_range
     #       value: "2000 65000"
-    security: {}
 
     # Optionally use a custom service account for the container. The value
     # should match a service account created above in the `serviceAccounts`

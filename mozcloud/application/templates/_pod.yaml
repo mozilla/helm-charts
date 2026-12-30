@@ -248,7 +248,7 @@ seccompProfile:
 runAsNonRoot: {{ dig "runAsNonRoot" true . }}
 runAsUser: {{ dig "user" 10001 . }}
 runAsGroup: {{ dig "group" 10001 . }}
-{{- if hasKey . "fsGroup" }}
+{{- if not (kindIs "invalid" .fsGroup) }}
 fsGroup: {{ .fsGroup }}
   {{- if .fsGroupChangePolicy }}
 fsGroupChangePolicy: {{ .fsGroupChangePolicy }}

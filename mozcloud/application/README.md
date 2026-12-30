@@ -101,6 +101,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.cronJobs.default.jobHistory.successful | int | `1` |  |
 | tasks.cronJobs.default.labels | object | `{}` |  |
 | tasks.cronJobs.default.schedule | string | `""` |  |
+| tasks.cronJobs.default.startingDeadlineSeconds | string | `nil` |  |
 | tasks.jobs.default.affinity | object | `{}` |  |
 | tasks.jobs.default.annotations | object | `{}` |  |
 | tasks.jobs.default.argo | object | `{}` |  |
@@ -117,6 +118,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.jobs.default.serviceAccount | string | `""` |  |
 | tasks.jobs.default.tolerations | list | `[]` |  |
 | tasks.jobs.default.topologySpreadConstraints | list | `[]` |  |
+| tasks.jobs.default.ttlSecondsAfterFinished | string | `nil` |  |
 | tasks.jobs.default.type | string | `"preDeployment"` |  |
 | telegraf.enabled | bool | `false` |  |
 | workloads.default.affinity | object | `{}` |  |
@@ -159,6 +161,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.image.repository | string | `""` |  |
 | workloads.default.containers.default.image.tag | string | `""` |  |
 | workloads.default.containers.default.imagePullPolicy | string | `"Always"` |  |
+| workloads.default.containers.default.lifecycle | string | `nil` |  |
 | workloads.default.containers.default.port | int | `8000` |  |
 | workloads.default.containers.default.portName | string | `""` |  |
 | workloads.default.containers.default.resources.cpu | string | `"100m"` |  |
@@ -213,7 +216,9 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.podDisruptionBudget.enabled | bool | `true` |  |
 | workloads.default.podDisruptionBudget.maxUnavailable | string | `""` |  |
 | workloads.default.podDisruptionBudget.minAvailable | string | `""` |  |
-| workloads.default.security | object | `{}` |  |
+| workloads.default.progressDeadlineSeconds | string | `nil` |  |
+| workloads.default.revisionHistoryLimit | string | `nil` |  |
+| workloads.default.security.fsGroup | string | `nil` |  |
 | workloads.default.serviceAccount | string | `""` |  |
 | workloads.default.statefulSet.partition | int | `0` |  |
 | workloads.default.statefulSet.podManagementPolicy | string | `"Parallel"` |  |

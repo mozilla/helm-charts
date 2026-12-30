@@ -390,7 +390,7 @@ tests:
           value: test-service
       # 0 keeps no revisions at all, so there is nothing left to roll back to.
       # That is a deliberate choice rather than "unset", which is why emission is
-      # gated on the key being present rather than on truthiness.
+      # gated on null rather than on truthiness.
       - exists:
           path: spec.revisionHistoryLimit
         documentSelector:

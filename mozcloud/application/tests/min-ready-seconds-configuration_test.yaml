@@ -46,7 +46,7 @@ tests:
       value: zero-soak-deployment
     asserts:
       # 0 equals the Kubernetes default but is still deliberate, so emission is
-      # gated on the key being present rather than on truthiness.
+      # gated on null rather than on truthiness.
       - exists:
           path: spec.minReadySeconds
       - equal:

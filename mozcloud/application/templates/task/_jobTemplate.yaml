@@ -56,7 +56,7 @@ parallelism: {{ $jobConfig.parallelism }}
 {{- if $jobConfig.suspend }}
 suspend: {{ $jobConfig.suspend }}
 {{- end }}
-{{- if hasKey $jobConfig "ttlSecondsAfterFinished" }}
+{{- if not (kindIs "invalid" $jobConfig.ttlSecondsAfterFinished) }}
 ttlSecondsAfterFinished: {{ $jobConfig.ttlSecondsAfterFinished }}
 {{- end }}
 template:

@@ -22,7 +22,7 @@ workloads:
 
   # An explicit 0 matches the Kubernetes default but is still a deliberate
   # choice, so it must be emitted rather than treated as unset. This is why
-  # emission is gated on the key being present, not on truthiness.
+  # emission is gated on null, not on truthiness.
   zero-soak-deployment:
     component: web
     minReadySeconds: 0

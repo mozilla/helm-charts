@@ -601,13 +601,19 @@
             "minimum": 0
           },
           "progressDeadlineSeconds": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "default": 600,
             "description": "Seconds a deployment or rollout has to make progress before it is marked as failed. Applies to deployments and rollouts only; stateful sets have no such field. Omitted unless set; the Kubernetes default is 600. Must be greater than minReadySeconds",
             "minimum": 1
           },
           "revisionHistoryLimit": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "default": 10,
             "description": "Number of old revisions to retain for rollback (ReplicaSets for deployments and rollouts, ControllerRevisions for stateful sets). Omitted unless set; the Kubernetes default is 10. Set to 0 to retain none, which disables rollback",
             "minimum": 0
@@ -2818,7 +2824,10 @@
           "type": "string"
         },
         "startingDeadlineSeconds": {
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0,
           "description": "Deadline in seconds for starting a scheduled job if it misses its scheduled time. A run that cannot start within this window is counted as failed."
         },
@@ -2970,13 +2979,19 @@
           }
         },
         "ttlSecondsAfterFinished": {
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0
         }
       }
     },
     "lifecycle": {
-      "type": "object",
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Container lifecycle hooks. Supports preStop and postStart handlers.",
       "properties": {
         "preStop": {
@@ -3076,7 +3091,10 @@
         },
         "fsGroup": {
           "description": "Group ID applied to mounted volumes. All files created in a volume will be owned by this GID (maps to securityContext.fsGroup).",
-          "type": "integer",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0
         },
         "fsGroupChangePolicy": {
