@@ -460,6 +460,8 @@ tasks:
       #
       # This is unset by default, which means Kubernetes will start a missed job
       # whenever it can.
+      # -- (int)
+      # @default -- not set
       startingDeadlineSeconds: null # e.g. 600
 
       # When Kubernetes creates CronJob resources, the Job controller will
@@ -1032,6 +1034,8 @@ tasks:
 
       # The time, in seconds, that a job will be kept after completing or
       # failing before Kubernetes cleans it up.
+      # -- (int)
+      # @default -- not set
       ttlSecondsAfterFinished: null
 
 # PodMonitoring resources for metrics scraping. Each entry creates one
@@ -1245,7 +1249,9 @@ workloads:
     # after: without a soak period a rollout marches on and takes down healthy
     # pods behind it.
     #
-    minReadySeconds: null
+    # -- (int)
+    # @default -- not set
+    minReadySeconds: null # e.g. 10
 
     # Optionally cap how long a rollout has to make progress before Kubernetes
     # marks it as failed. Applies to deployment and rollout; statefulset has no
@@ -1259,6 +1265,8 @@ workloads:
     #
     # Must be greater than minReadySeconds, otherwise the API rejects it.
     #
+    # -- (int)
+    # @default -- not set
     progressDeadlineSeconds: null # e.g. 300
 
     # Optionally cap how many old revisions Kubernetes keeps around for rollback
@@ -1271,6 +1279,8 @@ workloads:
     # a day. 0 is valid and keeps no history at all, which also means no rollback
     # target — deliberate, but worth knowing before you set it.
     #
+    # -- (int)
+    # @default -- not set
     revisionHistoryLimit: null # e.g. 3
 
     # Configure autoscaling for this workload.
@@ -1709,6 +1719,8 @@ workloads:
         #
         # For full lifecycle hook documentation, see:
         # https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
+        # -- (object)
+        # @default -- not set
         lifecycle: null
 
         # Optionally configure a custom port for your container. The default
@@ -3116,6 +3128,8 @@ workloads:
       runAsRoot: false
     #
     #   # Group ID applied to mounted volumes (maps to securityContext.fsGroup).
+      # -- (int)
+      # @default -- not set
       fsGroup: null # e.g. 10001
     #   # Controls when volume ownership is changed to match fsGroup.
     #   # "Always" (default) or "OnRootMismatch" (faster for large volumes).

@@ -105,7 +105,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.cronJobs.default.jobHistory.successful | int | `1` |  |
 | tasks.cronJobs.default.labels | object | `{}` |  |
 | tasks.cronJobs.default.schedule | string | `""` |  |
-| tasks.cronJobs.default.startingDeadlineSeconds | string | `nil` |  |
+| tasks.cronJobs.default.startingDeadlineSeconds | int | not set |  |
 | tasks.cronJobs.default.suspend | bool | `false` |  |
 | tasks.cronJobs.default.timeZone | string | not set |  |
 | tasks.jobs.default.activeDeadlineSeconds | int | not set |  |
@@ -132,7 +132,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.jobs.default.suspend | bool | `false` |  |
 | tasks.jobs.default.tolerations | list | `[]` |  |
 | tasks.jobs.default.topologySpreadConstraints | list | `[]` |  |
-| tasks.jobs.default.ttlSecondsAfterFinished | string | `nil` |  |
+| tasks.jobs.default.ttlSecondsAfterFinished | int | not set |  |
 | tasks.jobs.default.type | string | `"preDeployment"` |  |
 | telegraf.enabled | bool | `false` |  |
 | workloads.default.affinity | object | `{}` |  |
@@ -177,7 +177,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.image.repository | string | `""` |  |
 | workloads.default.containers.default.image.tag | string | `""` |  |
 | workloads.default.containers.default.imagePullPolicy | string | `"Always"` |  |
-| workloads.default.containers.default.lifecycle | string | `nil` |  |
+| workloads.default.containers.default.lifecycle | object | not set |  |
 | workloads.default.containers.default.port | int | `8000` |  |
 | workloads.default.containers.default.portName | string | `""` |  |
 | workloads.default.containers.default.resources.cpu | string | `"100m"` |  |
@@ -253,7 +253,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
 | workloads.default.initContainers.default.workingDir | string | not set |  |
 | workloads.default.labels | object | `{}` |  |
-| workloads.default.minReadySeconds | string | `nil` |  |
+| workloads.default.minReadySeconds | int | not set |  |
 | workloads.default.nginx.configMap | string | `""` |  |
 | workloads.default.nginx.enabled | bool | `true` |  |
 | workloads.default.nginx.healthCheck.liveness.probes | object | `{}` |  |
@@ -272,11 +272,11 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.podDisruptionBudget.enabled | bool | `true` |  |
 | workloads.default.podDisruptionBudget.maxUnavailable | string | `""` |  |
 | workloads.default.podDisruptionBudget.minAvailable | string | `""` |  |
-| workloads.default.progressDeadlineSeconds | string | `nil` |  |
+| workloads.default.progressDeadlineSeconds | int | not set |  |
 | workloads.default.reloader | object | `{}` |  |
-| workloads.default.revisionHistoryLimit | string | `nil` |  |
+| workloads.default.revisionHistoryLimit | int | not set |  |
 | workloads.default.runtimeClassName | string | not set |  |
-| workloads.default.security.fsGroup | string | `nil` |  |
+| workloads.default.security.fsGroup | int | not set |  |
 | workloads.default.security.fsGroupChangePolicy | string | not set |  |
 | workloads.default.security.group | int | `10001` |  |
 | workloads.default.security.runAsRoot | bool | `false` |  |
