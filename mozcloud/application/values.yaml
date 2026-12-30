@@ -2857,7 +2857,7 @@ workloads:
     #
     #     # Optionally define an NGINX configuration to use for nginx.conf.
     #     # This ConfigMap name either ends up:
-    #     #   - Defined under configMap, then preview mode automatically prefixes name
+    #     #   - Defined under configMaps, then preview mode automatically prefixes name
     #     #   - Used as-is because its creation remains outside the helm chart
     #     configMap: ''
     #
