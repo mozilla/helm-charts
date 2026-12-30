@@ -1325,10 +1325,7 @@
                   "default": "gateway"
                 },
                 "multiCluster": {
-                  "type": [
-                    "boolean",
-                    "null"
-                  ],
+                  "type": "boolean",
                   "default": false
                 },
                 "type": {
@@ -1446,17 +1443,13 @@
                           "description": "Whether the GCLB issues an HTTP→HTTPS redirect at the load balancer. Defaults to true."
                         },
                         "responseCodeName": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": "string",
                           "enum": [
                             "MOVED_PERMANENTLY_DEFAULT",
                             "FOUND",
                             "SEE_OTHER",
                             "TEMPORARY_REDIRECT",
-                            "PERMANENT_REDIRECT",
-                            null
+                            "PERMANENT_REDIRECT"
                           ],
                           "default": "MOVED_PERMANENTLY_DEFAULT",
                           "description": "HTTP status code returned by the redirect. Only applies when redirectToHttps.enabled is true."
@@ -2201,15 +2194,11 @@
               "description": "Name of the cert-manager ClusterIssuer or Issuer (e.g. \"letsencrypt-prod\")."
             },
             "issuerKind": {
-              "type": [
-                "string",
-                "null"
-              ],
+              "type": "string",
               "description": "\"ClusterIssuer\" (default) or \"Issuer\" for namespace-scoped issuers.",
               "enum": [
                 "ClusterIssuer",
-                "Issuer",
-                null
+                "Issuer"
               ],
               "default": "ClusterIssuer"
             }
@@ -2557,19 +2546,13 @@
           }
         },
         "envVars": {
-          "type": [
-            "object",
-            "null"
-          ],
+          "type": "object",
           "additionalProperties": {
             "type": "string"
           }
         },
         "envFromFields": {
-          "type": [
-            "object",
-            "null"
-          ],
+          "type": "object",
           "additionalProperties": {
             "type": "string"
           }
@@ -2620,10 +2603,7 @@
               "pattern": "^\\d+(K|Ki|M|Mi|G|Gi)$"
             },
             "limits": {
-              "type": [
-                "object",
-                "null"
-              ],
+              "type": "object",
               "additionalProperties": false,
               "description": "Optional explicit container resource limits. If unset, limits default to 2x requests for cpu and memory, and an extended resource request is mirrored rather than doubled.",
               "patternProperties": {
@@ -2674,10 +2654,7 @@
             },
             "privileged": {
               "description": "Run the container in privileged mode (maps to securityContext.privileged). Defaults to false. Intended for init containers that must mutate kernel state the declarative path cannot reach - e.g. writing unsafe sysctls via `sysctl -w` when the target node pool's kubelet does not list them in --allowed-unsafe-sysctls. Prefer workloads.<name>.security.sysctls where the sysctl is safe or the pool is allowlisted. Requires the target namespace to permit privileged pods via the 'privileged' Pod Security Standard. When true, allowPrivilegeEscalation and the capability drop list are omitted, since the API server rejects privileged=true with allowPrivilegeEscalation=false.",
-              "type": [
-                "boolean",
-                "null"
-              ],
+              "type": "boolean",
               "default": false
             }
           }
@@ -2925,10 +2902,7 @@
           "description": "Deadline in seconds for starting a scheduled job if it misses its scheduled time. A run that cannot start within this window is counted as failed."
         },
         "suspend": {
-          "type": [
-            "boolean",
-            "null"
-          ]
+          "type": "boolean"
         },
         "timeZone": {
           "type": [
@@ -3042,10 +3016,7 @@
           "type": "string"
         },
         "suspend": {
-          "type": [
-            "boolean",
-            "null"
-          ]
+          "type": "boolean"
         },
         "tolerations": {
           "type": [
@@ -3100,10 +3071,7 @@
       }
     },
     "lifecycle": {
-      "type": [
-        "object",
-        "null"
-      ],
+      "type": "object",
       "description": "Container lifecycle hooks. Supports preStop and postStart handlers.",
       "properties": {
         "preStop": {
@@ -3198,10 +3166,7 @@
           "minimum": 0
         },
         "runAsRoot": {
-          "type": [
-            "boolean",
-            "null"
-          ],
+          "type": "boolean",
           "default": false
         },
         "fsGroup": {

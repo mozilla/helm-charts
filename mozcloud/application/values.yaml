@@ -41,7 +41,7 @@ cloud:
   #
   certManager:
     issuer: null # e.g. letsencrypt-prod
-    issuerKind: null # ClusterIssuer (default) or Issuer
+    issuerKind: ClusterIssuer # ClusterIssuer (default) or Issuer
 
 # Preview mode configuration - when enabled, all resources will be prefixed with "pr{PR}-"
 # and configured for preview environments using a shared preview gateway.
@@ -337,8 +337,8 @@ tasks:
       labels: {}
       schedule: ''
       #startingDeadlineSeconds:
-      suspend: null
-      timeZone: null
+      #suspend:
+      #timeZone:
 
     # Named init containers shared by Jobs and CronJobs. Each task can override
     # a shared container by name or disable it with enabled: false.
@@ -366,7 +366,7 @@ tasks:
       # While "type" is required in job definitions, it is not required here.
       type: preDeployment
       generateName: false
-      activeDeadlineSeconds: null
+      #activeDeadlineSeconds:
       annotations: {}
       backoffLimit: 6
       labels: {}
@@ -376,7 +376,7 @@ tasks:
       restartPolicy: Never
       security: {}
       serviceAccount: ''
-      suspend: null # e.g. false
+      #suspend: false
       #ttlSecondsAfterFinished:
 
   cronJobs:
@@ -388,7 +388,7 @@ tasks:
       # without removing the configuration block.
       #
       # Default: true
-      #enabled: false
+      enabled: true
 
       # Annotations to apply to the CronJob resource.
       #
@@ -464,7 +464,7 @@ tasks:
       # cron job, effectively disabling it.
       #
       # This is unset/disabled by default.
-      suspend: null # e.g. false
+      suspend: false
 
       # Time zone the schedule above is interpreted in, given as a name from
       # the IANA database — for example "America/Los_Angeles" or "UTC".
@@ -507,7 +507,7 @@ tasks:
       # removing the configuration block.
       #
       # Default: true
-      #enabled: false
+      enabled: true
 
       # The job type can either be "preDeployment" or "postDeployment".
       #
@@ -593,7 +593,7 @@ tasks:
         # To change a default for every container in a job, set it in your own
         # values file under this key; to change it for all jobs and cron jobs,
         # set .Values.tasks.common.container instead.
-        default:
+        default: {}
           # Arguments to pass to a container. This can be an array or a string.
           #args: []
 
@@ -627,7 +627,7 @@ tasks:
           #   envVars:
           #     KEY1: VALUE1
           #     KEY2: VALUE2
-          envVars: null
+          #envVars: {}
 
           # Environment variables sourced from pod/container fields via the
           # Kubernetes downward API (valueFrom.fieldRef). Keys are the env var
@@ -638,7 +638,7 @@ tasks:
           #   envFromFields:
           #     MY_NODE_NAME: spec.nodeName
           #     MY_POD_IP: status.podIP
-          envFromFields: null
+          #envFromFields: {}
 
           # A list of Kubernetes secret names to mount in this container as
           # environment variables. Each entry is the name of a Kubernetes secret
@@ -716,7 +716,7 @@ tasks:
           #
           # For full lifecycle hook documentation, see:
           # https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
-          lifecycle: null
+          #lifecycle: {}
 
           # The "resources" section allows you to specify the amount of CPU and
           # memory that your container needs to run. The top-level "cpu" and
@@ -755,10 +755,10 @@ tasks:
           #       memory: 256Mi
           #
           # Defaults are set in .Values.tasks.common.container.resources
-          resources:
+          #resources:
           #  cpu: 100m
           #  memory: 128Mi
-            limits: null
+          #  limits: {}
 
           # Optionally override some securityContext settings for the container.
           # This section should not be configured unless the user knows what they
@@ -766,7 +766,7 @@ tasks:
           #
           # Configuration options:
           #
-          security:
+          # security:
           #   # The 'user' and 'group' values to use for the container, if
           #   # non-default.
           #   #
@@ -801,7 +801,7 @@ tasks:
           #   # To write root-owned /proc/sys entries the container also needs
           #   # `user: 0`, which in turn requires the workload's pod-level
           #   # security.runAsRoot: true so the kubelet admits a root container.
-            privileged: null # e.g. false
+          #   privileged: false
           #security: {}
 
           # Optionally mount volumes to the container. The supported volume types
@@ -885,7 +885,7 @@ tasks:
           #       bucketName: my-gcs-bucket
           #       mountOptions: implicit-dirs
           #       readOnly: true
-          volumes: null
+          #volumes: []
 
       # Resource overrides for the GKE-injected gcsfuse sidecar. Only takes
       # effect when this job mounts a gcsFuseCsi volume. For cronJobs, set
@@ -972,14 +972,13 @@ tasks:
       #
       # Configuration options:
       #
-      # security:
+      security:
       #   # By default, no containers should run as root. The few exceptions to
       #   # this rule can configure this by setting "runAsRoot" to "true".
       #   #
       #   # Note: The webservices-high and dataservices-high Kubernetes clusters
       #   # will not allow you to deploy containers using the root user.
-      #   runAsRoot: false
-      security: {}
+        runAsRoot: false
 
       # Optionally configure pod affinity rules. Accepts the standard
       # Kubernetes affinity structure. See workloads.default.affinity for
@@ -1011,7 +1010,7 @@ tasks:
       # disabling the job.
       #
       # This is unset/disabled by default.
-      suspend: null # e.g. false
+      suspend: false
 
       # The time, in seconds, that a job will be kept after completing or
       # failing before Kubernetes cleans it up.
@@ -1323,7 +1322,7 @@ workloads:
       default:
         # Whether this container is enabled. Set to false to disable a
         # container without removing its configuration. Defaults to true.
-        # enabled: true
+        enabled: true
 
         # Arguments to pass to a container. This can be an array or a string.
         args: []
@@ -1791,7 +1790,7 @@ workloads:
         #   # To write root-owned /proc/sys entries the container also needs
         #   # `user: 0`, which in turn requires the workload's pod-level
         #   # security.runAsRoot: true so the kubelet admits a root container.
-          privileged: null # e.g. false
+          privileged: false
 
         # Optionally mount volumes to the container. The supported volume types
         # are "configMap" (default), "secret", "persistentVolume", "emptyDir",
@@ -1977,7 +1976,7 @@ workloads:
         # ServiceImport resources on GKE clusters in different regions (e.g.
         # us-west1 & europe-west1).
         #
-        multiCluster: null # e.g. false
+        multiCluster: false
 
         #
         # Options for HTTPRoutes.
@@ -2306,15 +2305,15 @@ workloads:
         #    # Whether the GCLB issues an HTTP -> HTTPS redirect at the load
         #    # balancer. Set false to serve HTTP directly without
         #    # redirecting.
-        #    enabled: true
+            enabled: true
         #
         #    # HTTP status code returned by the redirect. One of:
         #    # MOVED_PERMANENTLY_DEFAULT, FOUND, SEE_OTHER, TEMPORARY_REDIRECT,
         #    # PERMANENT_REDIRECT.
-            responseCodeName: null # e.g. MOVED_PERMANENTLY_DEFAULT
+            responseCodeName: MOVED_PERMANENTLY_DEFAULT
         #
         #  # GCP SSL policy attached to the HTTPS frontend.
-        #  sslPolicy: mozilla-intermediate
+          sslPolicy: mozilla-intermediate
 
         # Optionally configure the log sample rate for the load balancer, IAP
         # details, connection draining, a custom backend timeout, or a Cloud
@@ -2363,7 +2362,7 @@ workloads:
         #  # The sample rate at which HTTP access should be logged. This can be
         #  # configured as a float, integer, or string. The default is 10 (10%).
         #  # Set to 0 to disable access logging for the backend.
-        #  #logSampleRate: 10
+          logSampleRate: 10
         #
         #  # Cloud Armor security policy to attach to the load balancer backend.
         #  # This should match the name of an existing Cloud Armor policy in GCP.
@@ -2449,7 +2448,7 @@ workloads:
       default:
         # Whether this init container is enabled. Set to false to disable an
         # init container without removing its configuration. Defaults to true.
-        # enabled: true
+        enabled: true
 
         # Arguments to pass to an init container. This can be an array or a
         # string.
@@ -2682,7 +2681,7 @@ workloads:
         #   # To write root-owned /proc/sys entries the container also needs
         #   # `user: 0`, which in turn requires the workload's pod-level
         #   # security.runAsRoot: true so the kubelet admits a root container.
-          privileged: null # e.g. false
+          privileged: false
 
         # If enabled, this init container will continue running as a sidecar
         # container once all other init containers successfully complete. This
@@ -3019,15 +3018,15 @@ workloads:
     #   # non-default.
     #   #
     #   # The default value for both is 10001.
-    #   user: 10001
-    #   group: 10001
+      user: 10001
+      group: 10001
     #
     #   # By default, no containers should run as root. The few exceptions to
     #   # this rule can configure this by setting "runAsRoot" to "true".
     #   #
     #   # Note: The webservices-high and dataservices-high Kubernetes clusters
     #   # will not allow you to deploy containers using the root user.
-      runAsRoot: null # e.g. false
+      runAsRoot: false
     #
     #   # Group ID applied to mounted volumes (maps to securityContext.fsGroup).
     #   fsGroup: 10001

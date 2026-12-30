@@ -43,7 +43,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | cloud.certManager.issuer | string | not set |  |
-| cloud.certManager.issuerKind | string | not set |  |
+| cloud.certManager.issuerKind | string | `"ClusterIssuer"` |  |
 | cloud.ingress.default | string | not set |  |
 | cloud.provider | string | `"gke"` |  |
 | configMaps | object | `{}` |  |
@@ -84,12 +84,9 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.common.cronJob.jobHistory | object | `{}` |  |
 | tasks.common.cronJob.labels | object | `{}` |  |
 | tasks.common.cronJob.schedule | string | `""` |  |
-| tasks.common.cronJob.suspend | boolean | not set |  |
-| tasks.common.cronJob.timeZone | string | not set |  |
 | tasks.common.initContainers.default.imagePullPolicy | string | `"Always"` |  |
 | tasks.common.initContainers.default.resources.cpu | string | `"100m"` |  |
 | tasks.common.initContainers.default.resources.memory | string | `"128Mi"` |  |
-| tasks.common.job.activeDeadlineSeconds | integer | not set |  |
 | tasks.common.job.annotations | object | `{}` |  |
 | tasks.common.job.backoffLimit | int | `6` |  |
 | tasks.common.job.generateName | bool | `false` |  |
@@ -99,28 +96,24 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.common.job.restartPolicy | string | `"Never"` |  |
 | tasks.common.job.security | object | `{}` |  |
 | tasks.common.job.serviceAccount | string | `""` |  |
-| tasks.common.job.suspend | boolean | not set |  |
 | tasks.common.job.type | string | `"preDeployment"` |  |
 | tasks.cronJobs.default.annotations | object | `{}` |  |
 | tasks.cronJobs.default.concurrencyPolicy | string | `"Allow"` |  |
+| tasks.cronJobs.default.enabled | bool | `true` |  |
 | tasks.cronJobs.default.jobConfig | object | `{}` |  |
 | tasks.cronJobs.default.jobHistory.failed | int | `1` |  |
 | tasks.cronJobs.default.jobHistory.successful | int | `1` |  |
 | tasks.cronJobs.default.labels | object | `{}` |  |
 | tasks.cronJobs.default.schedule | string | `""` |  |
-| tasks.cronJobs.default.suspend | boolean | not set |  |
+| tasks.cronJobs.default.suspend | bool | `false` |  |
 | tasks.cronJobs.default.timeZone | string | not set |  |
 | tasks.jobs.default.activeDeadlineSeconds | integer | not set |  |
 | tasks.jobs.default.affinity | object | `{}` |  |
 | tasks.jobs.default.annotations | object | `{}` |  |
 | tasks.jobs.default.argo | object | `{}` |  |
 | tasks.jobs.default.backoffLimit | integer | not set |  |
-| tasks.jobs.default.containers.default.envFromFields | object | not set |  |
-| tasks.jobs.default.containers.default.envVars | object | not set |  |
-| tasks.jobs.default.containers.default.lifecycle | object | not set |  |
-| tasks.jobs.default.containers.default.resources.limits | object | not set |  |
-| tasks.jobs.default.containers.default.security.privileged | boolean | not set |  |
-| tasks.jobs.default.containers.default.volumes | array | not set |  |
+| tasks.jobs.default.containers.default | object | `{}` |  |
+| tasks.jobs.default.enabled | bool | `true` |  |
 | tasks.jobs.default.gcsFuseSidecar.cpu | string | not set |  |
 | tasks.jobs.default.gcsFuseSidecar.memory | string | not set |  |
 | tasks.jobs.default.generateName | bool | `false` |  |
@@ -133,9 +126,9 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.jobs.default.otel.enabled | bool | `true` |  |
 | tasks.jobs.default.parallelism | integer | not set |  |
 | tasks.jobs.default.restartPolicy | string | not set |  |
-| tasks.jobs.default.security | object | `{}` |  |
+| tasks.jobs.default.security.runAsRoot | bool | `false` |  |
 | tasks.jobs.default.serviceAccount | string | `""` |  |
-| tasks.jobs.default.suspend | boolean | not set |  |
+| tasks.jobs.default.suspend | bool | `false` |  |
 | tasks.jobs.default.tolerations | list | `[]` |  |
 | tasks.jobs.default.topologySpreadConstraints | list | `[]` |  |
 | tasks.jobs.default.type | string | `"preDeployment"` |  |
@@ -153,6 +146,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.args | list | `[]` |  |
 | workloads.default.containers.default.command | list | `[]` |  |
 | workloads.default.containers.default.configMaps | list | `[]` |  |
+| workloads.default.containers.default.enabled | bool | `true` |  |
 | workloads.default.containers.default.envFromFields | object | `{}` |  |
 | workloads.default.containers.default.envVars | object | `{}` |  |
 | workloads.default.containers.default.healthCheck.liveness.enabled | bool | `true` |  |
@@ -188,7 +182,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.containers.default.secrets | list | `[]` |  |
 | workloads.default.containers.default.security.addCapabilities | array | not set |  |
-| workloads.default.containers.default.security.privileged | boolean | not set |  |
+| workloads.default.containers.default.security.privileged | bool | `false` |  |
 | workloads.default.containers.default.volumes | array | not set |  |
 | workloads.default.containers.default.workingDir | string | not set |  |
 | workloads.default.deployment.rollingUpdate | object | `{}` |  |
@@ -201,10 +195,12 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.hosts.default.api | string | `"gateway"` |  |
 | workloads.default.hosts.default.backends | object | `{}` |  |
 | workloads.default.hosts.default.domains[0] | string | `"example.com"` |  |
-| workloads.default.hosts.default.frontendConfig.redirectToHttps.responseCodeName | string | not set |  |
+| workloads.default.hosts.default.frontendConfig.redirectToHttps.enabled | bool | `true` |  |
+| workloads.default.hosts.default.frontendConfig.redirectToHttps.responseCodeName | string | `"MOVED_PERMANENTLY_DEFAULT"` |  |
+| workloads.default.hosts.default.frontendConfig.sslPolicy | string | `"mozilla-intermediate"` |  |
 | workloads.default.hosts.default.gatewayName | string | not set |  |
 | workloads.default.hosts.default.httpRoutes.createHttpRoutes | bool | `true` |  |
-| workloads.default.hosts.default.multiCluster | boolean | not set |  |
+| workloads.default.hosts.default.multiCluster | bool | `false` |  |
 | workloads.default.hosts.default.options.customRequestHeaders | array | not set |  |
 | workloads.default.hosts.default.options.customResponseHeaders | array | not set |  |
 | workloads.default.hosts.default.options.healthCheck.checkIntervalSec | integer | not set |  |
@@ -216,6 +212,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.hosts.default.options.healthCheck.unhealthyThreshold | integer | not set |  |
 | workloads.default.hosts.default.options.iap.oauth2ClientId | string | not set |  |
 | workloads.default.hosts.default.options.iap.oauth2ClientSecret | string | not set |  |
+| workloads.default.hosts.default.options.logSampleRate | int | `10` |  |
 | workloads.default.hosts.default.options.securityPolicy | string | not set |  |
 | workloads.default.hosts.default.options.timeoutSec | integer | not set |  |
 | workloads.default.hosts.default.servicePort | int | `8080` |  |
@@ -231,6 +228,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.args | list | `[]` |  |
 | workloads.default.initContainers.default.command | list | `[]` |  |
 | workloads.default.initContainers.default.configMaps | list | `[]` |  |
+| workloads.default.initContainers.default.enabled | bool | `true` |  |
 | workloads.default.initContainers.default.envFromFields | object | `{}` |  |
 | workloads.default.initContainers.default.envVars | object | `{}` |  |
 | workloads.default.initContainers.default.image.repository | string | `""` |  |
@@ -243,7 +241,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.initContainers.default.secrets | list | `[]` |  |
 | workloads.default.initContainers.default.security.addCapabilities | array | not set |  |
-| workloads.default.initContainers.default.security.privileged | boolean | not set |  |
+| workloads.default.initContainers.default.security.privileged | bool | `false` |  |
 | workloads.default.initContainers.default.sidecar | bool | `false` |  |
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
 | workloads.default.initContainers.default.workingDir | string | not set |  |
@@ -265,8 +263,10 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.podDisruptionBudget.minAvailable | string | `""` |  |
 | workloads.default.runtimeClassName | string | not set |  |
 | workloads.default.security.fsGroupChangePolicy | string | not set |  |
-| workloads.default.security.runAsRoot | boolean | not set |  |
+| workloads.default.security.group | int | `10001` |  |
+| workloads.default.security.runAsRoot | bool | `false` |  |
 | workloads.default.security.sysctls | array | not set |  |
+| workloads.default.security.user | int | `10001` |  |
 | workloads.default.serviceAccount | string | `""` |  |
 | workloads.default.statefulSet.partition | int | `0` |  |
 | workloads.default.statefulSet.podManagementPolicy | string | `"Parallel"` |  |
