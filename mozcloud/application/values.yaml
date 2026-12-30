@@ -1222,7 +1222,7 @@ workloads:
     # after: without a soak period a rollout marches on and takes down healthy
     # pods behind it.
     #
-    #minReadySeconds: 10
+    minReadySeconds: 10
 
     # Optionally cap how long a rollout has to make progress before Kubernetes
     # marks it as failed. Applies to deployment and rollout; statefulset has no

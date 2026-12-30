@@ -197,6 +197,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.initContainers.default.sidecar | bool | `false` |  |
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
 | workloads.default.labels | object | `{}` |  |
+| workloads.default.minReadySeconds | int | `10` |  |
 | workloads.default.nginx.enabled | bool | `true` |  |
 | workloads.default.nginx.healthCheck.liveness.probes | object | `{}` |  |
 | workloads.default.nginx.healthCheck.readiness.probes | object | `{}` |  |
