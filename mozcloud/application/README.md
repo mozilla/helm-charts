@@ -42,6 +42,9 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| cloud.certManager.issuer | string | not set |  |
+| cloud.certManager.issuerKind | string | `"ClusterIssuer"` |  |
+| cloud.ingress.default | string | not set |  |
 | cloud.provider | string | `"gke"` |  |
 | configMaps | object | `{}` |  |
 | enabled | bool | `true` |  |
@@ -96,15 +99,23 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.common.job.type | string | `"preDeployment"` |  |
 | tasks.cronJobs.default.annotations | object | `{}` |  |
 | tasks.cronJobs.default.concurrencyPolicy | string | `"Allow"` |  |
+| tasks.cronJobs.default.enabled | bool | `true` |  |
 | tasks.cronJobs.default.jobConfig | object | `{}` |  |
 | tasks.cronJobs.default.jobHistory.failed | int | `1` |  |
 | tasks.cronJobs.default.jobHistory.successful | int | `1` |  |
 | tasks.cronJobs.default.labels | object | `{}` |  |
 | tasks.cronJobs.default.schedule | string | `""` |  |
+| tasks.cronJobs.default.suspend | bool | `false` |  |
+| tasks.cronJobs.default.timeZone | string | not set |  |
+| tasks.jobs.default.activeDeadlineSeconds | int | not set |  |
 | tasks.jobs.default.affinity | object | `{}` |  |
 | tasks.jobs.default.annotations | object | `{}` |  |
 | tasks.jobs.default.argo | object | `{}` |  |
+| tasks.jobs.default.backoffLimit | int | not set |  |
 | tasks.jobs.default.containers.default | object | `{}` |  |
+| tasks.jobs.default.enabled | bool | `true` |  |
+| tasks.jobs.default.gcsFuseSidecar.cpu | string | not set |  |
+| tasks.jobs.default.gcsFuseSidecar.memory | string | not set |  |
 | tasks.jobs.default.generateName | bool | `false` |  |
 | tasks.jobs.default.initContainers | object | `{}` |  |
 | tasks.jobs.default.labels | object | `{}` |  |
@@ -113,8 +124,11 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | tasks.jobs.default.otel.autoInstrumentation.language | string | `""` |  |
 | tasks.jobs.default.otel.containers | list | `[]` |  |
 | tasks.jobs.default.otel.enabled | bool | `true` |  |
-| tasks.jobs.default.security | object | `{}` |  |
+| tasks.jobs.default.parallelism | int | not set |  |
+| tasks.jobs.default.restartPolicy | string | not set |  |
+| tasks.jobs.default.security.runAsRoot | bool | `false` |  |
 | tasks.jobs.default.serviceAccount | string | `""` |  |
+| tasks.jobs.default.suspend | bool | `false` |  |
 | tasks.jobs.default.tolerations | list | `[]` |  |
 | tasks.jobs.default.topologySpreadConstraints | list | `[]` |  |
 | tasks.jobs.default.type | string | `"preDeployment"` |  |
@@ -122,6 +136,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.affinity | object | `{}` |  |
 | workloads.default.annotations | object | `{}` |  |
 | workloads.default.autoscaling.enabled | bool | `true` |  |
+| workloads.default.autoscaling.keda.triggers | object | `{}` |  |
 | workloads.default.autoscaling.metrics[0].threshold | int | `60` |  |
 | workloads.default.autoscaling.metrics[0].type | string | `"cpu"` |  |
 | workloads.default.autoscaling.replicas.max | int | `30` |  |
@@ -131,11 +146,13 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.args | list | `[]` |  |
 | workloads.default.containers.default.command | list | `[]` |  |
 | workloads.default.containers.default.configMaps | list | `[]` |  |
+| workloads.default.containers.default.enabled | bool | `true` |  |
 | workloads.default.containers.default.envFromFields | object | `{}` |  |
 | workloads.default.containers.default.envVars | object | `{}` |  |
 | workloads.default.containers.default.healthCheck.liveness.enabled | bool | `true` |  |
 | workloads.default.containers.default.healthCheck.liveness.httpHeaders | list | `[]` |  |
 | workloads.default.containers.default.healthCheck.liveness.path | string | `"/__lbheartbeat__"` |  |
+| workloads.default.containers.default.healthCheck.liveness.port | int or string | not set |  |
 | workloads.default.containers.default.healthCheck.liveness.probes.failureThreshold | int | `5` |  |
 | workloads.default.containers.default.healthCheck.liveness.probes.initialDelaySeconds | int | `10` |  |
 | workloads.default.containers.default.healthCheck.liveness.probes.periodSeconds | int | `6` |  |
@@ -144,6 +161,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.healthCheck.readiness.enabled | bool | `true` |  |
 | workloads.default.containers.default.healthCheck.readiness.httpHeaders | list | `[]` |  |
 | workloads.default.containers.default.healthCheck.readiness.path | string | `"/__lbheartbeat__"` |  |
+| workloads.default.containers.default.healthCheck.readiness.port | int or string | not set |  |
 | workloads.default.containers.default.healthCheck.readiness.probes.failureThreshold | int | `3` |  |
 | workloads.default.containers.default.healthCheck.readiness.probes.initialDelaySeconds | int | `10` |  |
 | workloads.default.containers.default.healthCheck.readiness.probes.periodSeconds | int | `6` |  |
@@ -152,6 +170,7 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.healthCheck.startup.enabled | bool | `false` |  |
 | workloads.default.containers.default.healthCheck.startup.httpHeaders | list | `[]` |  |
 | workloads.default.containers.default.healthCheck.startup.path | string | `"/__lbheartbeat__"` |  |
+| workloads.default.containers.default.healthCheck.startup.port | int or string | not set |  |
 | workloads.default.containers.default.healthCheck.startup.probes.failureThreshold | int | `30` |  |
 | workloads.default.containers.default.healthCheck.startup.probes.initialDelaySeconds | int | `0` |  |
 | workloads.default.containers.default.healthCheck.startup.probes.periodSeconds | int | `10` |  |
@@ -162,47 +181,89 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.containers.default.port | int | `8000` |  |
 | workloads.default.containers.default.portName | string | `""` |  |
 | workloads.default.containers.default.resources.cpu | string | `"100m"` |  |
+| workloads.default.containers.default.resources.ephemeral-storage | string | not set |  |
 | workloads.default.containers.default.resources.limits | object | `{}` |  |
 | workloads.default.containers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.containers.default.secrets | list | `[]` |  |
-| workloads.default.containers.default.security | object | `{}` |  |
+| workloads.default.containers.default.security.addCapabilities | list | `[]` |  |
+| workloads.default.containers.default.security.privileged | bool | `false` |  |
+| workloads.default.containers.default.volumes | list | `[]` |  |
+| workloads.default.containers.default.workingDir | string | not set |  |
 | workloads.default.deployment.rollingUpdate | object | `{}` |  |
+| workloads.default.dnsConfig | object | `{}` |  |
+| workloads.default.dnsPolicy | string | not set |  |
 | workloads.default.enabled | bool | `true` |  |
+| workloads.default.gcsFuseSidecar.cpu | string | not set |  |
+| workloads.default.gcsFuseSidecar.memory | string | not set |  |
 | workloads.default.hosts.default.addresses | list | `[]` |  |
 | workloads.default.hosts.default.api | string | `"gateway"` |  |
 | workloads.default.hosts.default.backends | object | `{}` |  |
 | workloads.default.hosts.default.domains[0] | string | `"example.com"` |  |
+| workloads.default.hosts.default.frontendConfig.redirectToHttps.enabled | bool | `true` |  |
+| workloads.default.hosts.default.frontendConfig.redirectToHttps.responseCodeName | string | `"MOVED_PERMANENTLY_DEFAULT"` |  |
+| workloads.default.hosts.default.frontendConfig.sslPolicy | string | `"mozilla-intermediate"` |  |
+| workloads.default.hosts.default.gatewayName | string | not set |  |
 | workloads.default.hosts.default.httpRoutes.createHttpRoutes | bool | `true` |  |
+| workloads.default.hosts.default.httpRoutes.rules | list | `[]` |  |
+| workloads.default.hosts.default.multiCluster | bool | `false` |  |
+| workloads.default.hosts.default.options.connectionDraining | object | `{}` |  |
+| workloads.default.hosts.default.options.customRequestHeaders | list | `[]` |  |
+| workloads.default.hosts.default.options.customResponseHeaders | list | `[]` |  |
+| workloads.default.hosts.default.options.healthCheck.checkIntervalSec | int | not set |  |
+| workloads.default.hosts.default.options.healthCheck.healthyThreshold | int | not set |  |
+| workloads.default.hosts.default.options.healthCheck.host | string | not set |  |
+| workloads.default.hosts.default.options.healthCheck.path | string | not set |  |
+| workloads.default.hosts.default.options.healthCheck.port | string or number | not set |  |
+| workloads.default.hosts.default.options.healthCheck.requestPath | string | not set |  |
+| workloads.default.hosts.default.options.healthCheck.timeoutSec | int | not set |  |
+| workloads.default.hosts.default.options.healthCheck.type | string | not set |  |
+| workloads.default.hosts.default.options.healthCheck.unhealthyThreshold | int | not set |  |
+| workloads.default.hosts.default.options.iap.oauth2ClientId | string | not set |  |
+| workloads.default.hosts.default.options.iap.oauth2ClientSecret | string | not set |  |
+| workloads.default.hosts.default.options.logSampleRate | int | `10` |  |
+| workloads.default.hosts.default.options.securityPolicy | string | not set |  |
+| workloads.default.hosts.default.options.timeoutSec | int | not set |  |
 | workloads.default.hosts.default.servicePort | int | `8080` |  |
+| workloads.default.hosts.default.sharedGateway | object | `{}` |  |
 | workloads.default.hosts.default.targetPort | string | `"http"` |  |
 | workloads.default.hosts.default.tls.certs | list | `[]` |  |
 | workloads.default.hosts.default.tls.create | bool | `true` |  |
+| workloads.default.hosts.default.tls.issuer | string | not set |  |
+| workloads.default.hosts.default.tls.issuerKind | string | not set |  |
 | workloads.default.hosts.default.tls.prefix | string | `""` |  |
 | workloads.default.hosts.default.tls.type | string | `"certmap"` |  |
 | workloads.default.hosts.default.type | string | `"external"` |  |
 | workloads.default.initContainers.default.args | list | `[]` |  |
 | workloads.default.initContainers.default.command | list | `[]` |  |
 | workloads.default.initContainers.default.configMaps | list | `[]` |  |
+| workloads.default.initContainers.default.enabled | bool | `true` |  |
 | workloads.default.initContainers.default.envFromFields | object | `{}` |  |
 | workloads.default.initContainers.default.envVars | object | `{}` |  |
 | workloads.default.initContainers.default.image.repository | string | `""` |  |
 | workloads.default.initContainers.default.image.tag | string | `""` |  |
 | workloads.default.initContainers.default.imagePullPolicy | string | `"Always"` |  |
 | workloads.default.initContainers.default.lifecycle | object | `{}` |  |
+| workloads.default.initContainers.default.port | int | not set |  |
 | workloads.default.initContainers.default.resources.cpu | string | `"100m"` |  |
+| workloads.default.initContainers.default.resources.ephemeral-storage | string | not set |  |
 | workloads.default.initContainers.default.resources.limits | object | `{}` |  |
 | workloads.default.initContainers.default.resources.memory | string | `"128Mi"` |  |
 | workloads.default.initContainers.default.secrets | list | `[]` |  |
-| workloads.default.initContainers.default.security | object | `{}` |  |
+| workloads.default.initContainers.default.security.addCapabilities | list | `[]` |  |
+| workloads.default.initContainers.default.security.privileged | bool | `false` |  |
 | workloads.default.initContainers.default.sidecar | bool | `false` |  |
 | workloads.default.initContainers.default.volumes | list | `[]` |  |
+| workloads.default.initContainers.default.workingDir | string | not set |  |
 | workloads.default.labels | object | `{}` |  |
+| workloads.default.nginx.configMap | string | `""` |  |
 | workloads.default.nginx.enabled | bool | `true` |  |
 | workloads.default.nginx.healthCheck.liveness.probes | object | `{}` |  |
 | workloads.default.nginx.healthCheck.readiness.probes | object | `{}` |  |
 | workloads.default.nginx.image.repository | string | `"us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged"` |  |
 | workloads.default.nginx.image.tag | string | `"1.31"` |  |
 | workloads.default.nginx.lifecycle | object | `{}` |  |
+| workloads.default.nginx.resources.cpu | string | `"50m"` |  |
+| workloads.default.nginx.resources.memory | string | `"128Mi"` |  |
 | workloads.default.nginx.volumes | list | `[]` |  |
 | workloads.default.nodeSelector | object | `{}` |  |
 | workloads.default.otel.autoInstrumentation.enabled | bool | `false` |  |
@@ -212,13 +273,21 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 | workloads.default.podDisruptionBudget.enabled | bool | `true` |  |
 | workloads.default.podDisruptionBudget.maxUnavailable | string | `""` |  |
 | workloads.default.podDisruptionBudget.minAvailable | string | `""` |  |
-| workloads.default.security | object | `{}` |  |
+| workloads.default.reloader | object | `{}` |  |
+| workloads.default.replicas | int | not set |  |
+| workloads.default.runtimeClassName | string | not set |  |
+| workloads.default.security.fsGroupChangePolicy | string | not set |  |
+| workloads.default.security.group | int | `10001` |  |
+| workloads.default.security.runAsRoot | bool | `false` |  |
+| workloads.default.security.sysctls | list | `[]` |  |
+| workloads.default.security.user | int | `10001` |  |
 | workloads.default.serviceAccount | string | `""` |  |
 | workloads.default.statefulSet.partition | int | `0` |  |
 | workloads.default.statefulSet.podManagementPolicy | string | `"Parallel"` |  |
 | workloads.default.statefulSet.serviceName | string | `""` |  |
 | workloads.default.statefulSet.volumeClaimTemplates | object | `{}` |  |
 | workloads.default.strategy | string | `"RollingUpdate"` |  |
+| workloads.default.terminationGracePeriodSeconds | int | not set |  |
 | workloads.default.tolerations | list | `[]` |  |
 | workloads.default.topologySpreadConstraints | list | `[]` |  |
 | workloads.default.type | string | `"deployment"` |  |

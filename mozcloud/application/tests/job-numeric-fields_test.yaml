@@ -44,4 +44,4 @@ tests:
       tasks.jobs.test-zero-backoff-job.backoffLimit: 0.5
     asserts:
       - failedTemplate:
-          errorPattern: "backoffLimit.*got number, want integer"
+          errorPattern: "backoffLimit.*got number, want null or integer"
