@@ -1,0 +1,45 @@
+global:
+  mozcloud:
+    image:
+      repository: us-docker.pkg.dev/moz-fx-mozcloud-test/test/app
+      tag: latest
+workloads:
+  # Fronted by a Service/Ingress managed outside the chart.
+  nginx-deployment:
+    component: web
+    containers:
+      app: {}
+    nginx:
+      enabled: true
+  nginx-rollout:
+    type: rollout
+    component: web
+    containers:
+      app: {}
+    nginx:
+      enabled: true
+  nginx-statefulset:
+    type: statefulset
+    component: web
+    containers:
+      app: {}
+    nginx:
+      enabled: true
+  custom-configmap:
+    component: web
+    containers:
+      app: {}
+    nginx:
+      enabled: true
+      configMap: my-nginx-conf
+  # nginx.enabled unset: no sidecar without hosts.
+  worker:
+    component: worker
+    containers:
+      app: {}
+  disabled:
+    component: worker
+    containers:
+      app: {}
+    nginx:
+      enabled: false

@@ -131,7 +131,7 @@ spec:
       port: {{ $servicePort.port }}
       targetPort: {{ $servicePort.port }}
     {{- end }}
-{{- $nginxEnabled := and (dig "nginx" "enabled" "true" $workloadConfig) $workloadConfig.hosts }}
+{{- $nginxEnabled := include "mozcloud.workload.nginxEnabled" (dict "config" $workloadConfig) | eq "true" }}
 {{- if and $nginxEnabled (not $workloadConfig.nginx.configMap) }}
 ---
 {{- include "mozcloud.workload.nginxConfigMap" (dict

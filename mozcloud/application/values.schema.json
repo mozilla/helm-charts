@@ -1615,7 +1615,7 @@
             "properties": {
               "enabled": {
                 "type": "boolean",
-                "default": true
+                "description": "Whether to add the NGINX sidecar. When unset, the sidecar adds only to workloads that define hosts."
               },
               "image": {
                 "type": "object",

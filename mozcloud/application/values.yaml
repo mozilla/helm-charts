@@ -2836,7 +2836,13 @@ workloads:
     # Format:
     #
     #   nginx:
-    #     # NGINX is enabled by default, but can be disabled if set to "false".
+    #     # When unset, NGINX enables only for workloads that define "hosts".
+    #     # Set to "true" to add the sidecar to a workload without hosts. No
+    #     # Service or backend policy is created by this setting. Set to "false"
+    #     # to disable the sidecar.
+    #     #
+    #     # Setting this under "workloads.default" applies it to every workload,
+    #     # including those without hosts.
     #     enabled: true
     #
     #     # If you are using a custom NGINX image such as openresty-oidc, specify
@@ -2897,7 +2903,8 @@ workloads:
     #     #         - key: htpasswd
     #     #           path: htpasswd
     nginx:
-      enabled: true
+      # Unset by default. See "enabled" in the NGINX documentation preceeding this information.
+      # enabled: true
       image:
         repository: us-west1-docker.pkg.dev/moz-fx-platform-artifacts/platform-shared-images/nginx-unprivileged
         tag: "1.31"
