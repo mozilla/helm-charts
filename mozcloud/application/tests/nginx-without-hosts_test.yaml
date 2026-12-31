@@ -1,0 +1,116 @@
+suite: "mozcloud: NGINX sidecar on workloads without hosts"
+release:
+  name: mozcloud-test
+  namespace: mozcloud-test-dev
+chart:
+  version: 1.0.0
+values:
+  - values/globals.yaml
+  - values/nginx-without-hosts.yaml
+templates:
+  - workload/deployment.yaml
+  - workload/rollout.yaml
+  - workload/statefulset.yaml
+  - gateway/backend.yaml
+  - gateway/gateway.yaml
+  - gateway/httproute.yaml
+  - gke/backend.yaml
+  - gke/gateway.yaml
+  - gke/ingress.yaml
+  - ingress/ingress.yaml
+tests:
+  - it: Configuration matches entire snapshot
+    asserts:
+      - notFailedTemplate: {}
+      - matchSnapshot: {}
+
+  - it: No Service or backend policy created for workloads without hosts
+    templates:
+      - gateway/backend.yaml
+      - gateway/gateway.yaml
+      - gateway/httproute.yaml
+      - gke/backend.yaml
+      - gke/gateway.yaml
+      - gke/ingress.yaml
+      - ingress/ingress.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: Sidecar and ConfigMap rendered when nginx enabled
+    asserts:
+      - contains:
+          path: spec.template.spec.containers
+          content:
+            name: nginx
+          any: true
+        template: workload/deployment.yaml
+        documentSelector:
+          path: metadata.name
+          value: nginx-deployment
+      - exists:
+          path: data["nginx.conf"]
+        template: workload/deployment.yaml
+        documentSelector:
+          path: metadata.name
+          value: nginx-deployment-nginx
+      - contains:
+          path: spec.template.spec.containers
+          content:
+            name: nginx
+          any: true
+        template: workload/rollout.yaml
+        documentSelector:
+          path: metadata.name
+          value: nginx-rollout
+      - exists:
+          path: data["nginx.conf"]
+        template: workload/rollout.yaml
+        documentSelector:
+          path: metadata.name
+          value: nginx-rollout-nginx
+      - contains:
+          path: spec.template.spec.containers
+          content:
+            name: nginx
+          any: true
+        template: workload/statefulset.yaml
+        documentSelector:
+          path: $[?(@.kind == "StatefulSet")].metadata.name
+          value: nginx-statefulset
+      - exists:
+          path: data["nginx.conf"]
+        template: workload/statefulset.yaml
+        documentSelector:
+          path: metadata.name
+          value: nginx-statefulset-nginx
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: nginx-conf
+            configMap:
+              name: my-nginx-conf
+        template: workload/deployment.yaml
+        documentSelector:
+          path: metadata.name
+          value: custom-configmap
+
+  - it: Sidecar not rendered when nginx unset or disabled
+    template: workload/deployment.yaml
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers
+          content:
+            name: nginx
+          any: true
+        documentSelector:
+          path: metadata.name
+          value: worker
+      - notContains:
+          path: spec.template.spec.containers
+          content:
+            name: nginx
+          any: true
+        documentSelector:
+          path: metadata.name
+          value: disabled
