@@ -26,14 +26,7 @@ Returns:
 {{- $prefix := include "mozcloud.preview.prefix" $context }}
 {{- $defaultSecretName := printf "%s%s-secrets" $prefix $globals.chart }}
 {{- $defaultSecretEnabled := dig "default" "enabled" true (default dict $context.Values.externalSecrets) }}
-{{- /* The NGINX sidecar will be created unless explicitly disabled or no hosts are defined */}}
-{{- $nginxEnabled := true }}
-{{- if or
-  (not (dig "nginx" "enabled" "true" $config))
-  (not $config.hosts)
-}}
-  {{- $nginxEnabled = false }}
-{{- end }}
+{{- $nginxEnabled := include "mozcloud.workload.nginxEnabled" (dict "config" $config) | eq "true" }}
 {{- $volumes := dict }}
 {{- /* Format containers, removing default container and merging user-defined values with defaults */}}
 {{- $formatterParams := dict "containers" $config.containers "type" "containers" }}

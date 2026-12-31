@@ -1,4 +1,35 @@
 {{- /*
+Determines if the workload has an NGINX sidecar.
+
+Behaviors:
+
+| nginx.enabled | workload w/hosts | response |
++---------------+------------------+----------+
+| unset         | yes              | "true"   |
+| unset         | no               | "false"  |
++---------------+------------------+----------+
+| true          | yes              | "true"   |
+| true          | no               | "true"   |
++---------------+------------------+----------+
+| false         | yes              | "false"  |
+| false         | no               | "false"  |
+
+Params:
+  config (dict): (required) The workload configuration for this workload.
+
+Returns:
+  (string) "true" when nginx.enabled, else "false" (see behaviors table).
+*/ -}}
+{{- define "mozcloud.workload.nginxEnabled" -}}
+{{- if dig "nginx" "enabled" (not (empty .config.hosts)) .config -}}
+true
+{{- else -}}
+false
+{{- end -}}
+{{- end -}}
+
+
+{{- /*
 Renders the NGINX ConfigMap resource for the NGINX sidecar.
 
 Params:

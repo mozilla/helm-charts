@@ -58,7 +58,7 @@ spec:
   */}}
   {{- $params = dict "config" $workloadConfig "context" $context "name" $workloadName }}
   {{- include "mozcloud.workload.workloadTemplate" $params | nindent 2 }}
-{{- $nginxEnabled := and (dig "nginx" "enabled" "true" $workloadConfig) $workloadConfig.hosts }}
+{{- $nginxEnabled := include "mozcloud.workload.nginxEnabled" (dict "config" $workloadConfig) | eq "true" }}
 {{- if and $nginxEnabled (not $workloadConfig.nginx.configMap) }}
 ---
 {{- include "mozcloud.workload.nginxConfigMap" (dict
