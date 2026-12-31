@@ -225,6 +225,36 @@ Next, update your tenant's values. Shared charts are meant to be self-documented
 
 ---
 
+## ConfigMap Preview Mode References
+
+In preview mode, the chart adds a `pr<number>-` prefix to the name of each ConfigMap defined under `configMaps`. The following references follow that rename, so write the name without the prefix:
+
+- `nginx.configMap`
+- Volumes with `type: configMap`, including NGINX, workload container, Job and CronJob volumes
+
+These references get the prefix only if the name exists as a key under `configMaps`. If not, the name remains as-is. Volume names and mount points do not change.
+
+```yaml
+configMaps:
+  custom-nginx:
+    data:
+      nginx.conf: |
+        # your _full_ NGINX configuration
+
+workloads:
+  my-app:
+    nginx:
+      configMap: custom-nginx # pr123-custom-nginx in preview for PR 123
+      volumes:
+        - name: shared-files # not under configMaps, so stays shared-files
+          type: configMap
+          path: /etc/shared-files
+```
+
+A container's `configMaps` list (loaded through `envFrom`) works differently: in preview mode, every name in it gets the prefix, whether or not this chart defines the ConfigMap.
+
+---
+
 ## Contributing
 
 This section covers standards specific to this chart. For general contribution workflows, unit testing conventions, JSON schema standards, and chart authoring standards that apply across all charts in this repository, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
